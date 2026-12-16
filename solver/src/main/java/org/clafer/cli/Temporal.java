@@ -70,8 +70,8 @@ final class Temporal {
         for (Object i : options.valuesOf("import")) {
             imports.add(i.toString());
         }
-        return ToIr.toIr(ModelFiles.read(file.getPath(), imports, p -> Optional.empty(),
-                Frontend.restrictions(options)));
+        return ToIr.toIr(CompilerOptions.apply(ModelFiles.read(file.getPath(), imports, p -> Optional.empty(),
+                Frontend.restrictions(options)), options));
     }
 
     /** Explicit Alloy selection for static or temporal models, including assertion validation. */
