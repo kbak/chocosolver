@@ -346,11 +346,12 @@ The compiler's errors give the file in which they are (`Compile error at lib.cfr
 
 The scopes come from the model: the compiler infers a scope for each clafer from the multiplicities.
 On Choco and Z3, `--scope N` supplies a default only for declarations without
-their own scope. It does not override compiler-inferred scopes. By default, rich `.cfr`
-models already have those, so changing `--scope` alone does not change their
-bounds. For example, `A 3` still has three instances with `--scope 2`. To change
-a declaration's bound, use its `lpqName` entry in a scope file or the REPL's
-`s UID N` command.
+their own scope (for example, in an explicit `.cfr` or `.js` model without a
+scope file). It does not override per-declaration scopes emitted by the frontend
+for rich `.cfr` models (even with `--ss=none`), so changing `--scope` alone does
+not change their bounds. For example, `A 3` still has three instances with
+`--scope 2`. To change a declaration's bound, use its `lpqName` entry in a scope
+file or the REPL's `s UID N` command.
 
 A `.cfr-scope` file next to the model (`model.cfr-scope` for `model.cfr` or `model.js`), or the one given by `--scope-file`, sets the scopes of the clafers that it lists, e.g., smaller ones for a faster instance generation:
 
