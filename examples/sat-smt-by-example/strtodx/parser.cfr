@@ -1,0 +1,98 @@
+//# OPTIONS --minint=0 --maxint=4000
+// DRAFT: not yet compiler-, solver-, or native-validated. See CONTINUATION.md.
+// Original seven-byte, radix-ten driver. This models parsing and the first
+// invalid power-table read, before floating-point evaluation or main's cast.
+abstract DecimalInput
+  byte 7
+    position -> integer
+      [ this >= 0 && this <= 6 ]
+    value -> integer
+      [ this >= 0 && this <= 255 ]
+    [ position = 6 => value = 0 ]
+  [ all disj a; b : byte | a.position != b.position ]
+  start -> integer
+    [ this >= 0 && this <= 6 ]
+  head -> byte
+    [ this.position = start ]
+    [ this.value != 32 && this.value != 9 ]
+  [ all b : byte | b.position < start => (b.value = 32 || b.value = 9) ]
+  negative ?
+  positive ?
+  [ negative <=> head.value = 45 ]
+  [ positive <=> head.value = 43 ]
+  mantissaStart -> integer
+  [ mantissaStart = start + (if negative || positive then 1 else 0) ]
+  mantissaEnd -> integer
+    [ this >= parent.mantissaStart && this <= 6 ]
+  stop -> byte
+    [ this.position = mantissaEnd ]
+    [ this.value < 48 || this.value > 57 ]
+  dot -> byte ?
+    [ this.value = 46 && this.position >= mantissaStart && this.position < mantissaEnd ]
+    [ fractionalDigits = mantissaEnd - this.position - 1 ]
+  [ all b : byte | (b.position >= mantissaStart && b.position < mantissaEnd) =>
+    ((b.value >= 48 && b.value <= 57) || b in dot.dref) ]
+  [ no dot => stop.value != 46 ]
+  fractionalDigits -> integer
+    [ this >= 0 && this <= 6 ]
+  [ no dot => fractionalDigits = 0 ]
+  digits -> integer
+  [ digits = mantissaEnd - mantissaStart - #dot ]
+  endPosition -> integer
+    [ this >= 0 && this <= 6 ]
+  xor outcome
+    empty
+      [ digits = 0 && endPosition = 0 ]
+    number
+      [ digits > 0 ]
+      exponent ?
+        first -> byte
+          [ this.position = mantissaEnd + 1 ]
+        negative ?
+        positive ?
+        [ negative <=> first.value = 45 ]
+        [ positive <=> first.value = 43 ]
+        digitStart -> integer
+        [ digitStart = mantissaEnd + 1 + (if negative || positive then 1 else 0) ]
+        digitEnd -> integer
+          [ this >= parent.digitStart && this <= 6 ]
+        stop -> byte
+          [ this.position = digitEnd ]
+          [ this.value < 48 || this.value > 57 ]
+        digit -> byte 0..4
+          [ this.position >= digitStart && this.position < digitEnd ]
+          [ this.value >= 48 && this.value <= 57 ]
+          accumulated -> integer
+            [ this >= 0 && this <= 313 ]
+          predecessor -> digit ?
+            [ this.position = parent.position - 1 ]
+            [ parent.accumulated = (if this.accumulated > 31 ||
+                (this.accumulated = 31 && parent.value > 51) then 313
+                else this.accumulated * 10 + parent.value - 48) ]
+          [ predecessor <=> this.position > digitStart ]
+          [ this.position = digitStart => accumulated = this.value - 48 ]
+        [ #digit = digitEnd - digitStart ]
+        // Saturation at 313 preserves the later absolute-value/clamp result:
+        // at most six fractional digits can be subtracted before clamping.
+        value -> integer
+          [ this >= 0 && this <= 313 ]
+        [ no digit => value = 0 ]
+        [ all d : digit | d.position = digitEnd - 1 => value = d.accumulated ]
+        [ endPosition = digitEnd ]
+      [ exponent <=> (stop.value = 69 || stop.value = 101 || stop.value = 83 || stop.value = 115 ||
+          stop.value = 70 || stop.value = 102 || stop.value = 68 || stop.value = 100 ||
+          stop.value = 76 || stop.value = 108) ]
+      magnitudeBeforeClamp -> integer
+        [ this >= 0 && this <= 319 ]
+      [ all e : exponent | magnitudeBeforeClamp = (if e.negative then fractionalDigits + e.value
+          else (if e.value < fractionalDigits then fractionalDigits - e.value else e.value - fractionalDigits)) ]
+      [ no exponent => (magnitudeBeforeClamp = fractionalDigits && endPosition = mantissaEnd) ]
+      magnitude -> integer
+      [ magnitude = (if magnitudeBeforeClamp > 307 then 307 else magnitudeBeforeClamp) ]
+      // Only set bits cause reads. The first missing entry need not be six.
+      invalidRead -> integer ?
+        [ this = (if (magnitude / 64) % 2 = 1 then 6
+            else (if (magnitude / 128) % 2 = 1 then 7 else 8)) ]
+      [ invalidRead <=> magnitude >= 64 ]
+
+input : DecimalInput
