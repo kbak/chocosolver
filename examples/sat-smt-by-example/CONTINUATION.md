@@ -90,6 +90,19 @@ consequences and validation outcomes.
      mutation). `verif-add-overflow-mul` exposed a real Z3 linear-optimization
      bug (fixed by PR #178, passing in 0.56s on the patched build); §5.3.3
      DFA-less `KMP_restarts.c` remains `reviewed-pending`.
+   - Completed Chapter 13 (Cyclic Redundancy Check, 17 encodings, 26 `.cfr`
+     files + 2 native `cc`/Z3Py replays, `0.6.2-dev+627ce7be`): 37/37 checkable
+     backend runs pass (10/10 Choco in 1.05–2.72s, 16/16 Z3 in 0.79–16.47s,
+     11/11 Alloy in 2.44–13.60s) across §§13.1–13.2 CRC-64-ECMA buffer
+     alteration, self-referential fixed point, exhaustive uniqueness of
+     `"undisciplined"` over `26^13` strings, zero-CRC synthesis, and 16-hex
+     witness/8-hex suffix recovery (with full free 16-hex search tracked
+     honestly as `inconclusive` at 60s vs CBMC+Z3's 8m 30s), plus §13.3
+     16/32/64-bit `CRC_cracker.py` parameter recovery (including a `--tl 9`
+     temporal LFSR on Z3 & Alloy, all 21 CRC-64-ISO 1-sample solutions on all
+     3 backends, and separate tied vs untied profiles isolating the
+     `CRC_cracker.py` untied-sample bug behind p. 363's 8 spurious CRC-16
+     solutions). §13.4 marked `reference-only`.
 2. **Upstream Z3 fixes (PR #177 & PR #178):**
    - [PR 177](https://github.com/gsdlab/chocosolver/pull/177)
      (`kbak:fix/z3-symmetry-breaking-tiers`, commit `6965bbe7`): 4-tier global

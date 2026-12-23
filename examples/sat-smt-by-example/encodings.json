@@ -10993,7 +10993,7 @@
         "https://smt.st/current_tree/gray_code/SMT/gray.py"
       ],
       "status": "checked",
-      "semantic_relation": "Minimax optimization (<< minimize maxChanges >>) for 4-bit Gray code starting at 000, correcting the §7.2 gray_MaxSAT.py discrepancy (total transitions are invariant 2^n and soft EQ(ch,XOR)=False leaves ch unconstrained).",
+      "semantic_relation": "Minimax optimization (<< minimize maxChanges >>) for 4-bit Gray code starting at 000, correcting the \u00a77.2 gray_MaxSAT.py discrepancy (total transitions are invariant 2^n and soft EQ(ch,XOR)=False leaves ch unconstrained).",
       "checks": {
         "choco": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (2.57s).",
         "z3": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (2.92s).",
@@ -12197,6 +12197,415 @@
         "choco": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (4.11s).",
         "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (3.24s).",
         "alloy": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (13.63s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc64-alter-1",
+      "section": "subsection.13.1.1",
+      "model": "crc/crc64/crc64-alter-1-free.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc64-alter-1",
+      "backends": [
+        "z3"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/KLEE/klee_CRC64.c",
+        "https://smt.st/current_tree/CRC/KLEE/klee_CRC64.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Literal step-by-step bit-shift CRC-64-ECMA over the full 46-byte buffer ('Hello, world!.. ' + 14 lowercase + ' ... and goodbye'): validates published witness 'xnzhtcktymchxy', freely synthesizes a 14-lowercase patch targeting 0x12345678abcdef12, and rejects 1-char mutation UNSAT.",
+      "checks": {
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (9.72s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc64-alter-2-fixed-point",
+      "section": "subsection.13.1.2",
+      "model": "crc/crc64/crc64-alter-2-free.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc64-alter-2-fixed-point",
+      "backends": [
+        "z3"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/KLEE/klee_CRC64_v2.c",
+        "https://smt.st/current_tree/CRC/KLEE/main_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Literal step-by-step bit-shift CRC-64-ECMA self-referential fixed point (CRC64(buf) == little-endian uint64 at buf[16..23], with 6 spare bytes): validates published witness 0xef58d2051498c60d, freely synthesizes a self-referential 46-byte buffer, and rejects 1-bit mutation UNSAT.",
+      "checks": {
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (16.47s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc64-recover-undisciplined",
+      "section": "subsection.13.1.3",
+      "model": "crc/crc64/crc64-undisciplined-unique.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc64-recover-undisciplined",
+      "backends": [
+        "z3"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/KLEE/klee_CRC64_undisciplined.c",
+        "https://smt.st/current_tree/CRC/CBMC/CBMC_crc64_find.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "Literal bit-shift CRC-64-ECMA preimage recovery over 13 lowercase ASCII bytes targeting 0x811265a32d6ac13a: exhaustively proves 'undisciplined' is the unique solution among all 26^13 lowercase strings and rejects 1-char mutation UNSAT.",
+      "checks": {
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (5.07s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc64-zero-14lower",
+      "section": "subsection.13.1.4",
+      "model": "crc/crc64/crc64-zero-14lower-free.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc64-zero-14lower",
+      "backends": [
+        "z3"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/KLEE/klee_CRC64_zero.c",
+        "https://smt.st/current_tree/CRC/CBMC/CBMC_crc64_find_2.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "Literal bit-shift CRC-64-ECMA zero-hash synthesis over 14 lowercase ASCII bytes: validates published witness 'adnwsskbroggni', freely synthesizes a 14-lowercase zero-CRC string, and rejects 1-char mutation UNSAT.",
+      "checks": {
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (8.47s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc64-zero-16hex-witness",
+      "section": "section.13.2",
+      "model": "crc/crc64/crc64-zero-16hex-suffix.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc64-zero-16hex-witness",
+      "backends": [
+        "z3"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/CBMC/CBMC_crc64_find_3.c",
+        "https://smt.st/current_tree/CRC/CBMC/CBMC_crc64_find_3.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Literal bit-shift CRC-64-ECMA over 16 lowercase hexadecimal ASCII chars ('0'..'9','a'..'f') targeting 0: validates published CBMC witness '8493a5648600c495', proves unique free recovery of the 8-char suffix '8600c495' given prefix '8493a564', and rejects 1-char mutation UNSAT.",
+      "checks": {
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (4.78s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc64-zero-16hex-free",
+      "section": "section.13.2",
+      "model": "crc/crc64/crc64-zero-16hex-free.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc64-zero-16hex-free",
+      "backends": [
+        "z3"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/CBMC/CBMC_crc64_find_3.c",
+        "https://smt.st/current_tree/CRC/CBMC/CBMC_crc64_find_3.txt"
+      ],
+      "status": "inconclusive",
+      "resource_limited": {
+        "z3": "Timed out at 60s on full free 16-hex preimage search (native CBMC+Z3 required 510s / 8m30s per CBMC_crc64_find_3.txt)."
+      },
+      "semantic_relation": "Full free 16-hex-character CRC-64-ECMA == 0 preimage search matching CBMC_crc64_find_3.c; kept honestly inconclusive under the 60s timeout rather than conflating with witness validation.",
+      "checks": {},
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc-cracker-16-tied",
+      "section": "section.13.3",
+      "model": "crc/cracker/crc-cracker-16-tied.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc-cracker-16-tied",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/cracker/CRC_cracker.py",
+        "https://smt.st/current_tree/CRC/cracker/main_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Corrected CRC-16 parameter recovery with init, XORout, and ReflectOut tied consistently across both samples ['\\x01','\\x02'] -> [0xC0C1,0xC181]: complete enumeration proves unique (poly=0xa001, init=0, ReflectIn=True, XORout=0, ReflectOut=True).",
+      "checks": {
+        "choco": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (1.05s).",
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (0.81s).",
+        "alloy": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (2.53s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc-cracker-16-source-untied",
+      "section": "section.13.3",
+      "model": "crc/cracker/crc-cracker-16-source-untied.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc-cracker-16-source-untied",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/cracker/CRC_cracker.py",
+        "https://smt.st/current_tree/CRC/cracker/main_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Faithful literal-source reproduction of CRC_cracker.py lines 123 & 136-140 where init and (XORout, ReflectOut) are untied across samples: complete enumeration recovers all 9 printed p. 363 polynomials and shows 8 are spurious cross-sample mode mismatches.",
+      "checks": {
+        "choco": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (1.16s).",
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (0.83s).",
+        "alloy": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (2.75s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc-cracker-16-temporal",
+      "section": "section.13.3",
+      "model": "crc/cracker/crc-cracker-16-temporal.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc-cracker-16-temporal",
+      "backends": [
+        "z3",
+        "alloy"
+      ],
+      "backend_options": {
+        "z3": [
+          "--tl",
+          "9"
+        ],
+        "alloy": [
+          "--tl",
+          "9"
+        ]
+      },
+      "unsupported": {
+        "choco": "Temporal model requires Alloy or Z3 backend."
+      },
+      "sources": [
+        "https://smt.st/current_tree/CRC/cracker/CRC_cracker.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Expressive temporal Clafer 9-state LFSR state machine (final Poly, final S0/S1, xor tick t0..t8) executing the 8 shift-and-XOR iterations in lockstep across samples and proving unique CRC-16 parameters (poly=0xa001).",
+      "checks": {
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (4.17s).",
+        "alloy": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (5.77s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc-cracker-16-modbus",
+      "section": "section.13.3",
+      "model": "crc/cracker/crc-cracker-16-modbus.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc-cracker-16-modbus",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/cracker/CRC_cracker.py",
+        "https://smt.st/current_tree/CRC/cracker/main_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "CRC-16 (Modbus) parameter recovery on ['\\x01','\\x02'] -> [0x807E,0x813E]: complete enumeration proves unique (poly=0xa001, init=0xffff, ReflectIn=True, XORout=0, ReflectOut=True).",
+      "checks": {
+        "choco": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (1.08s).",
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (0.79s).",
+        "alloy": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (2.44s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc-cracker-32",
+      "section": "section.13.3",
+      "model": "crc/cracker/crc-cracker-32.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc-cracker-32",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/cracker/CRC_cracker.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Active default CRC_cracker.py knob (IEEE 802.3 CRC-32 on ['\\x01','\\x02'] -> [0xA505DF1B,0x3C0C8EA1]): complete enumeration proves unique (poly=0xedb88320, init=0xffffffff, ReflectIn=True, XORout=-1, ReflectOut=True).",
+      "checks": {
+        "choco": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (1.44s).",
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (0.93s).",
+        "alloy": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (5.21s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc-cracker-32-text",
+      "section": "section.13.3",
+      "model": "crc/cracker/crc-cracker-32-text.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc-cracker-32-text",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/cracker/CRC_cracker.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Commented CRC-32 ASCII knob (['0','1'] -> [0xf4dbdf21,0x83dcefb7]): complete enumeration proves unique (poly=0xedb88320, init=0xffffffff, ReflectIn=True, XORout=-1, ReflectOut=True).",
+      "checks": {
+        "choco": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (1.67s).",
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (0.93s).",
+        "alloy": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (5.11s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc-cracker-64-jones",
+      "section": "section.13.3",
+      "model": "crc/cracker/crc-cracker-64-jones.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc-cracker-64-jones",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/cracker/CRC_cracker.py",
+        "https://smt.st/current_tree/CRC/cracker/crc64_jones.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "CRC-64-Jones (Redis) knob on ['\\x01','\\x02'] -> [0x7ad870c830358979,0xf5b0e190606b12f2]: complete enumeration recovers both valid parameterizations including reflected Redis poly 0x95ac9329ac4bc9b5.",
+      "checks": {
+        "choco": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (2.18s).",
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (1.08s).",
+        "alloy": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (11.61s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc-cracker-64-xz",
+      "section": "section.13.3",
+      "model": "crc/cracker/crc-cracker-64-xz.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc-cracker-64-xz",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/cracker/CRC_cracker.py",
+        "https://smt.st/current_tree/CRC/cracker/crc64_xz.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "CRC-64-XZ knob on ['\\x01','\\x02'] -> [0xac83edcd67c06036,0xeb299724cc279f02]: complete enumeration recovers both valid parameterizations including 0xc96c5795d7870f42 (init=-1, XORout=-1).",
+      "checks": {
+        "choco": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (2.59s).",
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (1.12s).",
+        "alloy": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (11.59s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc-cracker-64-iso-2sample",
+      "section": "section.13.3",
+      "model": "crc/cracker/crc-cracker-64-iso-2sample.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc-cracker-64-iso-2sample",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/cracker/CRC_cracker.py",
+        "https://smt.st/current_tree/CRC/cracker/recipe-259177-1.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "CRC-64-ISO 2-sample knob on ['\\x01','\\x02'] -> [0x01B0000000000000,0x0360000000000000]: complete enumeration recovers both valid parameterizations including 0xd800000000000000.",
+      "checks": {
+        "choco": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (2.72s).",
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (1.13s).",
+        "alloy": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (13.60s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc-cracker-64-iso-1sample",
+      "section": "section.13.3",
+      "model": "crc/cracker/crc-cracker-64-iso-1sample.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc-cracker-64-iso-1sample",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/cracker/CRC_cracker.py",
+        "https://smt.st/current_tree/CRC/cracker/main_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "CRC-64-ISO 1-sample underdetermined knob on ['\\x01'] -> [0x01B0000000000000]: complete enumeration recovers all 21 parameter tuples printed on book p. 364.",
+      "checks": {
+        "choco": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (1.81s).",
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (1.11s).",
+        "alloy": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (6.38s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "crc-cracker-64-ecma182",
+      "section": "section.13.3",
+      "model": "crc/cracker/crc-cracker-64-ecma182.cfr",
+      "projection": null,
+      "workload": "crc",
+      "crc_case": "crc-cracker-64-ecma182",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CRC/cracker/CRC_cracker.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "CRC-64-ECMA-182 knob on ['\\x01','\\x02'] -> [0x42f0e1eba9ea3693,0x85e1c3d753d46d26]: complete enumeration proves unique non-reflected parameterization (reflected poly=0xc96c5795d7870f42, init=0, ReflectIn=False, XORout=0, ReflectOut=False).",
+      "checks": {
+        "choco": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (2.32s).",
+        "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (1.05s).",
+        "alloy": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (13.58s)."
       },
       "checked_baseline": "0.6.2-dev+627ce7be"
     }

@@ -54,6 +54,10 @@ from harness.native.verification_native import (
     check_kmp as check_verif_kmp_native,
     check_popcount as check_verif_popcount_native,
 )
+from harness.native.crc_native import (
+    check_crc64_c as check_crc64_c_native,
+    check_crc_cracker as check_crc_cracker_native,
+)
 import itertools
 
 from verify import ROOT, purchases, require, subset_solutions, sudoku_solutions, validate_sudoku, validate_pour_path, validate_nonogram
@@ -85,6 +89,8 @@ from harness.problems.reference_problems import (
 
 
 SOURCES = {
+    'crc64-c': 'CRC/KLEE/klee_CRC64.c',
+    'crc-cracker': 'CRC/cracker/CRC_cracker.py',
     'verif-int-over': 'verif/int_over/1.py',
     'verif-popcount': 'verif/popcount/files/1.c',
     'verif-kmp': 'verif/KMP/files_1/kmp_cocos.c',
@@ -817,6 +823,10 @@ def worker(kind, path):
         return check_ca1d_native(path)
     if kind == 'gray-code':
         return check_gray_native(path)
+    if kind == 'crc64-c':
+        return check_crc64_c_native(path)
+    if kind == 'crc-cracker':
+        return check_crc_cracker_native(path)
     if kind == 'verif-int-over':
         return check_verif_int_over_native(path)
     if kind == 'verif-popcount':

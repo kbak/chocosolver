@@ -1593,7 +1593,7 @@
     {
       "id": "subsection.6.2.8",
       "parent": "section.6.2",
-      "title": "(01|02|03|04|05|06|07|08|09|10|11|12):[0-5][0-9]:[0-5][0-9]␣(A|P)M",
+      "title": "(01|02|03|04|05|06|07|08|09|10|11|12):[0-5][0-9]:[0-5][0-9]\u2423(A|P)M",
       "pdf_page": 188,
       "printed_page": 186,
       "status": "pending-review",
@@ -1643,7 +1643,7 @@
     {
       "id": "subsection.6.2.13",
       "parent": "section.6.2",
-      "title": "var1␣+var2",
+      "title": "var1\u2423+var2",
       "pdf_page": 192,
       "printed_page": 190,
       "status": "pending-review",
@@ -1653,7 +1653,7 @@
     {
       "id": "subsection.6.2.14",
       "parent": "section.6.2",
-      "title": "var1[␣\\t]+var2",
+      "title": "var1[\u2423\\t]+var2",
       "pdf_page": 193,
       "printed_page": 191,
       "status": "pending-review",
@@ -1663,7 +1663,7 @@
     {
       "id": "subsection.6.2.15",
       "parent": "section.6.2",
-      "title": "␣*var1␣*=␣*var2␣*",
+      "title": "\u2423*var1\u2423*=\u2423*var2\u2423*",
       "pdf_page": 193,
       "printed_page": 191,
       "status": "pending-review",
@@ -1683,7 +1683,7 @@
     {
       "id": "subsection.6.2.17",
       "parent": "section.6.2",
-      "title": "[␣\\t]*[a-z]+[␣\\t]*=[␣\\t]*[0-9]+[␣\\t]*",
+      "title": "[\u2423\\t]*[a-z]+[\u2423\\t]*=[\u2423\\t]*[0-9]+[\u2423\\t]*",
       "pdf_page": 194,
       "printed_page": 192,
       "status": "pending-review",
@@ -1693,7 +1693,7 @@
     {
       "id": "subsection.6.2.18",
       "parent": "section.6.2",
-      "title": "([az]+␣*,)+[az]+␣*",
+      "title": "([az]+\u2423*,)+[az]+\u2423*",
       "pdf_page": 205,
       "printed_page": 203,
       "status": "pending-review",
@@ -2053,7 +2053,7 @@
     {
       "id": "section.8.5",
       "parent": "chapter.8",
-      "title": "Solving pocket Rubik’s cube (2*2*2) using Z3",
+      "title": "Solving pocket Rubik\u2019s cube (2*2*2) using Z3",
       "pdf_page": 260,
       "printed_page": 258,
       "status": "container",
@@ -2133,7 +2133,7 @@
     {
       "id": "section.8.7",
       "parent": "chapter.8",
-      "title": "Rubik’s cube (3*3*3) and Z3 SMT-solver",
+      "title": "Rubik\u2019s cube (3*3*3) and Z3 SMT-solver",
       "pdf_page": 272,
       "printed_page": 270,
       "status": "pending-review",
@@ -2691,8 +2691,10 @@
       "title": "Buffer alteration case #1",
       "pdf_page": 355,
       "printed_page": 353,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "crc64-alter-1"
+      ],
       "source_entry": "https://smt.st/current_tree/CRC/main.tex"
     },
     {
@@ -2701,8 +2703,10 @@
       "title": "Buffer alteration case #2",
       "pdf_page": 356,
       "printed_page": 354,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "crc64-alter-2-fixed-point"
+      ],
       "source_entry": "https://smt.st/current_tree/CRC/main.tex"
     },
     {
@@ -2711,8 +2715,10 @@
       "title": "Recovering input data for given CRC64 value of it",
       "pdf_page": 358,
       "printed_page": 356,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "crc64-recover-undisciplined"
+      ],
       "source_entry": "https://smt.st/current_tree/CRC/main.tex"
     },
     {
@@ -2721,8 +2727,10 @@
       "title": "Finding string that results in CRC64(string)==0",
       "pdf_page": 359,
       "printed_page": 357,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "crc64-zero-14lower"
+      ],
       "source_entry": "https://smt.st/current_tree/CRC/main.tex"
     },
     {
@@ -2731,9 +2739,16 @@
       "title": "Now CBMC",
       "pdf_page": 360,
       "printed_page": 358,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/CRC/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "crc64-zero-16hex-witness",
+        "crc64-zero-16hex-free"
+      ],
+      "source_entry": "https://smt.st/current_tree/CRC/main.tex",
+      "related_encodings": [
+        "crc64-recover-undisciplined",
+        "crc64-zero-14lower"
+      ]
     },
     {
       "id": "section.13.3",
@@ -2741,8 +2756,20 @@
       "title": "Getting CRC polynomial and other CRC generator parameters",
       "pdf_page": 363,
       "printed_page": 361,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "crc-cracker-16-tied",
+        "crc-cracker-16-source-untied",
+        "crc-cracker-16-temporal",
+        "crc-cracker-16-modbus",
+        "crc-cracker-32",
+        "crc-cracker-32-text",
+        "crc-cracker-64-jones",
+        "crc-cracker-64-xz",
+        "crc-cracker-64-iso-2sample",
+        "crc-cracker-64-iso-1sample",
+        "crc-cracker-64-ecma182"
+      ],
       "source_entry": "https://smt.st/current_tree/CRC/main.tex"
     },
     {
@@ -2751,9 +2778,10 @@
       "title": "In comparison with other hashing algorithms",
       "pdf_page": 366,
       "printed_page": 364,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/CRC/main.tex"
+      "source_entry": "https://smt.st/current_tree/CRC/main.tex",
+      "note": "Prose comparison contrasting CRC/Fletcher checksums against cryptographic hashes (MD5, SHA1); no standalone problem instance."
     },
     {
       "id": "chapter.14",
@@ -3916,7 +3944,7 @@
     {
       "id": "section.22.3",
       "parent": "chapter.22",
-      "title": "Ménage problem",
+      "title": "M\u00e9nage problem",
       "pdf_page": 578,
       "printed_page": 576,
       "status": "pilot-checked",
@@ -4130,7 +4158,7 @@
     {
       "id": "subsection.23.3.4",
       "parent": "section.23.3",
-      "title": "A poor man’s MaxSMT",
+      "title": "A poor man\u2019s MaxSMT",
       "pdf_page": 626,
       "printed_page": 624,
       "status": "pending-review",
@@ -4220,7 +4248,7 @@
     {
       "id": "section.26.5",
       "parent": "chapter.26",
-      "title": "Henry Warren – Hacker's Delight",
+      "title": "Henry Warren \u2013 Hacker's Delight",
       "pdf_page": 633,
       "printed_page": 631,
       "status": "pending-review",
@@ -4304,7 +4332,7 @@
       "status": "pending-review",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/MaxSxT/fault_check/main.tex",
-      "review_notes": "The book cites Knuth’s larger five-test result and says its own code omits fanout faults. No branch-fault encoding or primary-input-fault coverage is claimed by the gate-output variants."
+      "review_notes": "The book cites Knuth\u2019s larger five-test result and says its own code omits fanout faults. No branch-fault encoding or primary-input-fault coverage is claimed by the gate-output variants."
     },
     {
       "id": "section.8.22.hexiom",
