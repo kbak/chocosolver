@@ -103,6 +103,35 @@ consequences and validation outcomes.
      3 backends, and separate tied vs untied profiles isolating the
      `CRC_cracker.py` untied-sample bug behind p. 363's 8 spurious CRC-16
      solutions). §13.4 marked `reference-only`.
+   - Completed Chapter 17 (Symbolic Execution, 11 encodings, 38 `.cfr` files +
+     native replay, `0.6.2-dev+627ce7be`): 11/11 pass on Z3 (1.05–3.89s), 6/7
+     on Alloy, and 3/5 on Choco across static & `--tl 4` temporal XOR swap
+     (plus aliasing bug), 32-bit x86 endianness swap, exact algebraic-real
+     4-point & 8-point radix-2 FFT == DFT over `C^4`/`R^8`, full 32×8
+     `4_CRC/1byte_tbl.txt` differential sensitivity proof across all 3
+     backends, 31-bit OpenWatcom LCG seed recovery (exposing the 2-output
+     collision `{11223344, 1874369009}` and bit-31 unobservability), TGIF
+     3-path constraints (noting `path.tex` line 321's duplicate `TGIF_CBMC1.c`
+     listing), division-by-zero inputs of death, and 6-element stable merge
+     sort. §§17.1.9–17.1.10 and §§17.2–17.4 marked `reference-only`.
+   - Completed Chapter 16 (Toy Decompiler, 8 encodings, 33 `.cfr` files +
+     native Z3 replay of 15 valid & 2 buggy `.smt` files, `0.6.2-dev+627ce7be`):
+     100% clean sweep across Choco (2/2), Z3 (8/8, 0.57–7.46s), and Alloy
+     (6/6, 1.12–34.64s), including full 64-bit unsigned division-by-multiplication
+     (`/10`, `/17` [Z3 #514], `/1234`) proved in 5.20s on Z3 LIA while exposing
+     the 64-bit shift-by-64 bug in `div_by_mult*.s.smt`, 16/32-bit compiler
+     optimizations & `aha!` deobfuscation rules, `--tl 4` temporal rewrite
+     invariance, `t5_obf`, and `aha!` boundary values `{0, 0x8000}`. Non-problem
+     commentary sections marked `reference-only`.
+   - Completed Chapter 23 (Toy-level Solvers, 7 encodings, 20 `.cfr` files +
+     native replay of `SAT_backtrack.py`, `SAT_WL.py`, `binsearch.c` & Z3,
+     `0.6.2-dev+627ce7be`): 100% clean sweep across Choco (6/6, 1.12–2.54s),
+     Z3 (7/7, 1.13–2.84s), and Alloy (6/6, 2.05–6.31s), covering `POPCNT4.cnf`
+     (all 70 models vs `4..4` group cardinality), 8-bit factorization (`221`,
+     `210`, prime `251`), Tseitin 4-bit adder (all 16 models), `GCD[861,3969,840]
+     = 21`, MK85 32-bit barrel shifter (proving SMT `bvshl` unique `(0x02468acf, 3)`
+     and prose `a>>b` UNSAT), Poor Man's MaxSMT popsicles bit steps, and
+     `--tl 6` temporal `binsearch.c` verification over all 32 sorted indices.
 2. **Upstream Z3 fixes (PR #177 & PR #178):**
    - [PR 177](https://github.com/gsdlab/chocosolver/pull/177)
      (`kbak:fix/z3-symmetry-breaking-tiers`, commit `6965bbe7`): 4-tier global
@@ -116,11 +145,14 @@ consequences and validation outcomes.
      ground constant factors/divisors so linear programs with constant
      multiplication/division use native Z3 `Optimize` (`verif-add-overflow-mul`
      goes from `Pareto improvement limit reached` to certified optimum in 0.56s).
-3. **Next high-stress chapters:**
-   - Continue section-by-section into unstarted chapters that push Clafer's
-     temporal, quantifier, bit-level and optimization limits (Ch. 13 CRC,
-     Ch. 16 Toy decompiler, Ch. 17 Symbolic execution, Ch. 23 Toy solvers),
-     while retaining pending entries for out-of-profile source behavior.
+3. **Next high-stress targets:**
+   - All previously unstarted technical chapters (Ch. 5, 7, 13, 15, 16, 17, 21,
+     23) now have verified Clafer encodings and native replays. Next high-value
+     targets are the remaining `pending-review` technical subsections across
+     Ch. 3 (Equations), Ch. 4 (Proofs), Ch. 6 (Regular expressions), Ch. 8
+     (Puzzles), Ch. 14 (MaxSAT/MaxSMT: GCD/LCM), and Ch. 22 (Everything else),
+     plus remaining `reviewed-pending` items and triaging prose/glossary
+     chapters (Ch. 1, 2, 24–28).
 
 The completed recent batches include Base64 inverse decoding, UNIX calendar
 conversion and the source calculator's bounded binary language. Consult the

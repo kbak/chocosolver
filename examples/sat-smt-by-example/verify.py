@@ -39,6 +39,9 @@ from harness.problems.gray_code import check_case as check_gray_case
 from harness.problems.synthesis import check_case as check_synthesis_case
 from harness.problems.verification import check_case as check_verification_case
 from harness.problems.crc import check_case as check_crc_case
+from harness.problems.symbolic import check_case as check_symbolic_case
+from harness.problems.toy_decompiler import check_case as check_toy_decompiler_case
+from harness.problems.solvers import check_case as check_solvers_case
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from harness.problems.reference_problems import (
@@ -97,6 +100,9 @@ WORKLOAD_CHECKERS = {
     'synthesis': check_synthesis_case,
     'verification': check_verification_case,
     'crc': check_crc_case,
+    'symbolic': check_symbolic_case,
+    'toy-decompiler': check_toy_decompiler_case,
+    'solvers': check_solvers_case,
 }
 
 

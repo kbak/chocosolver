@@ -3211,9 +3211,10 @@
       "title": "Introduction",
       "pdf_page": 451,
       "printed_page": 449,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex"
+      "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex",
+      "note": "Prose architecture, implementation commentary, or external references without a standalone modeling instance."
     },
     {
       "id": "section.16.2",
@@ -3221,9 +3222,10 @@
       "title": "Data structure",
       "pdf_page": 451,
       "printed_page": 449,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex"
+      "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex",
+      "note": "Prose architecture, implementation commentary, or external references without a standalone modeling instance."
     },
     {
       "id": "section.16.3",
@@ -3231,8 +3233,11 @@
       "title": "Simple examples",
       "pdf_page": 453,
       "printed_page": 451,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "td-fahr-celsius",
+        "td-align2grain"
+      ],
       "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex"
     },
     {
@@ -3251,8 +3256,11 @@
       "title": "Division using multiplication",
       "pdf_page": 465,
       "printed_page": 463,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "td-compiler-opts",
+        "td-div-by-mult-64"
+      ],
       "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex"
     },
     {
@@ -3261,8 +3269,11 @@
       "title": "Obfuscation/deobfuscation",
       "pdf_page": 467,
       "printed_page": 465,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "td-deobf-bitwise",
+        "td-rewrite-temporal"
+      ],
       "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex"
     },
     {
@@ -3281,8 +3292,10 @@
       "title": "Evaluating expressions",
       "pdf_page": 473,
       "printed_page": 471,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "td-eval-aha-boundary"
+      ],
       "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex"
     },
     {
@@ -3291,9 +3304,14 @@
       "title": "Using Z3 SMT-solver for testing",
       "pdf_page": 474,
       "printed_page": 472,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "td-t5-obf-equiv"
+      ],
+      "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex",
+      "related_encodings": [
+        "td-div-by-mult-64"
+      ]
     },
     {
       "id": "section.16.7",
@@ -3311,9 +3329,10 @@
       "title": "Even simpler toy decompiler",
       "pdf_page": 478,
       "printed_page": 476,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex"
+      "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex",
+      "note": "Prose architecture, implementation commentary, or external references without a standalone modeling instance."
     },
     {
       "id": "section.16.8",
@@ -3321,9 +3340,10 @@
       "title": "Difference between toy decompiler and commercial-grade one",
       "pdf_page": 479,
       "printed_page": 477,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex"
+      "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex",
+      "note": "Prose architecture, implementation commentary, or external references without a standalone modeling instance."
     },
     {
       "id": "section.16.9",
@@ -3331,9 +3351,10 @@
       "title": "Further reading",
       "pdf_page": 479,
       "printed_page": 477,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex"
+      "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex",
+      "note": "Prose architecture, implementation commentary, or external references without a standalone modeling instance."
     },
     {
       "id": "section.16.10",
@@ -3341,9 +3362,10 @@
       "title": "The files",
       "pdf_page": 480,
       "printed_page": 478,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex"
+      "source_entry": "https://smt.st/current_tree/toy_decompiler/main.tex",
+      "note": "Prose architecture, implementation commentary, or external references without a standalone modeling instance."
     },
     {
       "id": "chapter.17",
@@ -3371,8 +3393,11 @@
       "title": "Swapping two values using XOR",
       "pdf_page": 481,
       "printed_page": 479,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "sym-xor-swap",
+        "sym-xor-swap-temporal"
+      ],
       "source_entry": "https://smt.st/current_tree/symbolic/main.tex"
     },
     {
@@ -3381,8 +3406,10 @@
       "title": "Change endianness",
       "pdf_page": 482,
       "printed_page": 480,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "sym-endian-swap"
+      ],
       "source_entry": "https://smt.st/current_tree/symbolic/main.tex"
     },
     {
@@ -3391,8 +3418,11 @@
       "title": "Fast Fourier transform",
       "pdf_page": 484,
       "printed_page": 482,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "sym-fft-4-real",
+        "sym-fft-8-real"
+      ],
       "source_entry": "https://smt.st/current_tree/symbolic/main.tex"
     },
     {
@@ -3401,8 +3431,10 @@
       "title": "Cyclic redundancy check",
       "pdf_page": 485,
       "printed_page": 483,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "sym-crc32-sensitivity"
+      ],
       "source_entry": "https://smt.st/current_tree/symbolic/main.tex"
     },
     {
@@ -3411,8 +3443,10 @@
       "title": "Linear congruential generator",
       "pdf_page": 489,
       "printed_page": 487,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "sym-lcg-seed"
+      ],
       "source_entry": "https://smt.st/current_tree/symbolic/main.tex"
     },
     {
@@ -3421,8 +3455,11 @@
       "title": "Path constraint",
       "pdf_page": 490,
       "printed_page": 488,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "sym-tgif-friday",
+        "sym-tgif-party"
+      ],
       "source_entry": "https://smt.st/current_tree/symbolic/main.tex"
     },
     {
@@ -3431,8 +3468,10 @@
       "title": "Division by zero",
       "pdf_page": 499,
       "printed_page": 497,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "sym-div-by-zero"
+      ],
       "source_entry": "https://smt.st/current_tree/symbolic/main.tex"
     },
     {
@@ -3441,8 +3480,10 @@
       "title": "Merge sort",
       "pdf_page": 499,
       "printed_page": 497,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "sym-merge-sort"
+      ],
       "source_entry": "https://smt.st/current_tree/symbolic/main.tex"
     },
     {
@@ -3451,9 +3492,10 @@
       "title": "Extending Expr class",
       "pdf_page": 499,
       "printed_page": 497,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/symbolic/main.tex"
+      "source_entry": "https://smt.st/current_tree/symbolic/main.tex",
+      "note": "Prose discussion or external references without a standalone modeling instance."
     },
     {
       "id": "subsection.17.1.10",
@@ -3461,9 +3503,10 @@
       "title": "Conclusion",
       "pdf_page": 499,
       "printed_page": 497,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/symbolic/main.tex"
+      "source_entry": "https://smt.st/current_tree/symbolic/main.tex",
+      "note": "Prose discussion or external references without a standalone modeling instance."
     },
     {
       "id": "section.17.2",
@@ -3471,9 +3514,10 @@
       "title": "Further reading",
       "pdf_page": 500,
       "printed_page": 498,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/symbolic/main.tex"
+      "source_entry": "https://smt.st/current_tree/symbolic/main.tex",
+      "note": "Prose discussion or external references without a standalone modeling instance."
     },
     {
       "id": "section.17.3",
@@ -3481,9 +3525,10 @@
       "title": "Tools",
       "pdf_page": 500,
       "printed_page": 498,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/symbolic/main.tex"
+      "source_entry": "https://smt.st/current_tree/symbolic/main.tex",
+      "note": "Prose discussion or external references without a standalone modeling instance."
     },
     {
       "id": "section.17.4",
@@ -3491,9 +3536,10 @@
       "title": "Examples",
       "pdf_page": 500,
       "printed_page": 498,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/symbolic/main.tex"
+      "source_entry": "https://smt.st/current_tree/symbolic/main.tex",
+      "note": "Prose discussion or external references without a standalone modeling instance."
     },
     {
       "id": "chapter.18",
@@ -4101,8 +4147,10 @@
       "title": "Simplest SAT solver in ~120 lines",
       "pdf_page": 614,
       "printed_page": 612,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "solver-popcnt4-cnf"
+      ],
       "source_entry": "https://smt.st/current_tree/solvers/main.tex"
     },
     {
@@ -4111,8 +4159,10 @@
       "title": "SAT solvers with watched literals/lists",
       "pdf_page": 615,
       "printed_page": 613,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "solver-satwl-factor8"
+      ],
       "source_entry": "https://smt.st/current_tree/solvers/main.tex"
     },
     {
@@ -4131,8 +4181,10 @@
       "title": "Simple adder in SAT/SMT",
       "pdf_page": 616,
       "printed_page": 614,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "solver-mk85-adder4"
+      ],
       "source_entry": "https://smt.st/current_tree/solvers/main.tex"
     },
     {
@@ -4141,8 +4193,10 @@
       "title": "Combinatorial optimization",
       "pdf_page": 623,
       "printed_page": 621,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "solver-mk85-gcd-opt"
+      ],
       "source_entry": "https://smt.st/current_tree/solvers/main.tex"
     },
     {
@@ -4151,8 +4205,10 @@
       "title": "Making (almost) barrel shifter in my toy-level SMT solver",
       "pdf_page": 624,
       "printed_page": 622,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "solver-mk85-barrel-shifter"
+      ],
       "source_entry": "https://smt.st/current_tree/solvers/main.tex"
     },
     {
@@ -4161,8 +4217,11 @@
       "title": "A poor man\u2019s MaxSMT",
       "pdf_page": 626,
       "printed_page": 624,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "solver-mk85-maxsmt-popsicles",
+        "solver-mk85-binsearch-temporal"
+      ],
       "source_entry": "https://smt.st/current_tree/solvers/main.tex"
     },
     {
