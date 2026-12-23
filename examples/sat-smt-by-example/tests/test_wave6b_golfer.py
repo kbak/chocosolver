@@ -18,7 +18,7 @@ class TestWave6BGolferTable(unittest.TestCase):
     def test_table_generator_parity(self):
         tdir = ROOT / "social-golfer/table"
         expected = sgp_table_gen.generate_table_files(ROOT / "social-golfer/table_schedules.json")
-        self.assertEqual(len(expected), 97)
+        self.assertEqual(len(expected), 102)
         for name, text in expected.items():
             path = tdir / name
             self.assertTrue(path.is_file(), f"Missing generated file {name}")
@@ -33,7 +33,7 @@ class TestWave6BGolferTable(unittest.TestCase):
             if info["schedule"] is not None:
                 verify_sgp_schedule(info["schedule"], info["groups"], info["players"], info["weeks"], True)
                 wit += 1
-        self.assertEqual(wit, 44)
+        self.assertEqual(wit, 49)
 
     def test_algebraic_ag2_reproducibility(self):
         for case, q, weeks in sgp_table_gen.ALGEBRAIC_AG2_CASES:

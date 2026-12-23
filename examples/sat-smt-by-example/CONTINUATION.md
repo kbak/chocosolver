@@ -258,6 +258,40 @@ consequences and validation outcomes.
        and PR #172 remove the 0.6.1 frontend OOM and Alloy wraparound; all four
        compile cleanly and hit the 60s solver limit across Choco, Z3, and Alloy.
      Chapter 18 is now 100% covered across all eligible items.
+   - Completed Wave 7 — all previously excluded textbook OSS problems plus
+     remaining feasible Ch. 11 and Ch. 12 gaps (`0.6.2-dev+627ce7be`, 13 new
+     encodings, 35 new `.cfr` files + native replays in
+     `harness/native/wave7_native.py` + `tests/test_wave7.py`):
+     - `surd-19487171` (§3.17): Z3 proves `(11,7)` unique for no-overflow
+       `x^y = 19487171`, proves `19487172` UNSAT, and contrasts with a spurious
+       32-bit modular cube root (`mod 2^32`).
+     - `regex-backref-factor` (§22.2.1): Choco, Z3, and Alloy enumerate all
+       `^(11+?)\1+$` factorizations of 15 (compact & 15-cell) and 91, and prove
+       prime 17 UNSAT.
+     - `synth-rockey-io` (§15.2.2): Z3 synthesizes a 3-step 4-register 16-bit
+       program from all 5 exact book I/O pairs, proves 2-step UNSAT, and
+       validates the printed 4-step NOP, 5-step, and 6-step programs.
+     - `synth-ascii-const-load` (§15.2.5): Choco & Z3 universal 32-bit
+       known-bit abstract semantics (answering p. 433's `ForAll` note)
+       synthesizes universally valid 4-step loaders (`0x0badf00d`, `0x12345678`)
+       and 2-step alphanumeric `0x0`, proves 3-step `0x0badf00d` UNSAT,
+       validates 5-step `0xf3c37766`, and exposes that the book's p. 432 8-step
+       alphabetic sequence for `0x0` is overfitted to 30 random chains (`UNSAT`
+       universally; returns non-zero on `EAX=0`).
+     - `crypto-megahash-4round` (§19.2) & `crypto-simple-hash` (§19.2.7):
+       Z3 proves `crypto/1.c` 4-round `megahash` has GF(2) rank 87/128 (so its
+       hardcoded target is UNSAT) and synthesizes a colliding 128-bit preimage;
+       a 100% pure-Boolean 64-bit bit-circuit enumerates all 16 exact preimages
+       of `crypto/hash/3.py` (incl. `1234567890`) plus `4.py` and `5.py`.
+     - `transversal-driver8` & `transversal-three-seq` (§12.3): Choco, Z3, and
+       Alloy pass order-8 transversal exact-cover mate enumeration (70 cands)
+       and 3-stage sequential `3-MOLS` (`MOLS.py --MOLS3`, orders 3 UNSAT, 4, 5,
+       7 `3-MOLS7.txt`, 8 `3-MOLS8.txt`).
+     - 5 more Ch. 11 Social Golfer `>24h` Kissat cases (`6-4-7`, `7-3-10`
+       `KTS(21)`, `8-3-11`, `7-4-9` `RBIBD(28,4,1)`, `8-4-9`) constructed via
+       exact cyclic/Kirkman starters and witness-validated in Clafer Choco.
+     - Triaged the 4 pure-link/commentary sections (`18.10`, `19.1.1`, `19.2.5`,
+       `19.2.6`) honestly to `reference-only` (`0 not-modeled` remaining).
 2. **Upstream solver fixes (PR #177, PR #178 & PR #180):**
    - [PR 177](https://github.com/gsdlab/chocosolver/pull/177)
      (`kbak:fix/z3-symmetry-breaking-tiers`, commit `6965bbe7`): 4-tier global
@@ -281,15 +315,16 @@ consequences and validation outcomes.
 3. **Current study frontier (complete audit of the April 21, 2026 edition):**
    - Every chapter (Chapters 1–28) of the 636-page April 21, 2026 book has now
      been audited and modeled across all feasible items: **0 `pending-review`**,
-     **0 `scope-review`**, **305 `pilot-checked`**, **106 `reference-only`**,
-     **92 `container`**, **9 `not-modeled`** (`excluded-assistant`), **2
-     `awaiting-source-data`**, **18 `reviewed-pending`**, and **5
-     `pilot-in-progress`** (669 encodings: 604 `checked`, 64 `inconclusive`, 1
-     `blocked-implementation` fixed in PR #178).
-   - Every remaining `reviewed-pending` (9 >24h Kissat Social Golfer cases + 9
-     large-scale Ch. 12 MOLS / DRAT-certificate cases) and `pilot-in-progress`
-     (5 large-scale Ch. 12 MOLS search cases) represents a genuine solver-scale
-     or proof-certificate boundary rather than unmodeled book content.
+     **0 `scope-review`**, **0 `not-modeled`**, **318 `pilot-checked`**,
+     **110 `reference-only`**, **92 `container`**, **2 `awaiting-source-data`**,
+     **11 `reviewed-pending`**, and **5 `pilot-in-progress`** (682 encodings:
+     617 `checked`, 64 `inconclusive`, 1 `blocked-implementation` fixed in
+     PR #178).
+   - Every remaining `reviewed-pending` (4 Ch. 11 Social Golfer cases: 2
+     Tarry-UNSAT `6-6-4`/`6-6-7` + 2 open `8-4-10`/`9-4-11`; and 7 large-scale
+     Ch. 12 MOLS / DRAT-certificate cases) and `pilot-in-progress` (5 Ch. 12
+     large-scale MOLS search cases) represents a genuine SAT/CP scale or
+     DRAT-proof boundary rather than unmodeled book content.
 
 The completed recent batches include Base64 inverse decoding, UNIX calendar
 conversion and the source calculator's bounded binary language. Consult the

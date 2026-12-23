@@ -52,6 +52,7 @@ from harness.problems.wave5_extra import check_case as check_wave5_extra_case
 from harness.problems.wave6_extra import check_case as check_wave6_extra_case
 from harness.problems.golfer_table import check_case as check_golfer_table_case
 from harness.problems.wave6c_extra import check_case as check_wave6c_extra_case
+from harness.problems.wave7_extra import check_case as check_wave7_extra_case
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from harness.problems.reference_problems import (
@@ -123,6 +124,7 @@ WORKLOAD_CHECKERS = {
     'wave6_extra': check_wave6_extra_case,
     'golfer_table': check_golfer_table_case,
     'wave6c_extra': check_wave6c_extra_case,
+    'wave7_extra': check_wave7_extra_case,
 }
 
 

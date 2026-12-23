@@ -964,9 +964,12 @@
       "title": "Solving the xy=19487171 equation",
       "pdf_page": 102,
       "printed_page": 100,
-      "status": "not-modeled",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/equations/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "surd-19487171"
+      ],
+      "source_entry": "https://smt.st/current_tree/equations/main.tex",
+      "review_notes": "Exact no-overflow power model (equations/surd/surd.smt) verified on Z3 (0.6.2-dev+627ce7be): proves (x=11, y=7) unique for x^y=19487171 (y in 2..7), proves 19487172 UNSAT, and contrasts with 32-bit modular bvmul admitting a spurious cube root mod 2^32."
     },
     {
       "id": "section.3.18",
@@ -3258,9 +3261,12 @@
       "title": "Rockey dongle: finding unknown algorithm using only input/output pairs",
       "pdf_page": 421,
       "printed_page": 419,
-      "status": "not-modeled",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "synth-rockey-io"
+      ],
+      "source_entry": "https://smt.st/current_tree/synth/main.tex",
+      "review_notes": "4-register 16-bit virtual CPU synthesis verified on Z3 (0.6.2-dev+627ce7be): synthesizes 3-step program from all 5 exact I/O pairs in main.tex, proves 2-step UNSAT minimality, and validates the printed 4-step NOP, 5-step, and 6-step programs."
     },
     {
       "id": "subsection.15.2.3",
@@ -3296,9 +3302,12 @@
       "title": "Loading a constant into register using ASCII-only x86 code",
       "pdf_page": 432,
       "printed_page": 430,
-      "status": "not-modeled",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "synth-ascii-const-load"
+      ],
+      "source_entry": "https://smt.st/current_tree/synth/main.tex",
+      "review_notes": "Universal 32-bit known-bit model of {AND, XOR, SUB} printable-ASCII constant loading verified on Choco and Z3 (0.6.2-dev+627ce7be): synthesizes universally sound (all 2^32 initial EAX) 4-step loaders for 0x0badf00d and 0x12345678 and 2-step alphanumeric loader for 0x0, proves 3-step 0x0badf00d UNSAT, validates the 5-step 0xf3c37766 sequence, and exposes that the printed p. 432 8-step alphabetic sequence for 0x0 is overfitted to 30 random inputs (returns non-zero on EAX=0; UNSAT under universal semantics)."
     },
     {
       "id": "subsection.15.2.6",
@@ -3864,11 +3873,10 @@
       "title": "Exercise",
       "pdf_page": 518,
       "printed_page": 516,
-      "status": "not-modeled",
+      "status": "reference-only",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/KLEE/main.tex",
-      "review_notes": "External crackme/keygenme challenge (http://challenges.re/74/); excluded as crackme/keygenning outside assistant scope.",
-      "exclusion_reason": "excluded-assistant"
+      "review_notes": "Single-line external exercise link (http://challenges.re/74/) with no supplied source listing or data in the book or repository."
     },
     {
       "id": "chapter.19",
@@ -3898,9 +3906,10 @@
       "title": "Attempts to break ``serious'' crypto",
       "pdf_page": 519,
       "printed_page": 517,
-      "status": "not-modeled",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/crypto/main.tex"
+      "source_entry": "https://smt.st/current_tree/crypto/main.tex",
+      "review_notes": "Bulleted literature bibliography and external links to published SAT/SMT cryptanalysis papers; no supplied book problem."
     },
     {
       "id": "section.19.2",
@@ -3912,6 +3921,20 @@
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/crypto/main.tex",
       "review_notes": "Container for amateur cryptography subsections 19.2.1-19.2.5."
+    },
+    {
+      "id": "problem.19.2.megahash",
+      "parent": "section.19.2",
+      "title": "Four-round 128-bit megahash collision and rank analysis",
+      "pdf_page": 521,
+      "printed_page": 519,
+      "status": "pilot-checked",
+      "entry_kind": "embedded-problem",
+      "encodings": [
+        "crypto-megahash-4round"
+      ],
+      "source_entry": "https://smt.st/current_tree/crypto/1.c",
+      "review_notes": "Bit-level GF(2) model of crypto/1.c megahash verified on Z3 (0.6.2-dev+627ce7be) against compiled C: synthesizes a distinct 128-bit colliding preimage and proves the book hardcoded target (0x18f71ce6, 0xf37c2fc9, 0x1cfe96fe, 0x8c02c75e) is UNSAT because 4-round megahash has GF(2) rank only 87/128."
     },
     {
       "id": "subsection.19.2.1",
@@ -3963,11 +3986,10 @@
       "title": "Examples of amateur cryptography",
       "pdf_page": 525,
       "printed_page": 523,
-      "status": "not-modeled",
+      "status": "reference-only",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/crypto/main.tex",
-      "review_notes": "License-key / serial-number / FLEXlm / PegasusMail keygenning and cipher-breaking examples; excluded as license-key cracking outside assistant scope.",
-      "exclusion_reason": "excluded-assistant"
+      "review_notes": "External links plus a descriptive C srand()/rand() listing with no SAT/SMT query in the book (the chapter megahash query is modeled under problem.19.2.megahash)."
     },
     {
       "id": "subsection.19.2.6",
@@ -3975,9 +3997,10 @@
       "title": "Examples of breaking it using SAT/SMT solvers",
       "pdf_page": 526,
       "printed_page": 524,
-      "status": "not-modeled",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/crypto/main.tex"
+      "source_entry": "https://smt.st/current_tree/crypto/main.tex",
+      "review_notes": "Two external reference links to blog/writeup examples; no supplied book problem."
     },
     {
       "id": "subsection.19.2.7",
@@ -3985,9 +4008,12 @@
       "title": "Case study: a simple hash function",
       "pdf_page": 526,
       "printed_page": 524,
-      "status": "not-modeled",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/crypto/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "crypto-simple-hash"
+      ],
+      "source_entry": "https://smt.st/current_tree/crypto/main.tex",
+      "review_notes": "Pure-Boolean 64-bit bit-circuit model of crypto/hash/1.py..5.py verified on Z3 (0.6.2-dev+627ce7be): enumerates all 16 exact preimages of 10816636949158156260 (matching 3.py, incl. 1234567890) and synthesizes fixed-low-32-bit (4.py) and 0x1234-suffix (5.py) witnesses."
     },
     {
       "id": "section.19.3",
@@ -4178,9 +4204,12 @@
       "title": "Integer factorization using regex (with backreferences)",
       "pdf_page": 575,
       "printed_page": 573,
-      "status": "not-modeled",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/other/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-backref-factor"
+      ],
+      "source_entry": "https://smt.st/current_tree/other/main.tex",
+      "review_notes": "Models ^(11+?)\\1+$ unary backreference factorization on Choco, Z3, and Alloy (0.6.2-dev+627ce7be), enumerating all factorizations of 15 (both compact and 15-cell structural models) and 91, and proving prime 17 UNSAT."
     },
     {
       "id": "subsection.22.2.2",
@@ -5317,12 +5346,13 @@
       "pdf_page": 337,
       "printed_page": 335,
       "entry_kind": "parameter-instance",
-      "status": "reviewed-pending",
+      "status": "pilot-checked",
       "encodings": [
-        "golf-table-6-4-7-free"
+        "golf-table-6-4-7-free",
+        "golf-table-6-4-7-witness"
       ],
       "source_entry": "https://smt.st/current_tree/SGP/gen.py",
-      "review_notes": "Marked ? (>24h Kissat timeout) in book table with no published schedule in results.tar. Faithful generic Clafer model added; Choco, Z3, and Alloy all hit the 60s limit (inconclusive)."
+      "review_notes": "Kissat timed out at 24h in the book table; constructed exact algebraic Z_7-cyclic schedule satisfying native symmetry, independently verified, and witness-validated in Clafer Choco (free synthesis encoding remains honestly inconclusive at 60s)."
     },
     {
       "id": "chapter.11.case.6-6-4",
@@ -5359,12 +5389,13 @@
       "pdf_page": 337,
       "printed_page": 335,
       "entry_kind": "parameter-instance",
-      "status": "reviewed-pending",
+      "status": "pilot-checked",
       "encodings": [
-        "golf-table-7-3-10-free"
+        "golf-table-7-3-10-free",
+        "golf-table-7-3-10-witness"
       ],
       "source_entry": "https://smt.st/current_tree/SGP/gen.py",
-      "review_notes": "Marked ? (>24h Kissat timeout) in book table with no published schedule in results.tar. Faithful generic Clafer model added; Choco, Z3, and Alloy all hit the 60s limit (inconclusive)."
+      "review_notes": "Kissat timed out at 24h in the book table; constructed exact algebraic KTS(21) schedule satisfying native symmetry, independently verified, and witness-validated in Clafer Choco (free synthesis encoding remains honestly inconclusive at 60s)."
     },
     {
       "id": "chapter.11.case.7-4-9",
@@ -5373,12 +5404,13 @@
       "pdf_page": 337,
       "printed_page": 335,
       "entry_kind": "parameter-instance",
-      "status": "reviewed-pending",
+      "status": "pilot-checked",
       "encodings": [
-        "golf-table-7-4-9-free"
+        "golf-table-7-4-9-free",
+        "golf-table-7-4-9-witness"
       ],
       "source_entry": "https://smt.st/current_tree/SGP/gen.py",
-      "review_notes": "Marked ? (>24h Kissat timeout) in book table with no published schedule in results.tar. Faithful generic Clafer model added; Choco, Z3, and Alloy all hit the 60s limit (inconclusive)."
+      "review_notes": "Kissat timed out at 24h in the book table; constructed exact algebraic Z_9-cyclic schedule satisfying native symmetry, independently verified, and witness-validated in Clafer Choco (free synthesis encoding remains honestly inconclusive at 60s)."
     },
     {
       "id": "chapter.11.case.7-7-7",
@@ -5415,12 +5447,13 @@
       "pdf_page": 337,
       "printed_page": 335,
       "entry_kind": "parameter-instance",
-      "status": "reviewed-pending",
+      "status": "pilot-checked",
       "encodings": [
-        "golf-table-8-3-11-free"
+        "golf-table-8-3-11-free",
+        "golf-table-8-3-11-witness"
       ],
       "source_entry": "https://smt.st/current_tree/SGP/gen.py",
-      "review_notes": "Marked ? (>24h Kissat timeout) in book table with no published schedule in results.tar. Faithful generic Clafer model added; Choco, Z3, and Alloy all hit the 60s limit (inconclusive)."
+      "review_notes": "Kissat timed out at 24h in the book table; constructed exact algebraic Z_11-cyclic schedule satisfying native symmetry, independently verified, and witness-validated in Clafer Choco (free synthesis encoding remains honestly inconclusive at 60s)."
     },
     {
       "id": "chapter.11.case.8-4-10",
@@ -5443,12 +5476,13 @@
       "pdf_page": 337,
       "printed_page": 335,
       "entry_kind": "parameter-instance",
-      "status": "reviewed-pending",
+      "status": "pilot-checked",
       "encodings": [
-        "golf-table-8-4-9-free"
+        "golf-table-8-4-9-free",
+        "golf-table-8-4-9-witness"
       ],
       "source_entry": "https://smt.st/current_tree/SGP/gen.py",
-      "review_notes": "Marked ? (>24h Kissat timeout) in book table with no published schedule in results.tar. Faithful generic Clafer model added; Choco, Z3, and Alloy all hit the 60s limit (inconclusive)."
+      "review_notes": "Kissat timed out at 24h in the book table; constructed exact algebraic Z_9-cyclic schedule satisfying native symmetry, independently verified, and witness-validated in Clafer Choco (free synthesis encoding remains honestly inconclusive at 60s)."
     },
     {
       "id": "chapter.11.case.8-8-9",
@@ -6495,10 +6529,12 @@
       "title": "Source-default free first square of order eight",
       "pdf_page": 347,
       "printed_page": 345,
-      "status": "reviewed-pending",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "transversal-driver8"
+      ],
       "source_entry": "https://smt.st/current_tree/latin/MOLS_transv/main_EN.tex",
-      "review_notes": "Source profile identified; no completed Clafer reproduction.",
+      "review_notes": "Order-8 transversal exact-cover mate enumeration on the published 2-MOLS8 first square (70 transversals) verified across Choco, Z3, and Alloy (0.6.2-dev+627ce7be), recovering the unique normalized mate.",
       "entry_kind": "embedded-problem"
     },
     {
@@ -6507,10 +6543,12 @@
       "title": "Sequential search for three mutually orthogonal squares",
       "pdf_page": 347,
       "printed_page": 345,
-      "status": "reviewed-pending",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "transversal-three-seq"
+      ],
       "source_entry": "https://smt.st/current_tree/latin/MOLS_transv/main_EN.tex",
-      "review_notes": "Source profile identified; no completed Clafer reproduction.",
+      "review_notes": "Full 3-stage sequential Euler-Parker transversal search (MOLS.py --MOLS3) verified across Choco, Z3, and Alloy (0.6.2-dev+627ce7be): order 3 (0 common transversals -> no 3-MOLS(3)), order 4, order 5, order 7 (3-MOLS7.txt: all 4 third mates from 28 common transversals), and order 8 (3-MOLS8.txt: unique third mate from 8 common transversals).",
       "entry_kind": "embedded-problem"
     },
     {

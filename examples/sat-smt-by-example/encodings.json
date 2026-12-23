@@ -17902,6 +17902,354 @@
         "z3": "Normalized 2-MOLS(6) consistency base passed (1.34s), but full UNSAT search returned UNKNOWN timeout at 55s; no semantic conclusion.",
         "alloy": "Normalized 2-MOLS(6) full UNSAT search exceeded the 60-second check limit; no semantic conclusion."
       }
+    },
+    {
+      "id": "surd-19487171",
+      "section": "section.3.17",
+      "model": "surd/surd-19487171.cfr",
+      "projection": null,
+      "backends": [
+        "z3"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/equations/surd/surd.smt",
+        "https://smt.st/current_tree/equations/surd/main_EN.tex"
+      ],
+      "status": "checked",
+      "workload": "wave7_extra",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "backend_options": {
+        "z3": [
+          "--timeout",
+          "55000"
+        ]
+      },
+      "semantic_relation": "Find x, y in 2..7 with no-overflow 32-bit x^y = 19487171 (unique: x=11, y=7), prove 19487172 UNSAT, and contrast with 32-bit modular multiplication admitting a spurious cube root mod 2^32.",
+      "checks": {
+        "z3": "Unique (11,7) root, 19487172 UNSAT, and modular 2^32 cube-root contrast passed (16.76s)."
+      }
+    },
+    {
+      "id": "regex-backref-factor",
+      "section": "subsection.22.2.1",
+      "model": "regex-sat/factor-15.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/other/regex_SAT/main.tex"
+      ],
+      "status": "checked",
+      "workload": "wave7_extra",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "semantic_relation": "Faithful unary backreference factorization ^(11+?)\\1+$ on \"1\"*n (both compact and 15-cell structural encodings): enumerates all factor pairs of 15 and 91, and proves prime 17 UNSAT.",
+      "checks": {
+        "choco": "All factor pairs of 15 (compact & 15-cell) and 91 enumerated; prime 17 UNSAT (3.24s).",
+        "z3": "All factor pairs of 15 (compact & 15-cell) and 91 enumerated; prime 17 UNSAT (3.72s).",
+        "alloy": "All factor pairs of 15 (compact & 15-cell) and 91 enumerated; prime 17 UNSAT (17.91s)."
+      }
+    },
+    {
+      "id": "synth-rockey-io",
+      "section": "subsection.15.2.2",
+      "model": "synthesis/rockey/rockey-3step.cfr",
+      "projection": null,
+      "backends": [
+        "z3"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/synth/pgm/rockey/files/rockey4_algo_search.py",
+        "https://smt.st/current_tree/synth/pgm/rockey/main.tex"
+      ],
+      "status": "checked",
+      "workload": "wave7_extra",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "backend_options": {
+        "z3": [
+          "--timeout",
+          "55000"
+        ]
+      },
+      "semantic_relation": "4-register 16-bit virtual CPU synthesis over {*, -, +, ^, |, &} and constants 0..63 (forbidden on first/last steps): synthesizes 3-step program from all 5 exact I/O pairs, proves 2-step UNSAT, and validates 4-step NOP, 5-step, and 6-step book programs.",
+      "checks": {
+        "z3": "3-step synthesis, 2-step UNSAT, and 4/5/6-step witness validations passed (17.21s)."
+      }
+    },
+    {
+      "id": "synth-ascii-const-load",
+      "section": "subsection.15.2.5",
+      "model": "synthesis/ascii-load/load-0badf00d-4step.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/synth/pgm/load/load_const.py",
+        "https://smt.st/current_tree/synth/pgm/load/main.tex"
+      ],
+      "status": "checked",
+      "workload": "wave7_extra",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "semantic_relation": "Universal 32-bit known-bit abstract semantics for {AND, XOR, SUB} with printable ASCII (0x21..0x7e) or alphanumeric (0-9A-Za-z) immediates across all 2^32 initial EAX values; synthesizes universal 4-step 0x0badf00d/0x12345678 and 2-step alphanumeric 0x0 loaders, proves 3-step 0x0badf00d UNSAT, validates 5-step 0xf3c37766, and proves the p. 432 8-step alphabetic sequence is not universal (UNSAT).",
+      "checks": {
+        "choco": "All 4 universal synthesis/witness checks and both UNSAT proofs passed (17.24s).",
+        "z3": "All 4 universal synthesis/witness checks and both UNSAT proofs passed (10.27s)."
+      },
+      "resource_limited": {
+        "alloy": "Multi-scenario 32-bit known-bit workload exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "crypto-megahash-4round",
+      "section": "problem.19.2.megahash",
+      "model": "crypto/megahash/megahash-4round-collision.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/crypto/1.c",
+        "https://smt.st/current_tree/crypto/amateur.tex"
+      ],
+      "status": "checked",
+      "workload": "wave7_extra",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "semantic_relation": "Pure GF(2) bit-level model of 4-round 128-bit megahash(uint32_t buf[4]): synthesizes a distinct colliding preimage for a reachable digest and proves the book hardcoded target (0x18f71ce6, 0xf37c2fc9, 0x1cfe96fe, 0x8c02c75e) is unreachable (UNSAT, GF(2) rank 87/128).",
+      "checks": {
+        "z3": "128-bit collision synthesis and book-target UNSAT proof passed and matched compiled crypto/1.c (3.13s)."
+      },
+      "resource_limited": {
+        "choco": "Collision synthesis over 128-bit GF(2) system exceeded the 60-second check limit (book-target UNSAT passes in 1.24s); no full workload conclusion.",
+        "alloy": "Book-target UNSAT proof over 128-bit GF(2) system exceeded the 60-second check limit (collision passes in 7.27s); no full workload conclusion."
+      }
+    },
+    {
+      "id": "crypto-simple-hash",
+      "section": "subsection.19.2.7",
+      "model": "crypto/simple-hash/hash-preimage-all16.cfr",
+      "projection": null,
+      "backends": [
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/crypto/hash/1.py",
+        "https://smt.st/current_tree/crypto/hash/3.py",
+        "https://smt.st/current_tree/crypto/hash/4.py",
+        "https://smt.st/current_tree/crypto/hash/5.py"
+      ],
+      "status": "checked",
+      "workload": "wave7_extra",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "backend_options": {
+        "z3": [
+          "--timeout",
+          "55000"
+        ]
+      },
+      "semantic_relation": "100% pure-Boolean 64-bit bit-circuit model of crypto/hash/1.py..5.py (shift-add *C1, logarithmic barrel rotations, ripple-carry +C3, CRT end-around-carry mod-15/mod-60): enumerates all 16 exact preimages of 10816636949158156260 (incl. 1234567890) and solves both fixed-low-32-bit (4.py) and 0x1234-suffix (5.py) queries.",
+      "checks": {
+        "z3": "Complete enumeration of all 16 preimages plus 4.py and 5.py witnesses matched crypto/hash/3.py (10.10s)."
+      },
+      "resource_limited": {
+        "alloy": "64-bit shift-add multiplier circuit exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "transversal-driver8",
+      "section": "problem.12.3.driver8",
+      "model": "transversal-mates/driver8-cover.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/latin/MOLS_transv/MOLS.py",
+        "https://smt.st/current_tree/latin/MOLS_naive/2-MOLS8.txt"
+      ],
+      "status": "checked",
+      "workload": "wave7_extra",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "semantic_relation": "Exact-cover transversal mate enumeration on the published 2-MOLS8 order-8 first square (70 candidate transversals), recovering the unique normalized orthogonal mate.",
+      "checks": {
+        "choco": "Unique normalized order-8 mate recovered from 70 transversals (1.20s).",
+        "z3": "Unique normalized order-8 mate recovered from 70 transversals (0.97s).",
+        "alloy": "Unique normalized order-8 mate recovered from 70 transversals (1.78s)."
+      }
+    },
+    {
+      "id": "transversal-three-seq",
+      "section": "problem.12.3.three",
+      "model": "transversal-mates/seq3-order8-stage3.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/latin/MOLS_transv/MOLS.py",
+        "https://smt.st/current_tree/latin/MOLS_naive/3-MOLS7.txt",
+        "https://smt.st/current_tree/latin/MOLS_naive/3-MOLS8.txt"
+      ],
+      "status": "checked",
+      "workload": "wave7_extra",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "semantic_relation": "Three-stage sequential Euler-Parker transversal search (MOLS.py --MOLS3): order-3 Stage 2 + 0 common transversals (no 3-MOLS(3)), order-4 & order-5 Stages 2-3, and Stage 3 common transversal covers on published 3-MOLS7 (28 cands -> 4 third mates) and 3-MOLS8 (8 cands -> unique third mate).",
+      "checks": {
+        "choco": "All sequential 3-MOLS transversal stages (orders 3, 4, 5, 7, 8) verified (7.37s).",
+        "z3": "All sequential 3-MOLS transversal stages (orders 3, 4, 5, 7, 8) verified (6.04s).",
+        "alloy": "All sequential 3-MOLS transversal stages (orders 3, 4, 5, 7, 8) verified (7.84s)."
+      }
+    },
+    {
+      "id": "golf-table-6-4-7-witness",
+      "section": "chapter.11.case.6-4-7",
+      "model": "social-golfer/table/6-4-7-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "6-4-7",
+      "golfer_mode": "witness",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "semantic_relation": "6 groups of 4 over 7 weeks; every golfer plays once per week and each pair meets at most once. Preserve native symmetry rules. Exact algebraic Z_7-cyclic schedule (book Kissat timed out at 24h) fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checks": {
+        "choco": "Supplied Z_7-cyclic 6-4-7 schedule validated against full generic Social Golfer constraints with native symmetry (2.10s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-7-3-10-witness",
+      "section": "chapter.11.case.7-3-10",
+      "model": "social-golfer/table/7-3-10-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "7-3-10",
+      "golfer_mode": "witness",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "semantic_relation": "7 groups of 3 over 10 weeks; every golfer plays once per week and each pair meets at most once. Preserve native symmetry rules. Exact algebraic KTS(21) schedule (book Kissat timed out at 24h) fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checks": {
+        "choco": "Supplied KTS(21) 7-3-10 schedule validated against full generic Social Golfer constraints with native symmetry (2.04s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-8-3-11-witness",
+      "section": "chapter.11.case.8-3-11",
+      "model": "social-golfer/table/8-3-11-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "8-3-11",
+      "golfer_mode": "witness",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "semantic_relation": "8 groups of 3 over 11 weeks; every golfer plays once per week and each pair meets at most once. Preserve native symmetry rules. Exact algebraic Z_11-cyclic schedule (book Kissat timed out at 24h) fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checks": {
+        "choco": "Supplied Z_11-cyclic 8-3-11 schedule validated against full generic Social Golfer constraints with native symmetry (2.07s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-7-4-9-witness",
+      "section": "chapter.11.case.7-4-9",
+      "model": "social-golfer/table/7-4-9-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "7-4-9",
+      "golfer_mode": "witness",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "semantic_relation": "7 groups of 4 over 9 weeks; every golfer plays once per week and each pair meets at most once. Preserve native symmetry rules. Exact algebraic Z_9-cyclic schedule (book Kissat timed out at 24h) fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checks": {
+        "choco": "Supplied Z_9-cyclic 7-4-9 schedule validated against full generic Social Golfer constraints with native symmetry (2.40s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-8-4-9-witness",
+      "section": "chapter.11.case.8-4-9",
+      "model": "social-golfer/table/8-4-9-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "8-4-9",
+      "golfer_mode": "witness",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "semantic_relation": "8 groups of 4 over 9 weeks; every golfer plays once per week and each pair meets at most once. Preserve native symmetry rules. Exact algebraic Z_9-cyclic schedule (book Kissat timed out at 24h) fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checks": {
+        "choco": "Supplied Z_9-cyclic 8-4-9 schedule validated against full generic Social Golfer constraints with native symmetry (2.07s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
     }
   ]
 }
