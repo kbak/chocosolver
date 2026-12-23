@@ -275,7 +275,13 @@ def _crc_cracker_16_temporal_model(
     samples: list[int],
     must_be: list[int],
 ) -> str:
-    """Emit temporal LFSR CRC-16 parameter cracker (--tl 9, ticks t0..t8)."""
+    """Emit temporal LFSR CRC-16 parameter cracker (--tl 9, ticks t0..t8).
+
+    Note: S0 and S1 declare separate b0..b15 children rather than inheriting from a
+    shared `abstract final Crc16Lane`: sharing b0..b15 under an abstract parent gives
+    each bit scope 2 across both lanes, triggering >60s atom-symmetry timeouts on
+    Z3 and Alloy uniqueness proofs (profiled in FINDINGS.md).
+    """
     lines = [
         f"// {header}",
         "final Poly",

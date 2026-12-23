@@ -84,12 +84,15 @@ def models() -> dict[str, str]:
         "  [ libA = 999 && libC = 999 ]\n"
     )
 
-    # Encoding B: Idiomatic Clafer Feature Model (NO 999 sentinel! Optional packages + mux versions!)
+    # Encoding B: Idiomatic Clafer Feature Model (NO 999 sentinel! Encapsulated optional packages)
     fm_base = (
         "//# OPTIONS --minint=0 --maxint=40\n"
-        "// SSBE 22.5.1 idiomatic Clafer feature model: optional libraries eliminate the 999-sentinel bug.\n"
-        "abstract InstalledLib\n"
+        "// SSBE 22.5.1 idiomatic Clafer feature model: optional packages eliminate the 999-sentinel bug.\n"
+        "// Dependencies live inside each optional package so absent packages never require `some self` guards.\n"
+        "abstract Package\n"
         "  ver -> integer\n"
+        "abstract InstalledLib : Package\n"
+        "abstract Program : Package\n"
         "System\n"
         "  libA : InstalledLib ?\n"
         "    [ ver >= 1 && ver <= 5 ]\n"
@@ -97,24 +100,60 @@ def models() -> dict[str, str]:
         "    [ ver = 1 || ver = 4 || ver = 5 ]\n"
         "  libC : InstalledLib ?\n"
         "    [ ver = 10 || ver = 11 || ver = 14 ]\n"
+        "    [ ver = 10 => (some libA && libA.ver >= 1 && libA.ver <= 3) ]\n"
+        "    [ ver = 11 => (some libA && libA.ver >= 3) ]\n"
+        "    [ ver = 14 => (some libA && libA.ver >= 5) ]\n"
         "  libD : InstalledLib ?\n"
         "    [ ver >= 1 && ver <= 10 ]\n"
-        "  programA ?\n"
-        "    ver -> integer\n"
+        "  programA : Program ?\n"
         "    [ ver = 1 || ver = 2 ]\n"
-        "  programB ?\n"
-        "    ver -> integer\n"
+        "    [ ver = 1 => (some libA && libA.ver = 2 && some libB && (libB.ver = 4 || libB.ver = 5) && some libC && libC.ver = 10) ]\n"
+        "    [ ver = 2 => (some libA && libA.ver = 3 && some libB && libB.ver = 5 && some libC && libC.ver = 11) ]\n"
+        "  programB : Program ?\n"
         "    [ ver = 7 || ver = 8 ]\n"
-        "  // Clean presence + version dependencies (absent library NEVER satisfies >= k!)\n"
-        "  [ (some libC && libC.ver = 10) => (some libA && libA.ver >= 1 && libA.ver <= 3) ]\n"
-        "  [ (some libC && libC.ver = 11) => (some libA && libA.ver >= 3) ]\n"
-        "  [ (some libC && libC.ver = 14) => (some libA && libA.ver >= 5) ]\n"
-        "  [ (some programA && programA.ver = 1) => (some libA && libA.ver = 2 && some libB && (libB.ver = 4 || libB.ver = 5) && some libC && libC.ver = 10) ]\n"
-        "  [ (some programA && programA.ver = 2) => (some libA && libA.ver = 3 && some libB && libB.ver = 5 && some libC && libC.ver = 11) ]\n"
-        "  [ (some programB && programB.ver = 7) => (some libA && libA.ver >= 2 && some libC && libC.ver >= 10) ]\n"
-        "  [ (some programB && programB.ver = 8) => (some libA && libA.ver >= 6 && some libC && libC.ver >= 11) ]\n"
+        "    [ ver = 7 => (some libA && libA.ver >= 2 && some libC && libC.ver >= 10) ]\n"
+        "    [ ver = 8 => (some libA && libA.ver >= 6 && some libC && libC.ver >= 11) ]\n"
     )
     out["fm-base.cfr"] = fm_base
+    # Encoding C: Pure feature model (ZERO integers, ZERO 999 sentinels — mux version hierarchies!)
+    out["fm-xor-base.cfr"] = (
+        "// SSBE 22.5.1 pure Clafer feature model: mux version features, zero integers, zero sentinels.\n"
+        "System\n"
+        "  mux libA\n"
+        "    v1\n    v2\n    v3\n    v4\n    v5\n"
+        "  mux libB\n"
+        "    v1\n    v4\n    v5\n"
+        "  mux libC\n"
+        "    v10\n"
+        "      [ libA.v1 || libA.v2 || libA.v3 ]\n"
+        "    v11\n"
+        "      [ libA.v3 || libA.v4 || libA.v5 ]\n"
+        "    v14\n"
+        "      [ libA.v5 ]\n"
+        "  mux libD\n"
+        "    v1\n    v2\n    v3\n    v4\n    v5\n    v6\n    v7\n    v8\n    v9\n    v10\n"
+        "  mux programA\n"
+        "    v1\n"
+        "      [ libA.v2 && (libB.v4 || libB.v5) && libC.v10 ]\n"
+        "    v2\n"
+        "      [ libA.v3 && libB.v5 && libC.v11 ]\n"
+        "  mux programB\n"
+        "    v7\n"
+        "      [ (libA.v2 || libA.v3 || libA.v4 || libA.v5) && (libC.v10 || libC.v11 || libC.v14) ]\n"
+        "    v8\n"
+        "      // libA has no version >= 6\n"
+        "      [ 1 = 0 ]\n"
+    )
+    out["fm-xor-p1-p7.cfr"] = (
+        "//# OPTIONS --import=fm-xor-base.cfr\n"
+        "[ System.programA.v1 && System.programB.v7 ]\n"
+        "[ no System.libD.v1 && no System.libD.v2 && no System.libD.v3 && no System.libD.v4 && no System.libD.v5 ]\n"
+        "[ no System.libD.v6 && no System.libD.v7 && no System.libD.v8 && no System.libD.v9 && no System.libD.v10 ]\n"
+    )
+    out["fm-xor-p8-alone-unsat.cfr"] = (
+        "//# OPTIONS --import=fm-xor-base.cfr\n"
+        "[ no System.programA.v1 && no System.programA.v2 && System.programB.v8 ]\n"
+    )
     # Objective: minimize installed libraries, maximize sum of versions (or test both feasible & optimal)
     out["fm-p1-p7-feasible.cfr"] = (
         "//# OPTIONS --import=fm-base.cfr\n"

@@ -80,6 +80,49 @@ def _render_jobshop(
     return "\n".join(lines) + "\n"
 
 
+def _render_jobshop_idiomatic(
+    title: str,
+    jobs: list[list[tuple[int, int]]],
+    max_time: int,
+    fixed_makespan: int | None,
+    optimize: bool,
+) -> str:
+    """Idiomatic OO Clafer model: abstract Machine/Op + single quantified non-overlap."""
+    n_machines = 1 + max(m for tasks in jobs for m, _ in tasks)
+    lines = [
+        f"//# OPTIONS --minint=0 --maxint={max_time}",
+        f"// {title}",
+        "abstract Machine",
+        *[f"m{m} : Machine" for m in range(n_machines)],
+        "Schedule",
+        f"  makespan -> integer = {fixed_makespan}" if fixed_makespan is not None else "  makespan -> integer",
+    ]
+    if fixed_makespan is None:
+        lines.append(f"    [ this >= 1 && this <= {max_time} ]")
+    lines += [
+        "abstract Op",
+        "  machine -> Machine",
+        "  start -> integer",
+        "  duration -> integer",
+        "  [ start >= 0 && start + duration <= Schedule.makespan ]",
+    ]
+    for j, tasks in enumerate(jobs):
+        lines.append(f"Job{j}")
+        for s, (m, d) in enumerate(tasks):
+            lines.append(f"  s{s} : Op")
+            if s == 0:
+                lines.append(f"    [ machine = m{m} && duration = {d} ]")
+            else:
+                lines.append(f"    [ machine = m{m} && duration = {d} && start >= s{s-1}.start + s{s-1}.duration ]")
+    lines.append(
+        "[ all disj a; b : Op | a.machine = b.machine => "
+        "(a.start >= b.start + b.duration || b.start >= a.start + a.duration) ]"
+    )
+    if optimize:
+        lines.append("<< minimize Schedule.makespan >>")
+    return "\n".join(lines) + "\n"
+
+
 def models() -> dict[str, str]:
     out: dict[str, str] = {}
 
@@ -121,6 +164,16 @@ def models() -> dict[str, str]:
     out["jobshop-10x10-m842.cfr"] = _render_jobshop(
         "SSBE 22.8 (job_fix.py / SAS 10x10): full 100-task job-shop feasibility at makespan = 842.",
         JOBS_10X10_SAS, max_time=850, fixed_makespan=842, old_overlap=False, optimize=False,
+    )
+
+    # 4. Side-by-side idiomatic Clafer OO encodings (Machine/Op + single quantified non-overlap)
+    out["idiomatic-3x3-opt.cfr"] = _render_jobshop_idiomatic(
+        "SSBE 22.8.2 idiomatic Clafer: abstract Machine/Op + single quantified non-overlap (3x3 MaxSMT).",
+        JOBS_3X3, max_time=20, fixed_makespan=None, optimize=True,
+    )
+    out["idiomatic-10x10-m842.cfr"] = _render_jobshop_idiomatic(
+        "SSBE 22.8 idiomatic Clafer: 100-task SAS 10x10 with zero manual pairwise non-overlap clauses.",
+        JOBS_10X10_SAS, max_time=850, fixed_makespan=842, optimize=False,
     )
     return out
 

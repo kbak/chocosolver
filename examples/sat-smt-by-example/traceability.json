@@ -368,7 +368,8 @@
         "adder-gates",
         "adder-integers",
         "adder-gates-three",
-        "adder-integers-three"
+        "adder-integers-three",
+        "adder-modular-gates"
       ],
       "source_entry": "https://smt.st/current_tree/basics/main.tex",
       "review_notes": "Presence-gate and modulo-integer encodings both cover the complete truth table and the output-three query. Choco, Z3, Alloy, the original CNF and the published truth table agree; negative carry/overflow scenarios pass. Individual SAT binaries and random-seed experiments were not rerun."
@@ -2714,7 +2715,8 @@
       "printed_page": 329,
       "status": "pilot-checked",
       "encodings": [
-        "backup-optimize"
+        "backup-optimize",
+        "backup-hosted-optimize"
       ],
       "source_entry": "https://smt.st/current_tree/knapsack/main.tex",
       "remaining_work": [
@@ -2731,7 +2733,8 @@
       "status": "pilot-checked",
       "encodings": [
         "vm-minimum-servers",
-        "vm-pareto"
+        "vm-pareto",
+        "vm-packing-hosted-minimum"
       ],
       "source_entry": "https://smt.st/current_tree/knapsack/VM_packing/VM_pack.py",
       "review_notes": "All source servers and VMs retained. The native objective minimizes only server count, yielding three minimum selections. A separate three-objective Pareto extension trades off server count, RAM and storage. Complete independent subset search, native source execution, and decoded Clafer witnesses agree; not all placements are enumerated."
@@ -4284,7 +4287,8 @@
       "status": "pilot-checked",
       "encodings": [
         "pkg-z3-source",
-        "pkg-z3-feature-model"
+        "pkg-z3-feature-model",
+        "pkg-z3-pure-feature-model"
       ],
       "source_entry": "https://smt.st/current_tree/other/main.tex",
       "review_notes": "Verified both faithful 999-sentinel dependency.py (exposing the sentinel bug where uninstalled libA=999 satisfies >=6) and an idiomatic optional-feature Clafer model (2-point Pareto front, programB=8 alone UNSAT) on Choco and Z3."
@@ -4349,7 +4353,9 @@
       "status": "pilot-checked",
       "encodings": [
         "tiling-mutilated-chessboard",
-        "tiling-exact-cover-counts"
+        "tiling-exact-cover-counts",
+        "tiling-domino-4x4-matching",
+        "tiling-domino-4x4-one"
       ],
       "source_entry": "https://smt.st/current_tree/other/main.tex",
       "review_notes": "Verified 4x4 dominoes (36), 8x8 opposite-corner mutilated chessboard domino UNSAT (110 vars), and Project Euler 161 2x9 triominoes (41) across Choco, Z3, and Alloy."
@@ -4399,7 +4405,9 @@
       "status": "pilot-checked",
       "encodings": [
         "jobshop-3x3-optimize",
-        "jobshop-10x10-sas"
+        "jobshop-10x10-sas",
+        "jobshop-3x3-idiomatic",
+        "jobshop-10x10-idiomatic"
       ],
       "source_entry": "https://smt.st/current_tree/other/main.tex",
       "review_notes": "Verified Chad Brewbaker's MaxSMT makespan minimization (3x3 optimum = 11 on Choco & Z3) and solved the full 10x10 (100-task) SAS Job-Shop benchmark at makespan=842 on Z3 in 2.17s."
@@ -4909,7 +4917,9 @@
       "status": "pilot-checked",
       "encodings": [
         "golf-5-4-5",
-        "golf-5-4-5-witness"
+        "golf-5-4-5-witness",
+        "golf-5-4-5-idiomatic",
+        "golf-5-4-5-inverse"
       ],
       "source_entry": "https://smt.st/current_tree/SGP/gen.py",
       "review_notes": "Choco synthesizes a valid full schedule. Choco and Z3 validate the separately recorded affine-construction witness, which also satisfies every original native CNF clause. Z3 free search and both Alloy workloads exceeded the deadline. No complete schedule enumeration or native Kissat search is claimed."

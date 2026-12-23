@@ -230,6 +230,37 @@ def models() -> dict[str, str]:
         "SSBE 22.7.2 (tiling/SAT): 4x4 domino tiling exact enumeration (36 solutions).",
         ["****"] * 4, DOMINO, mode="x",
     )
+    # Side-by-side idiomatic 4x4 domino encodings:
+    # (a) `one (...)` set-cardinality per cell (eliminates all 68 pairwise exclusion clauses)
+    pls4 = find_placements(["****"] * 4, DOMINO)
+    by_cell4: dict[tuple[int, int], list[int]] = {(r, c): [] for r in range(4) for c in range(4)}
+    for idx, (_, pcells) in enumerate(pls4):
+        for cell in pcells:
+            by_cell4[cell].append(idx)
+    one_lines = [
+        "// SSBE 22.7.2 idiomatic Clafer: 4x4 domino exact cover via `one (...)` per cell (36 solutions).",
+        "opt Tiling",
+        *[f"  p{idx}" for idx in range(len(pls4))],
+        *[f"  [ one ({' ++ '.join(f'p{i}' for i in cands)}) ]" for _, cands in sorted(by_cell4.items())],
+    ]
+    out["domino-4x4-one.cfr"] = "\n".join(one_lines) + "\n"
+    # (b) Symmetric reciprocal matching on the 4x4 grid graph (ZERO placement variables!)
+    match_lines = [
+        "// SSBE 22.7.2 idiomatic Clafer: 4x4 domino tiling as a reciprocal neighbor matching (36 solutions).",
+        "abstract Cell",
+        "  partner -> Cell",
+        "  [ partner.partner = this ]",
+    ]
+    for r in range(4):
+        for c in range(4):
+            nbrs = [
+                f"c{nr}_{nc}"
+                for nr, nc in ((r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1))
+                if 0 <= nr < 4 and 0 <= nc < 4
+            ]
+            match_lines.append(f"c{r}_{c} : Cell")
+            match_lines.append(f"  [ partner in ({' ++ '.join(nbrs)}) ]")
+    out["domino-4x4-matching.cfr"] = "\n".join(match_lines) + "\n"
     out["triomino-2x9.cfr"] = _exact_cover_cfr(
         "SSBE 22.7.2 (tiling/SAT, PE 161): 2x9 triomino tiling exact enumeration (41 solutions).",
         ["*" * 9] * 2, TRIOMINOS, mode="x",

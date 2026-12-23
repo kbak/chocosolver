@@ -12408,7 +12408,7 @@
         "z3": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (4.17s).",
         "alloy": "Passed complete Chapter 13 CRC workload on 0.6.2-dev+627ce7be (5.77s)."
       },
-      "checked_baseline": "0.6.2-dev+627ce7be"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "crc-cracker-16-modbus",
@@ -14361,7 +14361,7 @@
         "choco": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (3.76s).",
         "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (2.80s)."
       },
-      "checked_baseline": "0.6.2-dev+627ce7be"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "pkg-sat-picosat",
@@ -18246,6 +18246,261 @@
       "resource_limited": {
         "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
         "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "jobshop-3x3-idiomatic",
+      "section": "subsection.22.8.2",
+      "model": "job-shop/idiomatic-3x3-opt.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "status": "checked",
+      "checked_baseline": "0.6.2-dev+d474a09e",
+      "workload": "idiomatic_study",
+      "idiomatic_case": "jobshop-3x3-idiomatic",
+      "sources": [
+        "https://smt.st/current_tree/other/job_shop/main.tex",
+        "https://smt.st/current_tree/other/job_shop/job_fix.patch",
+        "https://smt.st/current_tree/other/job_shop/job_fix.py"
+      ],
+      "semantic_relation": "Idiomatic OO Clafer alternative to jobshop-3x3-optimize: abstract Machine/Op with local bounds, Job ownership, and a single quantified machine non-overlap invariant.",
+      "checks": {
+        "choco": "Certifies optimal makespan = 11 with all machine/precedence invariants validated and makespan <= 10 proved UNSAT (1.10s).",
+        "z3": "Certifies optimal makespan = 11 with all machine/precedence invariants validated and makespan <= 10 proved UNSAT (1.29s)."
+      },
+      "unsupported": {
+        "alloy": "Objective optimization << minimize >> is not supported by the Alloy backend."
+      }
+    },
+    {
+      "id": "jobshop-10x10-idiomatic",
+      "section": "subsection.22.8.2",
+      "model": "job-shop/idiomatic-10x10-m842.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "status": "checked",
+      "checked_baseline": "0.6.2-dev+d474a09e",
+      "workload": "idiomatic_study",
+      "idiomatic_case": "jobshop-10x10-idiomatic",
+      "sources": [
+        "https://smt.st/current_tree/other/job_shop/job_fix.py",
+        "https://smt.st/current_tree/other/job_shop/r2.txt"
+      ],
+      "semantic_relation": "Idiomatic OO Clafer alternative to jobshop-10x10-sas (231 LOC vs 745 LOC, -69%): replaces all 450 manual disjunctive pairs with one quantified invariant over abstract Op.",
+      "checks": {
+        "choco": "inconclusive: exceeds 60s solver limit on 100-task SAS job-shop.",
+        "z3": "Synthesizes and strictly validates a complete 100-task SAS 10x10 schedule at makespan = 842 using a single quantified non-overlap invariant (9.89s)."
+      },
+      "resource_limited": {
+        "choco": "Exceeds the 60-second solver limit on the 100-task SAS 10x10 job-shop benchmark; no semantic conclusion."
+      }
+    },
+    {
+      "id": "tiling-domino-4x4-matching",
+      "section": "subsection.22.7.2",
+      "model": "tiling/domino-4x4-matching.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "status": "checked",
+      "checked_baseline": "0.6.2-dev+d474a09e",
+      "workload": "idiomatic_study",
+      "idiomatic_case": "domino-4x4-matching",
+      "sources": [
+        "https://smt.st/current_tree/other/tiling/SAT/tiling.py"
+      ],
+      "semantic_relation": "Idiomatic Clafer relational alternative to tiling-exact-cover-counts (36 LOC vs 95 LOC, -62%): expresses 4x4 domino tilings directly as a reciprocal grid matching (`partner.partner = this`) with zero placement variables.",
+      "checks": {
+        "choco": "Complete enumeration of all 36 exact 4x4 domino tilings via reciprocal neighbor matching (`partner.partner = this`, 0.54s).",
+        "z3": "Complete enumeration of all 36 exact 4x4 domino tilings via reciprocal neighbor matching (`partner.partner = this`, 0.66s).",
+        "alloy": "Complete enumeration of all 36 exact 4x4 domino tilings via reciprocal neighbor matching (`partner.partner = this`, 1.43s)."
+      }
+    },
+    {
+      "id": "tiling-domino-4x4-one",
+      "section": "subsection.22.7.2",
+      "model": "tiling/domino-4x4-one.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "status": "checked",
+      "checked_baseline": "0.6.2-dev+d474a09e",
+      "workload": "idiomatic_study",
+      "idiomatic_case": "domino-4x4-one",
+      "sources": [
+        "https://smt.st/current_tree/other/tiling/SAT/tiling.py"
+      ],
+      "semantic_relation": "Idiomatic Clafer set-cardinality alternative to domino-4x4.cfr (42 LOC vs 95 LOC, -56%): replaces all 68 pairwise exclusions with one `one (p_i ++ ...)` constraint per board square.",
+      "checks": {
+        "choco": "Complete enumeration of all 36 exact 4x4 domino tilings via `one (...)` set-cardinality per cell (0.62s).",
+        "z3": "Complete enumeration of all 36 exact 4x4 domino tilings via `one (...)` set-cardinality per cell (0.55s).",
+        "alloy": "Complete enumeration of all 36 exact 4x4 domino tilings via `one (...)` set-cardinality per cell (0.84s)."
+      }
+    },
+    {
+      "id": "vm-packing-hosted-minimum",
+      "section": "section.10.3",
+      "model": "vm-packing/hosted-minimum-servers.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "status": "checked",
+      "checked_baseline": "0.6.2-dev+d474a09e",
+      "workload": "idiomatic_study",
+      "idiomatic_case": "vm-packing-hosted",
+      "sources": [
+        "https://smt.st/current_tree/knapsack/VM_packing/VM_pack.py"
+      ],
+      "semantic_relation": "Idiomatic Clafer aggregation alternative to vm-minimum-servers: Server owns `hosted -> VM *` with local `[ sum hosted.ram <= ram ]` and `[ sum hosted.storage <= storage ]`, eliminating manual 11-term if-then-else chains.",
+      "checks": {
+        "choco": "inconclusive: Choco times out at 60s optimizing `sum hosted.ram` over variable-cardinality set references (whereas Z3 certifies optimum in ~2.3s).",
+        "z3": "Certifies minimum 5 servers with `sum hosted.ram <= ram` and `sum hosted.storage <= storage` validated against independent oracle (2.21s)."
+      },
+      "resource_limited": {
+        "choco": "Exceeds the 60-second solver limit optimizing `sum hosted.ram` over variable-cardinality set references; no semantic conclusion."
+      },
+      "unsupported": {
+        "alloy": "Objective optimization << minimize >> is not supported by the Alloy backend."
+      }
+    },
+    {
+      "id": "backup-hosted-optimize",
+      "section": "section.10.2",
+      "model": "backup/hosted-optimize.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "status": "checked",
+      "checked_baseline": "0.6.2-dev+d474a09e",
+      "workload": "idiomatic_study",
+      "idiomatic_case": "backup-hosted",
+      "sources": [
+        "https://smt.st/current_tree/knapsack/backup/backup.py"
+      ],
+      "semantic_relation": "Idiomatic Clafer aggregation alternative to backup-optimize: Storage owns `stored -> File *` with local `[ sum stored.size <= capacity ]`, eliminating the manual 13-term if-then-else chain.",
+      "checks": {
+        "choco": "inconclusive: Choco times out at 60s optimizing `sum stored.size` over variable-cardinality set references (whereas Z3 certifies optimum in ~2.9s).",
+        "z3": "Certifies minimum 5 storages (including required disk0) with `sum stored.size <= capacity` validated against independent oracle (2.86s)."
+      },
+      "resource_limited": {
+        "choco": "Exceeds the 60-second solver limit optimizing `sum stored.size` over variable-cardinality set references; no semantic conclusion."
+      },
+      "unsupported": {
+        "alloy": "Objective optimization << minimize >> is not supported by the Alloy backend."
+      }
+    },
+    {
+      "id": "golf-5-4-5-idiomatic",
+      "section": "chapter.11.case.5-4-5",
+      "model": "social-golfer/5-4-5-idiomatic.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "status": "checked",
+      "checked_baseline": "0.6.2-dev+d474a09e",
+      "workload": "idiomatic_study",
+      "idiomatic_case": "golf-5-4-5-idiomatic",
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py"
+      ],
+      "semantic_relation": "Idiomatic Clafer multiplicity alternative to golf-5-4-5 (66 LOC vs 116 LOC, -43%): replaces numbered `g1..g5` and 25 cross-week intersection lines with `groups : Group 5` and a single quantified invariant.",
+      "checks": {
+        "choco": "Synthesizes and independently validates a complete 5-group, 4-player, 5-week schedule using `groups : Group 5` and a single quantified intersection constraint (20.51s).",
+        "z3": "inconclusive: Z3 times out at 60s on quantified set intersections `#(x.members.dref ** y.members.dref) <= 1`."
+      },
+      "resource_limited": {
+        "z3": "Exceeds the 60-second solver limit on quantified set intersections `#(x.members.dref ** y.members.dref) <= 1`; see golf-5-4-5-inverse for a ~1s Z3 alternative."
+      }
+    },
+    {
+      "id": "golf-5-4-5-inverse",
+      "section": "chapter.11.case.5-4-5",
+      "model": "social-golfer/5-4-5-inverse.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "status": "checked",
+      "checked_baseline": "0.6.2-dev+d474a09e",
+      "workload": "idiomatic_study",
+      "idiomatic_case": "golf-5-4-5-inverse",
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py"
+      ],
+      "semantic_relation": "Solver-tuned Clafer inverse encoding for Social Golfer 5-4-5: assigns each golfer an integer group index `w0..w4` per week, eliminating set intersections `**` and turning Z3 >60s timeouts into ~1s while also speeding up Choco 2x.",
+      "checks": {
+        "choco": "Synthesizes and independently validates a complete 5-4-5 schedule via inverse golfer-to-group integer indices (1.16s).",
+        "z3": "Synthesizes and independently validates a complete 5-4-5 schedule via inverse golfer-to-group integer indices (1.06s; >60x faster than set-intersection timeout)."
+      }
+    },
+    {
+      "id": "pkg-z3-pure-feature-model",
+      "section": "subsection.22.5.1",
+      "model": "package-manager/fm-xor-p1-p7.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "status": "checked",
+      "checked_baseline": "0.6.2-dev+d474a09e",
+      "workload": "idiomatic_study",
+      "idiomatic_case": "pkg-fm-xor",
+      "sources": [
+        "https://smt.st/current_tree/other/dep/Z3.tex",
+        "https://smt.st/current_tree/other/dep/dependency.py"
+      ],
+      "semantic_relation": "Pure Clafer feature-model alternative to pkg-z3-source / pkg-z3-feature-model: models every package version as a `mux` subfeature with nested dependency constraints, zero integer variables, and zero 999 sentinels.",
+      "checks": {
+        "choco": "Enumerates exact 2 pure-FM installations for (programA.v1, programB.v7) and proves programB.v8 alone UNSAT (0.95s).",
+        "z3": "Enumerates exact 2 pure-FM installations for (programA.v1, programB.v7) and proves programB.v8 alone UNSAT (1.04s).",
+        "alloy": "Enumerates exact 2 pure-FM installations for (programA.v1, programB.v7) and proves programB.v8 alone UNSAT (1.67s)."
+      }
+    },
+    {
+      "id": "adder-modular-gates",
+      "section": "subsection.2.3.2",
+      "model": "two-bit-adder/modular-gates.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "status": "checked",
+      "checked_baseline": "0.6.2-dev+d474a09e",
+      "workload": "idiomatic_study",
+      "idiomatic_case": "adder-modular-gates",
+      "sources": [
+        "https://smt.st/current_tree/basics/SAT/2bit.tex",
+        "https://smt.st/current_tree/basics/SAT/adder.cnf",
+        "https://smt.st/current_tree/basics/SAT/truth1.tex"
+      ],
+      "semantic_relation": "Modular Clafer `--import=lib-bits.cfr` alternative to adder-gates: instantiates reusable abstract HalfAdder and FullAdder components with encapsulated gate invariants.",
+      "checks": {
+        "choco": "Complete 16-row truth-table agreement with internal HalfAdder/FullAdder pin verification via `--import=lib-bits.cfr` (0.49s).",
+        "z3": "Complete 16-row truth-table agreement with internal HalfAdder/FullAdder pin verification via `--import=lib-bits.cfr` (0.55s).",
+        "alloy": "Complete 16-row truth-table agreement with internal HalfAdder/FullAdder pin verification via `--import=lib-bits.cfr` (0.81s)."
       }
     }
   ]
