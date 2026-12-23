@@ -176,6 +176,19 @@ consequences and validation outcomes.
      (fixed in PR #180); `numberlink-pcb-10x10-opt` is tracked honestly as
      `inconclusive` (matching native Z3Py `Optimize` timeout). Chapter 8 is now
      100% covered across all eligible items (201/201 unit tests passing).
+   - Completed Wave 4 — remaining sections of Chapter 6 (Regular Expressions,
+     16 encodings, 25 new `.cfr` files + native C `1.c`..`4.c`/`config.c` &
+     Python replay, `0.6.2-dev+627ce7be`): 100% clean sweep across all eligible
+     backends — Z3 16/16 (0.60–5.66s), Choco 15/15 (0.60–5.97s), Alloy 13/13
+     (0.77–43.39s). Covers §6.1 KLEE div-3 regex (exposing why `1.c.part`'s
+     `^(1(01*0)*1)*$` rejects even multiples of 3 while full `(0|(1(01*0)*1))*`
+     accepts 85 positive 9-bit even multiples, refuting `main.tex`'s prose
+     claim), §§6.2.5–6.2.15 months/times/dates/whitespace grammars (plus a
+     consistent-dash Clafer refinement), §6.2.16 static 8-bit & `--tl 5`
+     temporal 3-state div-3 DFA equivalence, §6.2.17 exact 4-stage CBMC config
+     parser verification against `libfsm` `config.c` (stages 1–3 bugs + stage 4
+     equivalence UNSAT), and §6.2.18 CSV DFA (all 128 words up to length 5).
+     §§6.2.19–6.2.20 marked `reference-only`. Chapter 6 is now 100% covered.
 2. **Upstream solver fixes (PR #177, PR #178 & PR #180):**
    - [PR 177](https://github.com/gsdlab/chocosolver/pull/177)
      (`kbak:fix/z3-symmetry-breaking-tiers`, commit `6965bbe7`): 4-tier global
@@ -197,11 +210,11 @@ consequences and validation outcomes.
      violating `q0.column <= q7.column` to all 12 exact $D_4$ fundamental
      solutions in 0.91s on Choco).
 3. **Next high-stress targets:**
-   - Chapters 3, 4, 5, 7, 8, 13, 14, 15, 16, 17, 21, 22, and 23 are now covered
-     across all eligible items. Next targets are Wave 4 (Chapter 6: Regular
-     Expressions), Wave 5 (prose/basics/glossary & single-remaining items in Ch.
-     1, 2, 9, 10, 12, 18, 24–28), and Wave 6 (remaining `reviewed-pending`,
-     Chapter 11 Social Golfer cases, and Chapter 19 `scope-review`).
+   - Chapters 3, 4, 5, 6, 7, 8, 13, 14, 15, 16, 17, 21, 22, and 23 are now covered
+     across all eligible items. Next targets are Wave 5 (prose/basics/glossary &
+     single-remaining items in Ch. 1, 2, 9, 10, 12, 18, 24–28), and Wave 6
+     (remaining `reviewed-pending`, Chapter 11 Social Golfer cases, and Chapter 19
+     `scope-review`).
      18, 24–28), and Wave 6 (remaining `reviewed-pending`, `pilot-in-progress`,
      `scope-review`, and Ch. 11 Social Golfer table cases).
 

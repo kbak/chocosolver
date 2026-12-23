@@ -47,6 +47,7 @@ from harness.problems.maxsat_extra import check_case as check_maxsat_extra_case
 from harness.problems.equations_extra import check_case as check_equations_extra_case
 from harness.problems.other_extra import check_case as check_other_extra_case
 from harness.problems.puzzles_extra import check_case as check_puzzles_extra_case
+from harness.problems.regex_extra import check_case as check_regex_extra_case
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from harness.problems.reference_problems import (
@@ -113,6 +114,7 @@ WORKLOAD_CHECKERS = {
     'equations_extra': check_equations_extra_case,
     'other_extra': check_other_extra_case,
     'puzzles_extra': check_puzzles_extra_case,
+    'regex_extra': check_regex_extra_case,
 }
 
 

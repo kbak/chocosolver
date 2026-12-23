@@ -1560,8 +1560,10 @@
       "title": "KLEE",
       "pdf_page": 174,
       "printed_page": 172,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-klee-div3"
+      ],
       "source_entry": "https://smt.st/current_tree/regexp/main.tex"
     },
     {
@@ -1632,8 +1634,10 @@
       "title": "(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)",
       "pdf_page": 186,
       "printed_page": 184,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-months"
+      ],
       "source_entry": "https://smt.st/current_tree/regexp/main.tex"
     },
     {
@@ -1642,8 +1646,10 @@
       "title": "(1|2|3|4|5|6|7|8|9|10|11|12)",
       "pdf_page": 186,
       "printed_page": 184,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-month-num"
+      ],
       "source_entry": "https://smt.st/current_tree/regexp/main.tex"
     },
     {
@@ -1652,8 +1658,10 @@
       "title": "(01|02|03|04|05|06|07|08|09|1|2|3|4|5|6|7|8|9|10|11|12)",
       "pdf_page": 188,
       "printed_page": 186,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-month-num-zero"
+      ],
       "source_entry": "https://smt.st/current_tree/regexp/main.tex"
     },
     {
@@ -1662,8 +1670,10 @@
       "title": "(01|02|03|04|05|06|07|08|09|10|11|12):[0-5][0-9]:[0-5][0-9]\u2423(A|P)M",
       "pdf_page": 188,
       "printed_page": 186,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-ampm-time"
+      ],
       "source_entry": "https://smt.st/current_tree/regexp/main.tex"
     },
     {
@@ -1672,8 +1682,10 @@
       "title": "[0123][0-9]-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-(19|20)[0-9]{2}",
       "pdf_page": 189,
       "printed_page": 187,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-date-dash"
+      ],
       "source_entry": "https://smt.st/current_tree/regexp/main.tex"
     },
     {
@@ -1682,8 +1694,10 @@
       "title": "[0123][0-9]-?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-?(19|20)[0-9]{2}",
       "pdf_page": 189,
       "printed_page": 187,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-date-optdash"
+      ],
       "source_entry": "https://smt.st/current_tree/regexp/main.tex"
     },
     {
@@ -1692,8 +1706,10 @@
       "title": "([0123][0-9]-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-(19|20)[0-9]{2}|(19|20)[0-9]{2}-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-[0123][0-9])",
       "pdf_page": 190,
       "printed_page": 188,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-date-either-dash"
+      ],
       "source_entry": "https://smt.st/current_tree/regexp/main.tex"
     },
     {
@@ -1702,8 +1718,10 @@
       "title": "([0123][0-9]-?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-?(19|20)[0-9]{2}|(19|20)[0-9]{2}-?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-?[0123][0-9])",
       "pdf_page": 191,
       "printed_page": 189,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-date-either-optdash"
+      ],
       "source_entry": "https://smt.st/current_tree/regexp/main.tex"
     },
     {
@@ -1712,8 +1730,10 @@
       "title": "var1\u2423+var2",
       "pdf_page": 192,
       "printed_page": 190,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-var-spaces"
+      ],
       "source_entry": "https://smt.st/current_tree/regexp/main.tex"
     },
     {
@@ -1722,8 +1742,10 @@
       "title": "var1[\u2423\\t]+var2",
       "pdf_page": 193,
       "printed_page": 191,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-var-space-tab"
+      ],
       "source_entry": "https://smt.st/current_tree/regexp/main.tex"
     },
     {
@@ -1732,8 +1754,10 @@
       "title": "\u2423*var1\u2423*=\u2423*var2\u2423*",
       "pdf_page": 193,
       "printed_page": 191,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-var-assign"
+      ],
       "source_entry": "https://smt.st/current_tree/regexp/main.tex"
     },
     {
@@ -1742,8 +1766,11 @@
       "title": "(0|(1(01*0)*1))*",
       "pdf_page": 193,
       "printed_page": 191,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-div3-dfa",
+        "regex-div3-temporal"
+      ],
       "source_entry": "https://smt.st/current_tree/regexp/main.tex"
     },
     {
@@ -1752,8 +1779,10 @@
       "title": "[\u2423\\t]*[a-z]+[\u2423\\t]*=[\u2423\\t]*[0-9]+[\u2423\\t]*",
       "pdf_page": 194,
       "printed_page": 192,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-config-cbmc"
+      ],
       "source_entry": "https://smt.st/current_tree/regexp/main.tex"
     },
     {
@@ -1762,8 +1791,10 @@
       "title": "([az]+\u2423*,)+[az]+\u2423*",
       "pdf_page": 205,
       "printed_page": 203,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "regex-csv-az"
+      ],
       "source_entry": "https://smt.st/current_tree/regexp/main.tex"
     },
     {
@@ -1772,9 +1803,10 @@
       "title": "Syntactic sugar",
       "pdf_page": 205,
       "printed_page": 203,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/regexp/main.tex"
+      "source_entry": "https://smt.st/current_tree/regexp/main.tex",
+      "review_notes": "Brief prose remark on syntactic sugar (X+, X{3}, X{1-2}); no separate modeling problem."
     },
     {
       "id": "subsection.6.2.20",
@@ -1782,9 +1814,10 @@
       "title": "Homework",
       "pdf_page": 205,
       "printed_page": 203,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/regexp/main.tex"
+      "source_entry": "https://smt.st/current_tree/regexp/main.tex",
+      "review_notes": "Open-ended C hacking homework note plus Russ Cox, HN, and Reddit links."
     },
     {
       "id": "chapter.7",
