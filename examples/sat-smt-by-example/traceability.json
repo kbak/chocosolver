@@ -1559,7 +1559,7 @@
     {
       "id": "subsection.6.2.8",
       "parent": "section.6.2",
-      "title": "(01|02|03|04|05|06|07|08|09|10|11|12):[0-5][0-9]:[0-5][0-9]\u2423(A|P)M",
+      "title": "(01|02|03|04|05|06|07|08|09|10|11|12):[0-5][0-9]:[0-5][0-9]␣(A|P)M",
       "pdf_page": 188,
       "printed_page": 186,
       "status": "pending-review",
@@ -1609,7 +1609,7 @@
     {
       "id": "subsection.6.2.13",
       "parent": "section.6.2",
-      "title": "var1\u2423+var2",
+      "title": "var1␣+var2",
       "pdf_page": 192,
       "printed_page": 190,
       "status": "pending-review",
@@ -1619,7 +1619,7 @@
     {
       "id": "subsection.6.2.14",
       "parent": "section.6.2",
-      "title": "var1[\u2423\\t]+var2",
+      "title": "var1[␣\\t]+var2",
       "pdf_page": 193,
       "printed_page": 191,
       "status": "pending-review",
@@ -1629,7 +1629,7 @@
     {
       "id": "subsection.6.2.15",
       "parent": "section.6.2",
-      "title": "\u2423*var1\u2423*=\u2423*var2\u2423*",
+      "title": "␣*var1␣*=␣*var2␣*",
       "pdf_page": 193,
       "printed_page": 191,
       "status": "pending-review",
@@ -1649,7 +1649,7 @@
     {
       "id": "subsection.6.2.17",
       "parent": "section.6.2",
-      "title": "[\u2423\\t]*[a-z]+[\u2423\\t]*=[\u2423\\t]*[0-9]+[\u2423\\t]*",
+      "title": "[␣\\t]*[a-z]+[␣\\t]*=[␣\\t]*[0-9]+[␣\\t]*",
       "pdf_page": 194,
       "printed_page": 192,
       "status": "pending-review",
@@ -1659,7 +1659,7 @@
     {
       "id": "subsection.6.2.18",
       "parent": "section.6.2",
-      "title": "([az]+\u2423*,)+[az]+\u2423*",
+      "title": "([az]+␣*,)+[az]+␣*",
       "pdf_page": 205,
       "printed_page": 203,
       "status": "pending-review",
@@ -2019,7 +2019,7 @@
     {
       "id": "section.8.5",
       "parent": "chapter.8",
-      "title": "Solving pocket Rubik\u2019s cube (2*2*2) using Z3",
+      "title": "Solving pocket Rubik’s cube (2*2*2) using Z3",
       "pdf_page": 260,
       "printed_page": 258,
       "status": "container",
@@ -2099,7 +2099,7 @@
     {
       "id": "section.8.7",
       "parent": "chapter.8",
-      "title": "Rubik\u2019s cube (3*3*3) and Z3 SMT-solver",
+      "title": "Rubik’s cube (3*3*3) and Z3 SMT-solver",
       "pdf_page": 272,
       "printed_page": 270,
       "status": "pending-review",
@@ -2939,9 +2939,15 @@
       "title": "Simple logic synthesis using Z3 and Apollo Guidance Computer",
       "pdf_page": 398,
       "printed_page": 396,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "synth-xor-nand",
+        "synth-and-nor3",
+        "synth-maj3",
+        "synth-full-adder"
+      ],
+      "source_entry": "https://smt.st/current_tree/synth/main.tex",
+      "notes": "Covers default 4-NAND XOR, Apollo Guidance Computer 3-NOR3 AND, 4-gate 3-bit majority, and 5-gate full adder/popcount with exact (k-1)-gate UNSAT minimality proofs."
     },
     {
       "id": "subsection.15.1.2",
@@ -2949,9 +2955,13 @@
       "title": "TAOCP 7.1.1 exercises 4 and 5",
       "pdf_page": 407,
       "printed_page": 405,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "synth-taocp-xnor-nand",
+        "synth-taocp-andn-and"
+      ],
+      "source_entry": "https://smt.st/current_tree/synth/main.tex",
+      "notes": "TAOCP 7.1.1 Exercises 4 & 5: 5-NAND XNOR (hardest constant-free 2-input function in nand.txt) and 2-ANDN AND (andn.txt), with (k-1)-gate minimality proofs."
     },
     {
       "id": "section.15.2",
@@ -2969,9 +2979,13 @@
       "title": "Synthesis of simple program using Z3 SMT-solver",
       "pdf_page": 417,
       "printed_page": 415,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "synth-mult-12",
+        "synth-mult-123"
+      ],
+      "source_entry": "https://smt.st/current_tree/synth/main.tex",
+      "notes": "Shift-add-sub constant multiplication synthesis (mult.py) for printed multipliers 12 (3 ops) and 123 (4 ops) with (k-1)-step UNSAT proofs; larger 123456 (7 ops) remains outside this pilot."
     },
     {
       "id": "subsection.15.2.2",
@@ -2979,9 +2993,10 @@
       "title": "Rockey dongle: finding unknown algorithm using only input/output pairs",
       "pdf_page": 421,
       "printed_page": 419,
-      "status": "pending-review",
+      "status": "excluded-assistant",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex"
+      "source_entry": "https://smt.st/current_tree/synth/main.tex",
+      "reason": "Hardware-dongle protection recovery / black-box DRM algorithm extraction is excluded from this assistant-led study."
     },
     {
       "id": "subsection.15.2.3",
@@ -2989,9 +3004,13 @@
       "title": "TAOCP 7.1.3 Exercise 198, UTF-8 encoding and program synthesis by sketching",
       "pdf_page": 427,
       "printed_page": 425,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "synth-utf8-ashr",
+        "synth-utf8-lshr"
+      ],
+      "source_entry": "https://smt.st/current_tree/synth/main.tex",
+      "notes": "TAOCP 7.1.3 Ex 198 UTF-8 leading-byte sketching (198_v2.py): enumerates all 8 exact 22-bit signed-AShr solutions and proves 22-bit unsigned-LShR UNSAT."
     },
     {
       "id": "subsection.15.2.4",
@@ -2999,9 +3018,10 @@
       "title": "TAOCP 7.1.3 Exercise 203, MMIX MOR instruction and program synthesis by sketching",
       "pdf_page": 430,
       "printed_page": 428,
-      "status": "pending-review",
+      "status": "reviewed-pending",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex"
+      "source_entry": "https://smt.st/current_tree/synth/main.tex",
+      "notes": "TAOCP 7.1.3 Ex 203 MMIX MOR 64-bit bit-matrix sketching (five 64-bit constants across 256 byte inputs); source reviewed, modeling deferred as a 320-bit stress benchmark."
     },
     {
       "id": "subsection.15.2.5",
@@ -3009,9 +3029,10 @@
       "title": "Loading a constant into register using ASCII-only x86 code",
       "pdf_page": 432,
       "printed_page": 430,
-      "status": "pending-review",
+      "status": "excluded-assistant",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex"
+      "source_entry": "https://smt.st/current_tree/synth/main.tex",
+      "reason": "ASCII-only x86 shellcode constant-loading synthesis is excluded from this assistant-led study."
     },
     {
       "id": "subsection.15.2.6",
@@ -3019,9 +3040,10 @@
       "title": "Further reading",
       "pdf_page": 435,
       "printed_page": 433,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex"
+      "source_entry": "https://smt.st/current_tree/synth/main.tex",
+      "notes": "Further reading references (z3_codegen, Dragon Book triples)."
     },
     {
       "id": "section.15.3",
@@ -3039,9 +3061,13 @@
       "title": "DFA accepting a 001 substring",
       "pdf_page": 435,
       "printed_page": 433,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "synth-dfa-001",
+        "synth-dfa-001-source"
+      ],
+      "source_entry": "https://smt.st/current_tree/synth/main.tex",
+      "notes": "4-state minimal DFA accepting 001 substring (3-state UNSAT proof); separates complete leading-zero prefix trie from literal 1.py bin(i)[2:] training which omits leading zeros and permits false acceptance of \"01\"."
     },
     {
       "id": "subsection.15.3.2",
@@ -3049,9 +3075,14 @@
       "title": "DFA accepting a binary substring divisible by prime number",
       "pdf_page": 437,
       "printed_page": 435,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "synth-dfa-div3-split",
+        "synth-dfa-div3-shared",
+        "synth-dfa-div5-shared"
+      ],
+      "source_entry": "https://smt.st/current_tree/synth/main.tex",
+      "notes": "Binary divisibility DFAs (2.py): preserves both the source S_0 != S_accept split (4 states for div-3, Figure 15.10) and standard S_0 == S_accept (3 states for div-3, 5 states for div-5), each with (k-1)-state UNSAT minimality proofs."
     },
     {
       "id": "subsection.15.3.3",
@@ -3059,9 +3090,10 @@
       "title": "Further reading",
       "pdf_page": 446,
       "printed_page": 444,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex"
+      "source_entry": "https://smt.st/current_tree/synth/main.tex",
+      "notes": "Further reading link on induction of regular languages."
     },
     {
       "id": "subsection.15.3.4",
@@ -3069,9 +3101,10 @@
       "title": "Food for thought",
       "pdf_page": 446,
       "printed_page": 444,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex"
+      "source_entry": "https://smt.st/current_tree/synth/main.tex",
+      "notes": "Food-for-thought note referencing MathWorld decimal divisibility tests."
     },
     {
       "id": "section.15.4",
@@ -3089,9 +3122,16 @@
       "title": "Graph theory: degree sequence problem / graph realization problem",
       "pdf_page": 446,
       "printed_page": 444,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "synth-deg-pearls-iso",
+        "synth-deg-pearls-labeled",
+        "synth-deg-wiki-iso",
+        "synth-deg-nongraphic",
+        "synth-deg-se12"
+      ],
+      "source_entry": "https://smt.st/current_tree/synth/main.tex",
+      "notes": "Degree sequence / graph realization (seq.py): unlabeled degree-class Vertex reference models exploit Clafer Z3 isomorphism deduplication to enumerate exact non-isomorphic graphs (2 for (3,2,1,1,1,1,1), 12 for Wikipedia (3,2,2,2,2,1,1,1)), alongside labeled edge-matrix enumeration (40), non-graphical (6,6,6,6,4,3,3,0) UNSAT, and default 12-vertex (8,8,7,7,6,6,4,3,2,1,1,1) synthesis."
     },
     {
       "id": "chapter.16",
@@ -3842,7 +3882,7 @@
     {
       "id": "section.22.3",
       "parent": "chapter.22",
-      "title": "M\u00e9nage problem",
+      "title": "Ménage problem",
       "pdf_page": 578,
       "printed_page": 576,
       "status": "pilot-checked",
@@ -4056,7 +4096,7 @@
     {
       "id": "subsection.23.3.4",
       "parent": "section.23.3",
-      "title": "A poor man\u2019s MaxSMT",
+      "title": "A poor man’s MaxSMT",
       "pdf_page": 626,
       "printed_page": 624,
       "status": "pending-review",
@@ -4146,7 +4186,7 @@
     {
       "id": "section.26.5",
       "parent": "chapter.26",
-      "title": "Henry Warren \u2013 Hacker's Delight",
+      "title": "Henry Warren – Hacker's Delight",
       "pdf_page": 633,
       "printed_page": 631,
       "status": "pending-review",
@@ -4230,7 +4270,7 @@
       "status": "pending-review",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/MaxSxT/fault_check/main.tex",
-      "review_notes": "The book cites Knuth\u2019s larger five-test result and says its own code omits fanout faults. No branch-fault encoding or primary-input-fault coverage is claimed by the gate-output variants."
+      "review_notes": "The book cites Knuth’s larger five-test result and says its own code omits fanout faults. No branch-fault encoding or primary-input-fault coverage is claimed by the gate-output variants."
     },
     {
       "id": "section.8.22.hexiom",

@@ -68,24 +68,34 @@ consequences and validation outcomes.
      models (FSM counters passing Z3 & Alloy; `let` integer counters passing Z3),
      5-bit bitwise (Z3 5.72s) vs integer-value (Choco 11.85s, Z3 22.89s), and
      6-bit 64-row balanced Gray code (Z3 54.94s, validating `6.txt`).
-2. **Active upstream Z3 fix (`SymmetryBreaking.java`):**
+   - Completed Chapter 15 (Synthesis, 20 encodings + 4 native Z3Py replays,
+     `0.6.2-dev+627ce7be`): 20/20 pass on Choco, 20/20 on Z3, and 15/20 on
+     Alloy across logic circuits (NAND, Apollo NOR3, MAJ3, full adder, TAOCP
+     XNOR/ANDN with `(k-1)` UNSAT minimality), program/sketching (`mult` 12 &
+     123, UTF-8 22-bit `AShr` all-8 vs `LShR` UNSAT), DFAs (`001` complete +
+     `DFA/1.py` leading-zero `"01"` false-accept discrepancy, div-3 split/shared,
+     div-5 shared), and degree sequences (Z3 exact non-isomorphic enumeration:
+     2/2 Pearls, 12/12 Wikipedia, 40/40 labeled, non-graphic UNSAT, 12-vertex
+     default). §15.2.2/§15.2.5 recorded `excluded-assistant`; §15.2.4 remains
+     `reviewed-pending`.
+2. **Upstream Z3 fix (`SymmetryBreaking.java`, PR #177):**
    - Diagnosed why Z3 timed out on LZSS (and any model with >16 incoming
      references to a multi-sibling indexed clafer): `SymmetryBreaking.java`
      skipped all symmetry breaking when `renamedReferences > 16` and emitted
      disjunctive lex chains putting optional flags before primitive keys.
-   - Implemented a sound 4-tier global lex vector with Tier-3 truncation,
-     involution half-reduction, mandatory-child `ITE` elimination, and
-     conjunctive Plaisted-Greenbaum prefix-equality chaining in an isolated
-     `release-0-6-2` worktree: drops `B8` with 20 incoming refs from >15s
-     timeout to 0.60s and drops `lzss-table-15-wit`, `lzss-ring-15-wit`, and
-     `lzss-table-16-wit` from >60s timeout to 10.9–18.8s with zero regression on
-     MOLS witnesses.
+   - Opened [PR 177](https://github.com/gsdlab/chocosolver/pull/177)
+     (`kbak:fix/z3-symmetry-breaking-tiers` -> `gsdlab:release-0-6-2`, commit
+     `6965bbe7`) implementing a sound 4-tier global lex vector with Tier-3
+     truncation, involution half-reduction, mandatory-child `ITE` elimination,
+     and conjunctive Plaisted-Greenbaum prefix-equality chaining. All 5/5
+     GitHub Actions CI checks passed; drops `B8`+20 refs from >15s timeout to
+     0.60s and `lzss-{table,ring}-15-wit`/`lzss-table-16-wit` from >60s timeout
+     to 10.9–18.8s with zero regression on MOLS witnesses.
 3. **Next high-stress chapters:**
    - Continue section-by-section into unstarted chapters that push Clafer's
-     temporal, quantifier, bit-level and optimization limits (Ch. 15 Synthesis —
-     logic circuits, DFA synthesis, degree-sequence non-isomorphic graph
-     realization, program sketching; Ch. 5 Verification; Ch. 13 CRC; Ch. 16–17),
-     while retaining pending entries for out-of-profile source behavior.
+     temporal, quantifier, bit-level and optimization limits (Ch. 5 Verification,
+     Ch. 13 CRC, Ch. 16 Toy decompiler, Ch. 17 Symbolic execution, Ch. 23 Toy
+     solvers), while retaining pending entries for out-of-profile source behavior.
 
 The completed recent batches include Base64 inverse decoding, UNIX calendar
 conversion and the source calculator's bounded binary language. Consult the
@@ -95,10 +105,13 @@ calculator and the KLEE source calculator are distinct native checks, named
 
 ## Tool fixes
 
+- [PR 177](https://github.com/gsdlab/chocosolver/pull/177) keeps Z3 primitive
+  symmetry breaking active under high fan-in incoming references via a 4-tier
+  conjunctive lex vector. Local 6-module verify and all 5/5 GitHub Actions CI
+  checks passed; open against `release-0-6-2`.
 - [PR 176](https://github.com/gsdlab/chocosolver/pull/176) fixes remainder
-  definedness leaking from an absent context. Local regression and packaged
-  checks pass, as does CI on its checked head. It was open and unmerged at
-  this checkpoint.
+  definedness leaking from an absent context and has been merged into
+  `release-0-6-2`.
 - [PR 172](https://github.com/gsdlab/chocosolver/pull/172) prevents Alloy group
   cardinalities from wrapping and has been merged into `release-0-6-2`.
   This checkpoint includes that upstream merge in its base. Earlier recorded

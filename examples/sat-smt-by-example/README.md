@@ -109,6 +109,10 @@ modeling mistakes and resource-limited trials distinct.
 | Dorm rooms, §14.8, p.388 | [statement](dorm/prose-optimize.cfr), [dummy population](dorm/dummy-optimize.cfr), [literal native lookup](dorm/source-optimize.cfr) | Roommate references and cardinalities of shared-interest intersections. Separate the source's dummy student and bit-order discrepancy; compare canonical optimal partitions. |
 | Can and jar dimensions, §14.9, pp.391–393 | [closed can](vessels/can-optimize.cfr), [open jar](vessels/jar-optimize.cfr) | Nonlinear integer arithmetic with derived bounds preserves the source's no-overflow products, approximate pi and volume interval. Compare complete feasible and optimal dimension sets. |
 | Short and long jumps, §14.10, pp.393–395 | [source equations](jumps/source-optimize.cfr), [relative layout](jumps/relative-optimize.cfr), [range boundaries](jumps/boundary.cfr) | Optional short forms, block references and address arithmetic. Preserve the source simplification and separately model signed displacement from the following instruction. |
+| Logic circuit synthesis, §§15.1.1–2, pp.396–414 | [4-NAND XOR](synthesis/logic/xor-nand-4.cfr), [3-NOR3 AND](synthesis/logic/and-nor3-3.cfr), [4-gate MAJ3](synthesis/logic/maj3-4.cfr), [5-gate full adder](synthesis/logic/full-adder-5.cfr), [5-NAND XNOR](synthesis/logic/xnor-nand-5.cfr), [2-ANDN AND](synthesis/logic/andn-and-2.cfr) | Wire-index references and truth-table evaluation synthesize minimal circuits over `{NAND}`, Apollo `{NOR3}`, `{AND,OR,XOR,NOT}`, and `{ANDN}`, proving `(k-1)`-gate UNSAT minimality for every target. |
+| Program & bit-trick synthesis, §§15.2.1, 15.2.3, pp.415–428 | [mult 12](synthesis/program/mult-12-3.cfr), [mult 123](synthesis/program/mult-123-4.cfr), [UTF-8 AShr](synthesis/program/utf8-ashr.cfr), [UTF-8 LShR](synthesis/program/utf8-lshr.cfr) | Shift-add-sub program synthesis with UNSAT step minimality (`12` in 3 ops, `123` in 4 ops) and TAOCP 7.1.3 Ex 198 22-bit UTF-8 sketching enumerating all 8 `AShr` solutions while proving unsigned `LShR` UNSAT. |
+| DFA synthesis, §§15.3.1–2, pp.433–443 | [`001` complete](synthesis/dfa/dfa-001-4.cfr), [`001` source](synthesis/dfa/dfa-001-source-4.cfr), [div-3 split](synthesis/dfa/dfa-div3-4-split.cfr), [div-3 shared](synthesis/dfa/dfa-div3-3-shared.cfr), [div-5 shared](synthesis/dfa/dfa-div5-5-shared.cfr) | Prefix-trie `State` object references synthesize minimal DFAs with `(n-1)`-state UNSAT proofs and independent verification on strings/integers `0..1023`, preserving the `DFA/1.py` leading-zero `"01"` false-acceptance discrepancy. |
+| Degree-sequence graph realization, §15.4.1, pp.444–448 | [Pearls unlabeled](synthesis/degree-sequence/pearls-3211111-iso.cfr), [Pearls labeled](synthesis/degree-sequence/pearls-3211111-labeled.cfr), [Wikipedia unlabeled](synthesis/degree-sequence/wiki-32222111-iso.cfr), [non-graphic](synthesis/degree-sequence/nongraphic-66664330.cfr), [default 12-vertex](synthesis/degree-sequence/se-12.cfr) | Unlabeled degree-class `Vertex` references enumerate exact non-isomorphic graph sets on Z3 (2 for `(3,2,1,1,1,1,1)`, 12 for Wikipedia `(3,2,2,2,2,1,1,1)`), alongside all 40 labeled realizations, non-graphic UNSAT, and the 12-vertex `seq.py` default. |
 | RGB representation, §18.2, pp.499–501 | [nibble decomposition](html-color/nibbles.cfr), [divisibility](html-color/divisibility.cfr) | Preserve all byte triples, the source's four recognized names and their priority over short hexadecimal form. Separate printed witnesses, branch witnesses and full-domain mismatch queries. |
 | Custom string comparison, §18.3, pp.502–503 | [bounded source driver](c-strcmp/source.cfr) | Preserve one lowercase letter followed by NUL in each input. Compare all input pairs and the custom function's exact return value; broader strings are outside this driver. |
 | Inverse Base64 decoder, §18.5, pp.508–509 | [named suffix bytes](base64-decoder/named.cfr), [indexed bag references](base64-decoder/indexed.cfr), [output capacity](base64-decoder/capacity.cfr) | Preserve the entire 32-byte input, noncanonical discarded bits, arbitrary stopping byte and unread suffix. Separate full-input synthesis, literal fixtures, complete projected-prefix diagnostics and write-capacity classification. |
@@ -1578,6 +1582,58 @@ sum of all transitions is invariant (`2^n`) across every cyclic Gray code;
 [`gray-4-optimize.cfr`](gray-code/gray-4-optimize.cfr) models the intended
 minimax objective (`<< minimize maxChanges >>`, proving optimum `4` on Choco and
 Z3 in ~2.6–2.9s).
+
+**Synthesis (Chapter 15).** Twenty encodings cover four synthesis families from
+Chapter 15 (`0.6.2-dev+627ce7be`: 20/20 passed on Choco, 20/20 on Z3, 15/20 on
+Alloy, plus 4/4 native Z3Py replays):
+
+- *Logic circuits (`§§15.1.1–2`)*: Each gate references earlier signals (inputs
+  or prior gates) and evaluates across every truth-table row using optional
+  output features. All six targets — 4-NAND XOR, Apollo 3-NOR3 AND, 4-gate
+  3-bit majority, 5-gate 3-bit full adder, TAOCP 7.1.1 Ex 4 5-NAND XNOR without
+  constants, and Ex 5 2-ANDN AND — synthesize validated circuits AND prove
+  `(k-1)`-gate minimality UNSAT on Choco and Z3 (0.9–3.5s each; 5/6 also pass
+  Alloy, with 5-gate full adder timing out on Alloy).
+- *Program & sketching synthesis (`§§15.2.1, 15.2.3`)*: Shift-add-sub
+  multiplication ([`mult.py`](https://smt.st/current_tree/synth/pgm/mult/mult.py))
+  synthesizes minimal 3-step `×12` and 4-step `×123` programs with `(k-1)`-step
+  UNSAT proofs on Choco and Z3 (1.2–3.1s). For TAOCP 7.1.3 Ex 198 UTF-8
+  sketching ([`198_v2.py`](https://smt.st/current_tree/synth/pgm/TAOCP_713_198/198_v2.py)),
+  Z3 `BitVec >>` is signed arithmetic right shift (`AShr`), so the 22-bit
+  constant `0x250000` (sign bit 21 = 1) sign-extends 1s at shift 22 for 4-byte
+  UTF-8 prefixes; [`utf8-ashr.cfr`](synthesis/program/utf8-ashr.cfr) enumerates
+  all 8 solutions on Choco (4.56s) and Z3 (7.02s), while
+  [`utf8-lshr.cfr`](synthesis/program/utf8-lshr.cfr) proves unsigned logical
+  right shift (`LShR`) has 0 solutions (UNSAT on Choco/Z3 after `AShr`
+  consistency). Wide bit-vector sketching exceeds Alloy's 60s limit.
+- *DFA synthesis (`§§15.3.1–2`)*: Modeling states as concrete `State` clafers
+  with `on0`/`on1 -> State` references and a prefix trie of symbolic state
+  assignments passes all 5 encodings on Choco, Z3 **and** Alloy (1.2–2.1s on
+  Choco/Z3; 4.9–60.6s on Alloy). Auditing
+  [`DFA/1.py`](https://smt.st/current_tree/synth/DFA/1.py) reveals a source
+  discrepancy: training only on `bin(i)[2:]` (`i in 0..255`) omits every string
+  of length `>= 2` with a leading `'0'`, allowing the synthesized 4-state DFA
+  to falsely accept `"01"`, `"010"`, `"011"`, ... Separate profiles verify both
+  the complete leading-zero-safe prefix trie
+  ([`dfa-001-4.cfr`](synthesis/dfa/dfa-001-4.cfr)) and the literal `1.py`
+  false-acceptance witness
+  ([`dfa-001-source-4.cfr`](synthesis/dfa/dfa-001-source-4.cfr)). Divisibility
+  models distinguish `2.py`'s split start/accept convention (`4` states for
+  div-3) from the minimal shared-start/accept DFAs (`3` states for div-3, `5`
+  states for div-5), each with `(n-1)`-state UNSAT minimality proofs and
+  independent verification over `0..1023`.
+- *Degree-sequence realization (`§15.4.1`)*: Addressing Yurichev's p. 445 note
+  that raw Z3 `seq.py` cannot filter isomorphic graphs, modeling unlabeled
+  degree-class `Vertex` instances with symmetric `adj -> Vertex *` lets Clafer
+  Z3's `InstanceIsomorphism` enumerate the **exact non-isomorphic realizations**:
+  all `2` non-isomorphic graphs for `(3,2,1,1,1,1,1)` in 1.43s and all `12`
+  non-isomorphic graphs for Wikipedia `(3,2,2,2,2,1,1,1)` in 4.29s, alongside
+  all `40` labeled graphs, Havel-Hakimi non-graphic UNSAT for
+  `(6,6,6,6,4,3,3,0)` (after checking graphical neighbor `(6,6,6,6,4,4,4,0)`),
+  and the 12-vertex, 27-edge default of `seq.py` — all 5 passing on Choco, Z3
+  and Alloy. Exclusions (§15.2.2 Rockey dongle, §15.2.5 x86 shellcode) and
+  `reviewed-pending` (§15.2.4 64-bit MMIX MOR) remain tracked in
+  `traceability.json`.
 
 **Cellular automata (Chapter 21).** In Conway's Game of Life (`§21.1`), each
 cell is an optional feature (`c0 ?`, ...); neighbor counts use cardinality over

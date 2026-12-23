@@ -36,6 +36,7 @@ from harness.problems.lzss import check_case as check_lzss_case
 from harness.problems.strtodx import check_case as check_strtodx_case
 from harness.problems.cellular_automata import check_case as check_ca_case
 from harness.problems.gray_code import check_case as check_gray_case
+from harness.problems.synthesis import check_case as check_synthesis_case
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from harness.problems.reference_problems import (
@@ -91,6 +92,7 @@ WORKLOAD_CHECKERS = {
     'strtodx': check_strtodx_case,
     'cellular-automata': check_ca_case,
     'gray-code': check_gray_case,
+    'synthesis': check_synthesis_case,
 }
 
 
@@ -1827,6 +1829,7 @@ def main():
                             return invoke(args.jar, backend, path, args.timeout, cap,
                                           log_root/f'{ident}-{backend}-{label}.log',
                                           extra_options=options, complete=complete)
+                        run.backend = backend
                         checker(encoding, ROOT, temporary, run)
                     record(ident, backend, check_workload)
                     report['checks'][-1]['workload'] = workload

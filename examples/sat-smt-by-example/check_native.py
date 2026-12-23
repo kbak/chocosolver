@@ -42,6 +42,12 @@ from harness.native.lzss_native import check as check_lzss_native
 from harness.native.strtodx_native import check as check_strtodx_native
 from harness.native.cellular_automata_native import check_gol as check_gol_native, check_ca1d as check_ca1d_native
 from harness.native.gray_code_native import check as check_gray_native
+from harness.native.synthesis_native import (
+    check_degree_seq as check_synth_degree_native,
+    check_dfa as check_synth_dfa_native,
+    check_logic as check_synth_logic_native,
+    check_program as check_synth_program_native,
+)
 import itertools
 
 from verify import ROOT, purchases, require, subset_solutions, sudoku_solutions, validate_sudoku, validate_pour_path, validate_nonogram
@@ -73,6 +79,10 @@ from harness.problems.reference_problems import (
 
 
 SOURCES = {
+    'synth-logic': 'synth/logic/simple_and_Apollo/logic.py',
+    'synth-program': 'synth/pgm/mult/mult.py',
+    'synth-dfa': 'synth/DFA/1.py',
+    'synth-degree-seq': 'synth/other/degree_seq/seq.py',
     'gray-code': 'gray_code/SMT/gray.py',
     'gol': 'CA/GoL/reverse1.py',
     'ca1d': 'CA/1D/1D_CA.py',
@@ -797,6 +807,14 @@ def worker(kind, path):
         return check_ca1d_native(path)
     if kind == 'gray-code':
         return check_gray_native(path)
+    if kind == 'synth-logic':
+        return check_synth_logic_native(path)
+    if kind == 'synth-program':
+        return check_synth_program_native(path)
+    if kind == 'synth-dfa':
+        return check_synth_dfa_native(path)
+    if kind == 'synth-degree-seq':
+        return check_synth_degree_native(path)
     if kind in ('html-color', 'c-strcmp'):
         return check_c_unit_native(kind, path)
     if kind == 'latin-schedules':
