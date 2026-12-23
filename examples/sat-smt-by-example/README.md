@@ -1,12 +1,13 @@
 # SAT/SMT by Example in Clafer
 
 Clafer encodings of problems from Dennis Yurichev's **SAT/SMT by Example**,
-edition **April 21, 2026**, checked with **Clafer Java 0.6.1** (earlier baseline)
-and **Clafer Java 0.6.2-dev (`release-0-6-2`, `627ce7be`)**. Each example
-documents its constraints, source correspondence, and correctness checks.
-Validation status is recorded per encoding; unfinished drafts are identified
-separately. See the [continuation notes](CONTINUATION.md) for the checkpoint
-scope and remaining work.
+edition **April 21, 2026**, checked with **Clafer Java 0.6.2-dev (`release-0-6-2`,
+`627ce7be` and `d474a09e`)** across Choco, Z3, and Alloy (`0` legacy `0.6.1`
+checked baselines remaining). Each example documents its constraints, source
+correspondence, and correctness checks. See [FINDINGS.md](FINDINGS.md) for the
+full synthesis report, 3-way idiomatic vs. solver-tuned vs. native evaluation,
+profiled bottlenecks, confirmed tool fixes, and prioritized Clafer roadmap, and
+[CONTINUATION.md](CONTINUATION.md) for checkpoint status and validation workflow.
 
 Book: [SAT/SMT by Example](https://smt.st/).
 Original programs: [source tree](https://smt.st/current_tree/).
