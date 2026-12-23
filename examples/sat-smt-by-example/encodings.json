@@ -14211,6 +14211,391 @@
         "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (13.76s)."
       },
       "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "other-mus-knuth",
+      "section": "subsection.22.1.1",
+      "model": "mus/muser2-8-unsat.cfr",
+      "projection": null,
+      "workload": "other_extra",
+      "other_extra_case": "other-mus-knuth",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/other/MUS/main.tex",
+        "https://smt.st/current_tree/other/MUS/1.cnf",
+        "https://smt.st/current_tree/other/MUS/muser2-output.cnf"
+      ],
+      "status": "checked",
+      "semantic_relation": "Proves 1.cnf (16 clauses) and muser2-output.cnf (8 clauses) UNSAT, proves irreducible minimality of all 8 MUSer2 clauses, enumerates all 7 single-clause MCSs {2,5,6,9,10,14,15}, and confirms PicoMCS's 2-clause MCS {4,8}. Preserves 1.cnf's comment-vs-CNF discrepancies on clauses #3 and #14.",
+      "checks": {
+        "choco": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (6.53s).",
+        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (7.41s).",
+        "alloy": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (13.17s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "other-mus-knuth-opt",
+      "section": "subsection.22.1.1",
+      "model": "mus/maxsat-16-opt.cfr",
+      "projection": null,
+      "workload": "other_extra",
+      "other_extra_case": "other-mus-knuth-opt",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Alloy backend does not support optimization objectives; see other-mus-knuth."
+      },
+      "sources": [
+        "https://smt.st/current_tree/other/MUS/main.tex",
+        "https://smt.st/current_tree/other/MUS/1.cnf"
+      ],
+      "status": "checked",
+      "semantic_relation": "Open-WBO MaxSAT objective encoding minimizing dropped clauses of 1.cnf (certifying optimum = 1 dropped clause / 15 of 16 satisfied).",
+      "checks": {
+        "choco": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (0.57s).",
+        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (0.63s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "other-regex-backref",
+      "section": "subsection.22.2.3",
+      "model": "regex-sat/backref-suffix3-ratatat.cfr",
+      "projection": null,
+      "workload": "other_extra",
+      "other_extra_case": "other-regex-backref",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/other/regex_SAT/main.tex",
+        "https://smt.st/current_tree/other/regex_SAT/files/popcnt1.cnf"
+      ],
+      "status": "checked",
+      "semantic_relation": "Encodes both regex_SAT's popcnt1.cnf (all 5 one-hot models + group-cardinality equivalence) and \u00a722.2.3's non-regular backreference word patterns ^(.+)\\1(.+)$ ('cocos' SAT, 'apple' UNSAT) and ^(.+)(.+)\\2\\2$ ('ratatat' SAT, 'coconut' UNSAT).",
+      "checks": {
+        "choco": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (2.81s).",
+        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (3.24s).",
+        "alloy": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (6.12s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "tsort-mk85-4bit",
+      "section": "section.22.4.mk85",
+      "model": "dependency-order/mk85-4bit-unsigned.cfr",
+      "projection": null,
+      "workload": "other_extra",
+      "other_extra_case": "tsort-mk85-4bit",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/other/tsort/tsort_MK85.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Faithful 4-bit bitwise model of tsort_MK85.py enumerating all 150 topological orders under unsigned bvult (0<=u order[i]<u 8) and proving signed bvslt (<s 8 == -8) is UNSAT, resolving the MK85 comparison-semantics question.",
+      "checks": {
+        "choco": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (1.45s).",
+        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (1.52s).",
+        "alloy": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (3.92s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "pkg-z3-source",
+      "section": "subsection.22.5.1",
+      "model": "package-manager/z3-source-p1-p7-opt.cfr",
+      "projection": null,
+      "workload": "other_extra",
+      "other_extra_case": "pkg-z3-source",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Optimization objectives and 999 sentinel are not supported on Alloy; see pkg-z3-feature-model."
+      },
+      "sources": [
+        "https://smt.st/current_tree/other/dep/Z3.tex",
+        "https://smt.st/current_tree/other/dep/dependency.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Faithful 999-sentinel translation of dependency.py certifying unique maxima for (programA=1,programB=7) -> (2,5,10,999) and (programA=2,programB=7) -> (3,5,11,999), proving (1,8) UNSAT, and exposing the 999-sentinel flaw where uninstalled libA=999 spuriously satisfies libA>=6.",
+      "checks": {
+        "choco": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (2.07s).",
+        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (2.23s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "pkg-z3-feature-model",
+      "section": "subsection.22.5.1",
+      "model": "package-manager/fm-p1-p7-opt.cfr",
+      "projection": null,
+      "workload": "other_extra",
+      "other_extra_case": "pkg-z3-feature-model",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Multi-objective Pareto optimization is not supported on Alloy."
+      },
+      "sources": [
+        "https://smt.st/current_tree/other/dep/Z3.tex",
+        "https://smt.st/current_tree/other/dep/dependency.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Idiomatic Clafer feature-model encoding using optional libraries (`libA ?`) without magic 999 sentinels: multi-objective Pareto optimization (`minimize #InstalledLib`, `maximize sum InstalledLib.ver`) yields the exact two-point Pareto front {(libA=2,libB=5,libC=10,no libD), (libA=2,libB=5,libC=10,libD=10)} and cleanly proves programB=8 alone UNSAT.",
+      "checks": {
+        "choco": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (3.76s).",
+        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (2.80s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "pkg-sat-picosat",
+      "section": "subsection.22.5.2",
+      "model": "package-manager/sat-test1-opt.cfr",
+      "projection": null,
+      "workload": "other_extra",
+      "other_extra_case": "pkg-sat-picosat",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Includes version-maximization objective on test1."
+      },
+      "sources": [
+        "https://smt.st/current_tree/other/dep/picosat/v1.tex",
+        "https://smt.st/current_tree/other/dep/picosat/v2.tex",
+        "https://smt.st/current_tree/other/dep/picosat/v3.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Clafer `mux` (= AtMost1) encoding of dep/picosat test1 (unique maximized versions 2016/2018/2015), test2 (explicit conflict & minimal core {1,2}), test6 (transitive version conflict on p0), and test_circ (circular dependency uniquely SAT).",
+      "checks": {
+        "choco": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (3.46s).",
+        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (3.84s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "tiling-small-color",
+      "section": "subsection.22.7.1",
+      "model": "tiling/small-14-color3.cfr",
+      "projection": null,
+      "workload": "other_extra",
+      "other_extra_case": "tiling-small-color",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/other/tiling/Z3/main.tex",
+        "https://smt.st/current_tree/other/tiling/Z3/tiling.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 28-solution enumeration of the 4x4 14-cell corner-mutilated polyomino tiling from tiling/Z3/tiling.py plus planar 3-coloring of the adjacent-tile graph.",
+      "checks": {
+        "choco": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (2.11s).",
+        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (1.64s).",
+        "alloy": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (4.72s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "tiling-pentomino-8x8",
+      "section": "subsection.22.7.1",
+      "model": "tiling/pentomino-8x8-hole.cfr",
+      "projection": null,
+      "workload": "other_extra",
+      "other_extra_case": "tiling-pentomino-8x8",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/other/tiling/Z3/main.tex",
+        "https://smt.st/current_tree/other/tiling/Z3/tiling.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Classic Knuth 12-pentomino exact cover of the 60-cell 8x8 center-hole mutilated chessboard (symmetry-broken via X-pentomino placement) with full independent witness verification.",
+      "checks": {
+        "choco": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (4.88s).",
+        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (2.64s).",
+        "alloy": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (48.48s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "tiling-mutilated-chessboard",
+      "section": "subsection.22.7.2",
+      "model": "tiling/mutilated-8x8-domino-unsat.cfr",
+      "projection": null,
+      "workload": "other_extra",
+      "other_extra_case": "tiling-mutilated-chessboard",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/other/tiling/SAT/main.tex",
+        "https://smt.st/current_tree/other/tiling/SAT/tiling.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 110-variable domino exact-cover UNSAT proof for the 62-square opposite-corner mutilated 8x8 chessboard, preceded by complete 36-solution enumeration of intact 4x4 domino tilings.",
+      "checks": {
+        "choco": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (1.59s).",
+        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (1.38s).",
+        "alloy": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (2.79s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "tiling-exact-cover-counts",
+      "section": "subsection.22.7.2",
+      "model": "tiling/triomino-2x9.cfr",
+      "projection": null,
+      "workload": "other_extra",
+      "other_extra_case": "tiling-exact-cover-counts",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/other/tiling/SAT/tiling.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Complete exact-cover enumeration of Project Euler 161's 2x9 triomino tilings (exact 41 solutions).",
+      "checks": {
+        "choco": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (0.76s).",
+        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (0.89s).",
+        "alloy": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (1.49s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "tiling-kangaroo-pack",
+      "section": "subsection.22.7.3",
+      "model": "tiling/kangaroo-5-7x8-sat.cfr",
+      "projection": null,
+      "workload": "other_extra",
+      "other_extra_case": "tiling-kangaroo-pack",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/other/tiling/kangaroo/main.tex",
+        "https://smt.st/current_tree/other/tiling/kangaroo/tiling.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 2D non-overlapping packing of the first 5 digitized Kangaroo toy parts (01..05, area 51) onto a 7x8 plate (SAT) and proof that 6x9 (area 54 > 51) is UNSAT. Full 50-part 43x34 / 3x19x27 packing (~10 min on 4-core Plingeling) is validated via published layouts in native replay.",
+      "checks": {
+        "choco": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (3.36s).",
+        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (2.08s).",
+        "alloy": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (13.28s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "jobshop-3x3-decision",
+      "section": "subsection.22.8.1",
+      "model": "job-shop/jobshop-3x3-m11.cfr",
+      "projection": null,
+      "workload": "other_extra",
+      "other_extra_case": "jobshop-3x3-decision",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/other/job_shop/main.tex",
+        "https://smt.st/current_tree/other/job_shop/job.py",
+        "https://smt.st/current_tree/other/job_shop/r1.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Google OR-Tools 3x3 job-shop using job.py's 4-clause non-overlap: certifies makespan=11 SAT and makespan=10 UNSAT, plus proves job.py's 4-clause overlap equivalent to job_fix.py's 2-clause overlap for positive durations.",
+      "checks": {
+        "choco": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (1.97s).",
+        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (2.10s).",
+        "alloy": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (3.59s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "jobshop-3x3-optimize",
+      "section": "subsection.22.8.2",
+      "model": "job-shop/jobshop-3x3-opt.cfr",
+      "projection": null,
+      "workload": "other_extra",
+      "other_extra_case": "jobshop-3x3-optimize",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Alloy backend does not support optimization objectives; see jobshop-3x3-decision."
+      },
+      "sources": [
+        "https://smt.st/current_tree/other/job_shop/main.tex",
+        "https://smt.st/current_tree/other/job_shop/job_fix.patch",
+        "https://smt.st/current_tree/other/job_shop/job_fix.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Chad Brewbaker's clean 2-clause non-overlap + MaxSMT makespan minimization on the 3x3 job-shop certifying exact optimum makespan = 11.",
+      "checks": {
+        "choco": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (0.53s).",
+        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (0.61s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "jobshop-10x10-sas",
+      "section": "subsection.22.8.2",
+      "model": "job-shop/jobshop-10x10-m842.cfr",
+      "projection": null,
+      "workload": "other_extra",
+      "other_extra_case": "jobshop-10x10-sas",
+      "backends": [
+        "z3",
+        "choco"
+      ],
+      "unsupported": {
+        "alloy": "100 tasks with makespan 842 exceed Alloy bitwidth and symmetry limits."
+      },
+      "sources": [
+        "https://smt.st/current_tree/other/job_shop/job_fix.py",
+        "https://smt.st/current_tree/other/job_shop/r2.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Full 10x10 (100-task) SAS Job-Shop benchmark feasibility at makespan = 842 (matching r2.txt).",
+      "checks": {
+        "z3": "Passed complete Wave 2 (Chapter 22) workload on 0.6.2-dev+627ce7be (2.17s)."
+      },
+      "resource_limited": {
+        "choco": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.08s total)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
     }
   ]
 }

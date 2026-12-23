@@ -1,0 +1,27 @@
+//# OPTIONS --minint=0 --maxint=40
+// SSBE 22.5.1 idiomatic Clafer feature model: optional libraries eliminate the 999-sentinel bug.
+abstract InstalledLib
+  ver -> integer
+System
+  libA : InstalledLib ?
+    [ ver >= 1 && ver <= 5 ]
+  libB : InstalledLib ?
+    [ ver = 1 || ver = 4 || ver = 5 ]
+  libC : InstalledLib ?
+    [ ver = 10 || ver = 11 || ver = 14 ]
+  libD : InstalledLib ?
+    [ ver >= 1 && ver <= 10 ]
+  programA ?
+    ver -> integer
+    [ ver = 1 || ver = 2 ]
+  programB ?
+    ver -> integer
+    [ ver = 7 || ver = 8 ]
+  // Clean presence + version dependencies (absent library NEVER satisfies >= k!)
+  [ (some libC && libC.ver = 10) => (some libA && libA.ver >= 1 && libA.ver <= 3) ]
+  [ (some libC && libC.ver = 11) => (some libA && libA.ver >= 3) ]
+  [ (some libC && libC.ver = 14) => (some libA && libA.ver >= 5) ]
+  [ (some programA && programA.ver = 1) => (some libA && libA.ver = 2 && some libB && (libB.ver = 4 || libB.ver = 5) && some libC && libC.ver = 10) ]
+  [ (some programA && programA.ver = 2) => (some libA && libA.ver = 3 && some libB && libB.ver = 5 && some libC && libC.ver = 11) ]
+  [ (some programB && programB.ver = 7) => (some libA && libA.ver >= 2 && some libC && libC.ver >= 10) ]
+  [ (some programB && programB.ver = 8) => (some libA && libA.ver >= 6 && some libC && libC.ver >= 11) ]

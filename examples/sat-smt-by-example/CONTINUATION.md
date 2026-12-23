@@ -144,6 +144,17 @@ consequences and validation outcomes.
      and Knuth 114(a)). Chapters 3, 4, and 14 are now 100% covered across all
      eligible items (retaining honest `awaiting-source-data` on `section.14.1`
      and `problem.3.10.knuth-b`, and `excluded-assistant` on `section.3.17`).
+   - Completed Wave 2 — remaining sections of Chapter 22 (Everything Else, 15
+     encodings, 60 `.cfr` files + native replay, `0.6.2-dev+627ce7be`): Z3 passed
+     15/15 (0.61–7.41s, including 12-pentomino 8×8 in 2.64s and full 100-task
+     10×10 SAS job-shop in 2.17s), Alloy passed 9/9 eligible (1.49–48.48s), and
+     Choco passed 14/15 (0.53–6.53s, timing out only on 10×10 SAS job-shop).
+     Covers Knuth TAOCP 7.1.1 MUS/MCS/MaxSAT, regex backreferences & `popcnt1.cnf`,
+     4-bit MK85 `tsort` unsigned-vs-signed semantics, Z3 `dependency.py` (exposing
+     the `999`-sentinel flaw) vs optional-feature Clafer model, PicoSAT `mux`
+     package manager (`test1`/`test2`/`test6`/`test_circ`), factored exact-cover
+     polyomino tiling & 5-part Kangaroo packing, and 3×3/10×10 job-shop
+     scheduling. Chapter 22 is now 100% covered across all eligible items.
 2. **Upstream Z3 fixes (PR #177 & PR #178):**
    - [PR 177](https://github.com/gsdlab/chocosolver/pull/177)
      (`kbak:fix/z3-symmetry-breaking-tiers`, commit `6965bbe7`): 4-tier global
@@ -158,15 +169,12 @@ consequences and validation outcomes.
      multiplication/division use native Z3 `Optimize` (`verif-add-overflow-mul`
      goes from `Pareto improvement limit reached` to certified optimum in 0.56s).
 3. **Next high-stress targets:**
-   - Chapters 3, 4, 5, 7, 13, 14, 15, 16, 17, 21, and 23 are now covered across
-     all eligible items. Next high-value targets are Wave 2 (Chapter 22:
-     Everything Else — MUSer2, regex backreferences, Z3/SAT package manager,
-     tiling & Kangaroo cardboard toy optimization, job-shop scheduling, MK85
-     4-bit `tsort`), Wave 3 (Chapter 8: Recreational Mathematics & Puzzles),
-     Wave 4 (Chapter 6: Regular Expressions), Wave 5 (prose/basics/glossary
-     triage Ch. 1, 2, 9, 10, 12, 18, 24–28), and Wave 6 (remaining
-     `reviewed-pending`, `pilot-in-progress`, `scope-review`, and Ch. 11 Social
-     Golfer table cases).
+   - Chapters 3, 4, 5, 7, 13, 14, 15, 16, 17, 21, 22, and 23 are now covered across
+     all eligible items. Next high-value targets are Wave 3 (Chapter 8:
+     Recreational Mathematics & Puzzles), Wave 4 (Chapter 6: Regular
+     Expressions), Wave 5 (prose/basics/glossary triage Ch. 1, 2, 9, 10, 12,
+     18, 24–28), and Wave 6 (remaining `reviewed-pending`, `pilot-in-progress`,
+     `scope-review`, and Ch. 11 Social Golfer table cases).
 
 The completed recent batches include Base64 inverse decoding, UNIX calendar
 conversion and the source calculator's bounded binary language. Consult the

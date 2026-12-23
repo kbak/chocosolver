@@ -4019,9 +4019,13 @@
       "title": "MUSer2",
       "pdf_page": 572,
       "printed_page": 570,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/other/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "other-mus-knuth",
+        "other-mus-knuth-opt"
+      ],
+      "source_entry": "https://smt.st/current_tree/other/main.tex",
+      "review_notes": "Proved 1.cnf (16 clauses) and muser2-output.cnf (8 clauses) UNSAT, verified irreducible minimality of all 8 MUSer2 clauses, enumerated all 7 single-clause MCSs + 2-clause MCS {4,8}, and certified MaxSAT optimum=1 across Choco, Z3, and Alloy. Preserves 1.cnf comment-vs-CNF discrepancies (#3, #14)."
     },
     {
       "id": "section.22.2",
@@ -4050,9 +4054,10 @@
       "title": "Allan Wirth's version",
       "pdf_page": 576,
       "printed_page": 574,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/other/main.tex"
+      "source_entry": "https://smt.st/current_tree/other/main.tex",
+      "review_notes": "Reader email quoting PHP PCRE JIT speedup of regex_SAT; no separate constraint problem."
     },
     {
       "id": "subsection.22.2.3",
@@ -4060,9 +4065,12 @@
       "title": "One more usage of backreferences",
       "pdf_page": 576,
       "printed_page": 574,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/other/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "other-regex-backref"
+      ],
+      "source_entry": "https://smt.st/current_tree/other/main.tex",
+      "review_notes": "Verified regex_SAT popcnt1.cnf (5 one-hot models + group equivalence) and non-regular backreference word patterns ('cocos', 'ratatat' SAT; 'apple', 'coconut' UNSAT) across Choco, Z3, and Alloy."
     },
     {
       "id": "section.22.3",
@@ -4110,9 +4118,13 @@
       "title": "Simple package manager using Z3",
       "pdf_page": 582,
       "printed_page": 580,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/other/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "pkg-z3-source",
+        "pkg-z3-feature-model"
+      ],
+      "source_entry": "https://smt.st/current_tree/other/main.tex",
+      "review_notes": "Verified both faithful 999-sentinel dependency.py (exposing the sentinel bug where uninstalled libA=999 satisfies >=6) and an idiomatic optional-feature Clafer model (2-point Pareto front, programB=8 alone UNSAT) on Choco and Z3."
     },
     {
       "id": "subsection.22.5.2",
@@ -4120,9 +4132,12 @@
       "title": "Toy package manager under 200 SLOC on top of SAT solver",
       "pdf_page": 584,
       "printed_page": 582,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/other/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "pkg-sat-picosat"
+      ],
+      "source_entry": "https://smt.st/current_tree/other/main.tex",
+      "review_notes": "Verified Clafer mux-group encoding of dep/picosat test1 (maximized versions), test2 (explicit conflict core {1,2}), test6 (transitive p0 conflict), and test_circ (circular dependency SAT) on Choco and Z3."
     },
     {
       "id": "section.22.6",
@@ -4154,9 +4169,13 @@
       "title": "Tiling puzzle (SMT)",
       "pdf_page": 600,
       "printed_page": 598,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/other/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "tiling-small-color",
+        "tiling-pentomino-8x8"
+      ],
+      "source_entry": "https://smt.st/current_tree/other/main.tex",
+      "review_notes": "Verified both the 4x4 14-cell board (28 exact covers + planar 3-coloring) and Knuth's 12-pentomino 8x8 center-hole chessboard across Choco, Z3, and Alloy using factored per-tile cell coverage."
     },
     {
       "id": "subsection.22.7.2",
@@ -4164,9 +4183,13 @@
       "title": "Tiling puzzle (SAT)",
       "pdf_page": 605,
       "printed_page": 603,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/other/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "tiling-mutilated-chessboard",
+        "tiling-exact-cover-counts"
+      ],
+      "source_entry": "https://smt.st/current_tree/other/main.tex",
+      "review_notes": "Verified 4x4 dominoes (36), 8x8 opposite-corner mutilated chessboard domino UNSAT (110 vars), and Project Euler 161 2x9 triominoes (41) across Choco, Z3, and Alloy."
     },
     {
       "id": "subsection.22.7.3",
@@ -4174,9 +4197,12 @@
       "title": "Kangaroo: Optimizing production of a cardboard toy using SAT-solver",
       "pdf_page": 605,
       "printed_page": 603,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/other/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "tiling-kangaroo-pack"
+      ],
+      "source_entry": "https://smt.st/current_tree/other/main.tex",
+      "review_notes": "Verified 2D packing of digitized Kangaroo parts 01..05 (area 51) onto 7x8 (SAT) vs 6x9 (area 54, UNSAT) across Choco, Z3, and Alloy, plus native verification of published 1plate.txt (34x43, 1292 cells) and 3plates.txt (27x59, 1292 cells)."
     },
     {
       "id": "section.22.8",
@@ -4194,9 +4220,12 @@
       "title": "My first version",
       "pdf_page": 611,
       "printed_page": 609,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/other/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "jobshop-3x3-decision"
+      ],
+      "source_entry": "https://smt.st/current_tree/other/main.tex",
+      "review_notes": "Verified 3x3 job-shop makespan=11 SAT / makespan=10 UNSAT with job.py's 4-clause overlap and proved equivalence to job_fix.py's 2-clause overlap across Choco, Z3, and Alloy."
     },
     {
       "id": "subsection.22.8.2",
@@ -4204,9 +4233,13 @@
       "title": "MaxSMT version by Chad Brewbaker",
       "pdf_page": 612,
       "printed_page": 610,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/other/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "jobshop-3x3-optimize",
+        "jobshop-10x10-sas"
+      ],
+      "source_entry": "https://smt.st/current_tree/other/main.tex",
+      "review_notes": "Verified Chad Brewbaker's MaxSMT makespan minimization (3x3 optimum = 11 on Choco & Z3) and solved the full 10x10 (100-task) SAS Job-Shop benchmark at makespan=842 on Z3 in 2.17s."
     },
     {
       "id": "chapter.23",
@@ -4504,10 +4537,12 @@
       "pdf_page": 582,
       "printed_page": 580,
       "entry_kind": "embedded-problem",
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "tsort-mk85-4bit"
+      ],
       "source_entry": "https://smt.st/current_tree/other/tsort/tsort_MK85.py",
-      "review_notes": "Same graph, but four-bit comparisons include the upper-bound literal 8. Verify MK85 comparison semantics before claiming correspondence or executing an adapted source."
+      "review_notes": "Proved 4-bit bitwise tsort_MK85.py enumerates all 150 topological orders under unsigned bvult (0<=u order[i]<u 8) and is UNSAT under signed bvslt (<s 8 == -8) across Choco, Z3, and Alloy."
     },
     {
       "id": "chapter.11.case.7-3-9",
