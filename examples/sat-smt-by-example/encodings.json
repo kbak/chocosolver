@@ -570,7 +570,7 @@
         "https://smt.st/current_tree/MaxSxT/clique_openwbo/1.py",
         "https://smt.st/current_tree/MaxSxT/clique_openwbo/edges.txt"
       ],
-      "status": "blocked-implementation",
+      "status": "checked",
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
@@ -579,8 +579,9 @@
         "z3"
       ],
       "checks": {
-        "choco": "heap exhaustion during union resolution",
-        "z3": "heap exhaustion during union resolution"
+        "choco": "Complete maximum-clique agreement and negative checks on 0.6.2-dev+627ce7be (1.09s; previously blocked on 0.6.1 by PR #161).",
+        "z3": "Complete maximum-clique agreement and negative checks on 0.6.2-dev+627ce7be (3.14s; previously blocked on 0.6.1 by PR #161).",
+        "alloy": "unsupported: Backend has no objective optimization"
       },
       "implementation_issue": {
         "summary": "Implicit Boolean alternatives grow exponentially in long set unions.",
@@ -588,10 +589,8 @@
         "patched_checks": "Both Choco and Z3 match all independent maximum cliques with the resolver fix; release baseline remains blocked.",
         "pull_request": "https://github.com/gsdlab/chocosolver/pull/161"
       },
-      "blocked": {
-        "choco": "Exponential implicit Boolean alternatives during union resolution; see PR #161.",
-        "z3": "Exponential implicit Boolean alternatives during union resolution; see PR #161."
-      }
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161): {\"choco\": \"Exponential implicit Boolean alternatives during union resolution; see PR #161.\", \"z3\": \"Exponential implicit Boolean alternatives during union resolution; see PR #161.\"}",
+      "checked_baseline": "0.6.2-dev+627ce7be"
     },
     {
       "id": "fol-aaa",
@@ -926,16 +925,13 @@
         "https://smt.st/current_tree/regexp/fun/files/libfsm/color.json"
       ],
       "semantic_relation": "Complete finite full-match language, represented by structural choices and string concatenation. C inputs are interpreted before their terminating NUL.",
-      "checked_baseline": "0.6.1",
-      "blocked": {
-        "choco": "Conditional string expressions fail during Choco compilation in 0.6.1; see PR #162."
-      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
       "unsupported": {
         "alloy": "String concatenation is not implemented by this backend."
       },
       "checks": {
-        "z3": "Complete finite language and negative checks agree with independent enumeration, source DFA enumeration and native C matcher probes.",
-        "choco": "Release baseline compiler failure reproduced; all language and negative checks pass with PR #162.",
+        "z3": "Complete finite language agreement and negative checks on 0.6.2-dev+627ce7be (0.50s).",
+        "choco": "Complete finite language agreement and negative checks on 0.6.2-dev+627ce7be (0.42s; previously blocked on 0.6.1 by PR #162).",
         "alloy": "Rejected string concatenation during backend translation."
       },
       "implementation_issue": {
@@ -943,7 +939,8 @@
         "pull_request": "https://github.com/gsdlab/chocosolver/pull/162",
         "fix_commit": "1531f8d581207464decd645a86ec2e617e815025",
         "patched_checks": "Complete language agreement and negative checks on Choco; full compiler regression suite passed."
-      }
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #162): {\"choco\": \"Conditional string expressions fail during Choco compilation in 0.6.1; see PR #162.\"}"
     },
     {
       "id": "regex-bsd",
@@ -960,16 +957,13 @@
         "https://smt.st/current_tree/regexp/fun/files/libfsm/BSD.json"
       ],
       "semantic_relation": "Complete finite full-match language, represented by structural choices and string concatenation. C inputs are interpreted before their terminating NUL.",
-      "checked_baseline": "0.6.1",
-      "blocked": {
-        "choco": "Conditional string expressions fail during Choco compilation in 0.6.1; see PR #162."
-      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
       "unsupported": {
         "alloy": "String concatenation is not implemented by this backend."
       },
       "checks": {
-        "z3": "Complete finite language and negative checks agree with independent enumeration, source DFA enumeration and native C matcher probes.",
-        "choco": "Release baseline compiler failure reproduced; all language and negative checks pass with PR #162.",
+        "z3": "Complete finite language agreement and negative checks on 0.6.2-dev+627ce7be (0.51s).",
+        "choco": "Complete finite language agreement and negative checks on 0.6.2-dev+627ce7be (0.45s; previously blocked on 0.6.1 by PR #162).",
         "alloy": "Rejected string concatenation during backend translation."
       },
       "implementation_issue": {
@@ -977,7 +971,8 @@
         "pull_request": "https://github.com/gsdlab/chocosolver/pull/162",
         "fix_commit": "1531f8d581207464decd645a86ec2e617e815025",
         "patched_checks": "Complete language agreement and negative checks on Choco; full compiler regression suite passed."
-      }
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #162): {\"choco\": \"Conditional string expressions fail during Choco compilation in 0.6.1; see PR #162.\"}"
     },
     {
       "id": "regex-steven",
@@ -994,16 +989,13 @@
         "https://smt.st/current_tree/regexp/fun/files/libfsm/steven.json"
       ],
       "semantic_relation": "Complete finite full-match language, represented by structural choices and string concatenation. C inputs are interpreted before their terminating NUL.",
-      "checked_baseline": "0.6.1",
-      "blocked": {
-        "choco": "Conditional string expressions fail during Choco compilation in 0.6.1; see PR #162."
-      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
       "unsupported": {
         "alloy": "String concatenation is not implemented by this backend."
       },
       "checks": {
-        "z3": "Complete finite language and negative checks agree with independent enumeration, source DFA enumeration and native C matcher probes.",
-        "choco": "Release baseline compiler failure reproduced; all language and negative checks pass with PR #162.",
+        "z3": "Complete finite language agreement and negative checks on 0.6.2-dev+627ce7be (0.57s).",
+        "choco": "Complete finite language agreement and negative checks on 0.6.2-dev+627ce7be (0.48s; previously blocked on 0.6.1 by PR #162).",
         "alloy": "Rejected string concatenation during backend translation."
       },
       "implementation_issue": {
@@ -1011,7 +1003,8 @@
         "pull_request": "https://github.com/gsdlab/chocosolver/pull/162",
         "fix_commit": "1531f8d581207464decd645a86ec2e617e815025",
         "patched_checks": "Complete language agreement and negative checks on Choco; full compiler regression suite passed."
-      }
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #162): {\"choco\": \"Conditional string expressions fail during Choco compilation in 0.6.1; see PR #162.\"}"
     },
     {
       "id": "regex-colors",
@@ -1028,16 +1021,13 @@
         "https://smt.st/current_tree/regexp/fun/files/libfsm/color2.json"
       ],
       "semantic_relation": "Complete finite full-match language, represented by structural choices and string concatenation. C inputs are interpreted before their terminating NUL.",
-      "checked_baseline": "0.6.1",
-      "blocked": {
-        "choco": "Conditional string expressions fail during Choco compilation in 0.6.1; see PR #162."
-      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
       "unsupported": {
         "alloy": "String concatenation is not implemented by this backend."
       },
       "checks": {
-        "z3": "Complete finite language and negative checks agree with independent enumeration, source DFA enumeration and native C matcher probes.",
-        "choco": "Release baseline compiler failure reproduced; all language and negative checks pass with PR #162.",
+        "z3": "Complete finite language agreement and negative checks on 0.6.2-dev+627ce7be (0.58s).",
+        "choco": "Complete finite language agreement and negative checks on 0.6.2-dev+627ce7be (0.50s; previously blocked on 0.6.1 by PR #162).",
         "alloy": "Rejected string concatenation during backend translation."
       },
       "implementation_issue": {
@@ -1045,7 +1035,8 @@
         "pull_request": "https://github.com/gsdlab/chocosolver/pull/162",
         "fix_commit": "1531f8d581207464decd645a86ec2e617e815025",
         "patched_checks": "Complete language agreement and negative checks on Choco; full compiler regression suite passed."
-      }
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #162): {\"choco\": \"Conditional string expressions fail during Choco compilation in 0.6.1; see PR #162.\"}"
     },
     {
       "id": "fol-presence-aaa",
@@ -1376,27 +1367,24 @@
         "z3",
         "alloy"
       ],
-      "status": "blocked-implementation",
+      "status": "checked",
       "sources": [
         "https://smt.st/current_tree/puzzles/nonogram/nonogram_solver.py"
       ],
-      "blocked": {
-        "choco": "Frontend cannot resolve navigation through set unions in 0.6.1; see PR #163.",
-        "z3": "Frontend cannot resolve navigation through set unions in 0.6.1; see PR #163.",
-        "alloy": "Frontend cannot resolve navigation through set unions in 0.6.1; see PR #163."
-      },
       "semantic_relation": "Same intervals and cell agreement as nonogram-runs, with existential quantification over each line's run union.",
       "checks": {
-        "choco": "Release baseline frontend failure reproduced; complete nonogram solution agreement with the isolated fix.",
-        "z3": "Release baseline frontend failure reproduced; complete nonogram solution agreement with the isolated fix.",
-        "alloy": "Release frontend blocker; patched Alloy backend has not been checked."
+        "choco": "Complete solution agreement and negative checks on 0.6.2-dev+627ce7be (2.19s; previously blocked on 0.6.1 by PR #163).",
+        "z3": "Complete solution agreement and negative checks on 0.6.2-dev+627ce7be (2.68s; previously blocked on 0.6.1 by PR #163).",
+        "alloy": "inconclusive: Exceeded correctness-check limit; no semantic conclusion."
       },
       "implementation_issue": {
         "summary": "Set union expressions lack a navigation context for quantified locals and direct joins.",
         "pull_request": "https://github.com/gsdlab/chocosolver/pull/163",
         "fix_commit": "3462ab286c89d66b6b1b4ae6c1b562538f7b3b3d",
         "patched_checks": "Complete native and independent nonogram agreement on Choco and Z3; full compiler regression suite passed."
-      }
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #163): {\"alloy\": \"Frontend cannot resolve navigation through set unions in 0.6.1; see PR #163.\", \"choco\": \"Frontend cannot resolve navigation through set unions in 0.6.1; see PR #163.\", \"z3\": \"Frontend cannot resolve navigation through set unions in 0.6.1; see PR #163.\"}",
+      "checked_baseline": "0.6.2-dev+627ce7be"
     },
     {
       "id": "weighing-three",
@@ -1773,7 +1761,7 @@
       "section": "section.14.2",
       "model": "test-suite/source-lines-optimize.cfr",
       "projection": "test-suite-source-lines",
-      "status": "blocked-implementation",
+      "status": "checked",
       "backends": [
         "choco",
         "z3"
@@ -1788,10 +1776,6 @@
         "alloy": "Backend has no objective optimization"
       },
       "scenario_model": "test-suite/source-lines.cfr",
-      "blocked": {
-        "choco": "Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164.",
-        "z3": "Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164."
-      },
       "implementation_issue": {
         "summary": "Cardinality accepts implicit Boolean alternatives, multiplying alternatives in arithmetic.",
         "pull_request": "https://github.com/gsdlab/chocosolver/pull/164",
@@ -1802,16 +1786,19 @@
         "z3": "With PR #164, the optimizer returns UNKNOWN: canceled. This does not establish an optimum."
       },
       "checks": {
-        "choco": "Release baseline compilation is blocked. With PR #164, the decoded optimum is 11 and a smaller suite is UNSAT.",
-        "z3": "Release baseline compilation is blocked; with PR #164, optimization remains inconclusive (UNKNOWN: canceled). The smaller-suite scenario was UNSAT."
-      }
+        "choco": "Valid optimal witness matching independent minimum (11 tests) on 0.6.2-dev+627ce7be (2.67s; previously blocked on 0.6.1 by PR #164).",
+        "z3": "inconclusive: Z3 optimizer returns UNKNOWN: canceled.",
+        "alloy": "unsupported: Backend has no objective optimization"
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #164): {\"choco\": \"Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164.\", \"z3\": \"Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164.\"}",
+      "checked_baseline": "0.6.2-dev+627ce7be"
     },
     {
       "id": "test-suite-source-lines-and-entries",
       "section": "section.14.2",
       "model": "test-suite/source-lines-and-entries-optimize.cfr",
       "projection": "test-suite-source-lines-and-entries",
-      "status": "blocked-implementation",
+      "status": "inconclusive",
       "backends": [
         "choco",
         "z3"
@@ -1826,10 +1813,6 @@
         "alloy": "Backend has no objective optimization"
       },
       "scenario_model": "test-suite/source-lines-and-entries.cfr",
-      "blocked": {
-        "choco": "Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164.",
-        "z3": "Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164."
-      },
       "implementation_issue": {
         "summary": "Cardinality accepts implicit Boolean alternatives, multiplying alternatives in arithmetic.",
         "pull_request": "https://github.com/gsdlab/chocosolver/pull/164",
@@ -1841,16 +1824,18 @@
         "choco": "With PR #164, the check exceeds 60 seconds after reaching optimization; no optimum witness established."
       },
       "checks": {
-        "choco": "Release baseline compilation is blocked by cardinality resolution; patched outcome recorded separately.",
-        "z3": "Release baseline compilation is blocked; with PR #164, optimization remains inconclusive (UNKNOWN: canceled)."
-      }
+        "choco": "Unblocked by merged PR #164 on 0.6.2-dev+627ce7be, but optimization exceeds the 60-second limit.",
+        "z3": "Unblocked by merged PR #164 on 0.6.2-dev+627ce7be, but optimizer returns UNKNOWN: canceled.",
+        "alloy": "unsupported: Backend has no objective optimization"
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #164): {\"choco\": \"Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164.\", \"z3\": \"Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164.\"}"
     },
     {
       "id": "test-suite-full-lines",
       "section": "section.14.2",
       "model": "test-suite/full-lines-optimize.cfr",
       "projection": "test-suite-full-lines",
-      "status": "blocked-implementation",
+      "status": "inconclusive",
       "backends": [
         "choco",
         "z3"
@@ -1865,10 +1850,6 @@
         "alloy": "Backend has no objective optimization"
       },
       "scenario_model": "test-suite/full-lines.cfr",
-      "blocked": {
-        "choco": "Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164.",
-        "z3": "Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164."
-      },
       "implementation_issue": {
         "summary": "Cardinality accepts implicit Boolean alternatives, multiplying alternatives in arithmetic.",
         "pull_request": "https://github.com/gsdlab/chocosolver/pull/164",
@@ -1880,16 +1861,18 @@
         "choco": "With PR #164, the check exceeds 60 seconds after reaching optimization; no optimum witness established."
       },
       "checks": {
-        "choco": "Release baseline compilation is blocked by cardinality resolution; patched outcome recorded separately.",
-        "z3": "Release baseline compilation is blocked; with PR #164, optimization remains inconclusive (UNKNOWN: canceled)."
-      }
+        "choco": "Unblocked by merged PR #164 on 0.6.2-dev+627ce7be, but optimization exceeds the 60-second limit.",
+        "z3": "Unblocked by merged PR #164 on 0.6.2-dev+627ce7be, but optimizer returns UNKNOWN: canceled.",
+        "alloy": "unsupported: Backend has no objective optimization"
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #164): {\"choco\": \"Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164.\", \"z3\": \"Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164.\"}"
     },
     {
       "id": "test-suite-full-lines-and-entries",
       "section": "section.14.2",
       "model": "test-suite/full-lines-and-entries-optimize.cfr",
       "projection": "test-suite-full-lines-and-entries",
-      "status": "blocked-implementation",
+      "status": "inconclusive",
       "backends": [
         "choco",
         "z3"
@@ -1904,10 +1887,6 @@
         "alloy": "Backend has no objective optimization"
       },
       "scenario_model": "test-suite/full-lines-and-entries.cfr",
-      "blocked": {
-        "choco": "Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164.",
-        "z3": "Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164."
-      },
       "implementation_issue": {
         "summary": "Cardinality accepts implicit Boolean alternatives, multiplying alternatives in arithmetic.",
         "pull_request": "https://github.com/gsdlab/chocosolver/pull/164",
@@ -1919,9 +1898,11 @@
         "choco": "With PR #164, the check exceeds 60 seconds after reaching optimization; no optimum witness established."
       },
       "checks": {
-        "choco": "Release baseline compilation is blocked by cardinality resolution; patched outcome recorded separately.",
-        "z3": "Release baseline compilation is blocked; with PR #164, optimization remains inconclusive (UNKNOWN: canceled)."
-      }
+        "choco": "Unblocked by merged PR #164 on 0.6.2-dev+627ce7be, but optimization exceeds the 60-second limit.",
+        "z3": "Unblocked by merged PR #164 on 0.6.2-dev+627ce7be, but optimizer returns UNKNOWN: canceled.",
+        "alloy": "unsupported: Backend has no objective optimization"
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #164): {\"choco\": \"Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164.\", \"z3\": \"Invalid Boolean cardinality alternatives cause exponential resolution in 0.6.1; see PR #164.\"}"
     },
     {
       "id": "polite-small-notes",
@@ -3416,11 +3397,9 @@
         "https://smt.st/current_tree/puzzles/cross/main.tex"
       ],
       "semantic_relation": "Preserve the full 9848-word unique dictionary, including its literal mr|mr entry. Shared one-character strings define crossing cells; each entry selects a dictionary value of the required length and all entry values are distinct, equivalent to distinct source indices because dictionary values are unique. Search the full source grid and validate every returned fill; no complete solution enumeration claim.",
-      "blocked": {
-        "choco": "Released frontend emits arithmetic addition for string references. Fixed by https://github.com/gsdlab/chocosolver/pull/166; retry with that build."
-      },
       "resource_limited": {
-        "z3": "Full-dictionary free synthesis exceeded the correctness-check deadline; no semantic conclusion."
+        "z3": "Full-dictionary free synthesis exceeded the correctness-check deadline; no semantic conclusion.",
+        "choco": "Unblocked by merged PR #166, but full active-grid string synthesis exceeds the 60-second limit."
       },
       "scenarios": {
         "crossword-outside-dictionary": {
@@ -3439,7 +3418,8 @@
       },
       "patched_checks": {
         "summary": "The corrected Choco build validates the published witness and all negative scenarios, but full-grid free synthesis exceeds the deadline."
-      }
+      },
+      "baseline_061_note": "Choco blocked on 0.6.1 by PR #166 (merged in 0.6.2): Released frontend emits arithmetic addition for string references. Fixed by https://github.com/gsdlab/chocosolver/pull/166; retry with that build."
     },
     {
       "id": "crossword-british-witness",
@@ -3461,20 +3441,22 @@
         "https://smt.st/current_tree/puzzles/cross/main.tex"
       ],
       "semantic_relation": "Preserve the full 9848-word unique dictionary, including its literal mr|mr entry. Shared one-character strings define crossing cells; each entry selects a dictionary value of the required length and all entry values are distinct, equivalent to distinct source indices because dictionary values are unique. Validate the supplied published fill against the full generic constraints; no free synthesis claim.",
-      "blocked": {
-        "choco": "Released frontend emits arithmetic addition for string references. Fixed by https://github.com/gsdlab/chocosolver/pull/166; retry with that build."
-      },
       "patched_checks": {
         "summary": "The corrected Choco build returns a fully validated fill."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #166): {\"choco\": \"Released frontend emits arithmetic addition for string references. Fixed by https://github.com/gsdlab/chocosolver/pull/166; retry with that build.\"}",
+      "checks": {
+        "choco": "Published fill validates independently on 0.6.2-dev+627ce7be (7.28s; previously blocked on 0.6.1 by PR #166).",
+        "z3": "Published fill validates independently on 0.6.2-dev+627ce7be (4.84s)."
+      }
     },
     {
       "id": "crossword-khachbar-1",
       "section": "section.8.17.khachbar-1",
       "model": "crossword/khachbar-1.cfr",
       "projection": "crossword-khachbar-1",
-      "status": "checked-on-patch",
+      "status": "checked",
       "workload": "witness",
       "backends": [
         "choco",
@@ -3489,14 +3471,18 @@
         "https://smt.st/current_tree/puzzles/cross/main.tex"
       ],
       "semantic_relation": "Preserve the full 9848-word unique dictionary, including its literal mr|mr entry. Shared one-character strings define crossing cells; each entry selects a dictionary value of the required length and all entry values are distinct, equivalent to distinct source indices because dictionary values are unique. Search the full source grid and validate every returned fill; no complete solution enumeration claim.",
-      "blocked": {
-        "choco": "Released frontend emits arithmetic addition for string references. Fixed by https://github.com/gsdlab/chocosolver/pull/166; retry with that build."
-      },
       "resource_limited": {
         "z3": "Full-dictionary free synthesis exceeded the correctness-check deadline; no semantic conclusion."
       },
       "patched_checks": {
         "summary": "The corrected Choco build returns a fully validated fill."
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #166): {\"choco\": \"Released frontend emits arithmetic addition for string references. Fixed by https://github.com/gsdlab/chocosolver/pull/166; retry with that build.\"}",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Valid synthesized fill on 0.6.2-dev+627ce7be (2.31s; previously blocked on 0.6.1 by PR #166).",
+        "z3": "inconclusive: Full-dictionary free synthesis exceeded the 60-second check limit.",
+        "alloy": "unsupported: Alloy backend does not implement string values and concatenation constraints."
       }
     },
     {
@@ -3504,7 +3490,7 @@
       "section": "section.8.17.khachbar-4",
       "model": "crossword/khachbar-4.cfr",
       "projection": "crossword-khachbar-4",
-      "status": "checked-on-patch",
+      "status": "checked",
       "workload": "witness",
       "backends": [
         "choco",
@@ -3519,14 +3505,18 @@
         "https://smt.st/current_tree/puzzles/cross/main.tex"
       ],
       "semantic_relation": "Preserve the full 9848-word unique dictionary, including its literal mr|mr entry. Shared one-character strings define crossing cells; each entry selects a dictionary value of the required length and all entry values are distinct, equivalent to distinct source indices because dictionary values are unique. Search the full source grid and validate every returned fill; no complete solution enumeration claim.",
-      "blocked": {
-        "choco": "Released frontend emits arithmetic addition for string references. Fixed by https://github.com/gsdlab/chocosolver/pull/166; retry with that build."
-      },
       "resource_limited": {
         "z3": "Full-dictionary free synthesis exceeded the correctness-check deadline; no semantic conclusion."
       },
       "patched_checks": {
         "summary": "The corrected Choco build returns a fully validated fill."
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #166): {\"choco\": \"Released frontend emits arithmetic addition for string references. Fixed by https://github.com/gsdlab/chocosolver/pull/166; retry with that build.\"}",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Valid synthesized fill on 0.6.2-dev+627ce7be (13.10s; previously blocked on 0.6.1 by PR #166).",
+        "z3": "inconclusive: Full-dictionary free synthesis exceeded the 60-second check limit.",
+        "alloy": "unsupported: Alloy backend does not implement string values and concatenation constraints."
       }
     },
     {
@@ -4056,7 +4046,7 @@
       "section": "problem.3.9.unsigned",
       "model": "school-equations/unsigned-bits.cfr",
       "projection": "school-unsigned-bits",
-      "status": "blocked-implementation",
+      "status": "checked",
       "workload": "complete-enumeration",
       "enumeration_cap": 128,
       "backends": [
@@ -4069,13 +4059,15 @@
         "https://smt.st/current_tree/equations/CBMC_eq/1.smt"
       ],
       "semantic_relation": "Preserve all 32 input bits and the three modular equations. Interpret outputs as unsigned words. Optional features encode bits; products and sums carry column by column, dropping overflow beyond bit 31.",
-      "blocked": {
-        "choco": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.",
-        "z3": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.",
-        "alloy": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix."
-      },
       "patched_checks": {
         "summary": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete four-word solution set and all auxiliary state validates. Alloy still exceeds the deadline; no patched Alloy completeness claim."
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161): {\"alloy\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"choco\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"z3\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\"}",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (8.35s; previously blocked on 0.6.1 by PR #161).",
+        "z3": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (2.94s; previously blocked on 0.6.1 by PR #161).",
+        "alloy": "inconclusive: Exceeded correctness-check limit."
       }
     },
     {
@@ -4105,7 +4097,7 @@
       "section": "problem.3.9.signed",
       "model": "school-equations/signed-bits.cfr",
       "projection": "school-signed-bits",
-      "status": "blocked-implementation",
+      "status": "checked",
       "workload": "complete-enumeration",
       "enumeration_cap": 128,
       "backends": [
@@ -4118,13 +4110,15 @@
         "https://smt.st/current_tree/equations/CBMC_eq/1.smt"
       ],
       "semantic_relation": "Preserve all 32 input bits and the three modular equations. Interpret outputs as signed two's-complement words; no claim about defined ISO C signed-overflow behavior. Optional features encode bits; products and sums carry column by column, dropping overflow beyond bit 31.",
-      "blocked": {
-        "choco": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.",
-        "z3": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.",
-        "alloy": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix."
-      },
       "patched_checks": {
         "summary": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete expected projection and every auxiliary bit/carry validates. The signed nonnegative and mismatched-high-bit negative scenarios also pass. This does not replace the recorded release blocker or establish an Alloy result."
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161): {\"alloy\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"choco\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"z3\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\"}",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (7.55s; previously blocked on 0.6.1 by PR #161).",
+        "z3": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (2.69s; previously blocked on 0.6.1 by PR #161).",
+        "alloy": "inconclusive: Exceeded correctness-check limit."
       }
     },
     {
@@ -4154,7 +4148,7 @@
       "section": "problem.3.9.nonnegative",
       "model": "school-equations/nonnegative-bits.cfr",
       "projection": "school-nonnegative-bits",
-      "status": "blocked-implementation",
+      "status": "checked",
       "workload": "complete-enumeration",
       "enumeration_cap": 128,
       "backends": [
@@ -4167,13 +4161,15 @@
         "https://smt.st/current_tree/equations/CBMC_eq/1.smt"
       ],
       "semantic_relation": "Preserve all 32 input bits and the three modular equations. Add the signed nonnegative guards, forcing the three high bits to zero. Optional features encode bits; products and sums carry column by column, dropping overflow beyond bit 31.",
-      "blocked": {
-        "choco": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.",
-        "z3": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.",
-        "alloy": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix."
-      },
       "patched_checks": {
         "summary": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete expected projection and every auxiliary bit/carry validates. The signed nonnegative and mismatched-high-bit negative scenarios also pass. This does not replace the recorded release blocker or establish an Alloy result."
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161): {\"alloy\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"choco\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"z3\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\"}",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (3.78s; previously blocked on 0.6.1 by PR #161).",
+        "z3": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (2.58s; previously blocked on 0.6.1 by PR #161).",
+        "alloy": "inconclusive: Exceeded correctness-check limit."
       }
     },
     {
@@ -4245,7 +4241,7 @@
       "section": "problem.3.8.query1",
       "model": "school-equations/klee-q1-bits.cfr",
       "projection": "school-klee-q1-bits",
-      "status": "blocked-implementation",
+      "status": "checked",
       "workload": "complete-enumeration",
       "enumeration_cap": 128,
       "backends": [
@@ -4258,13 +4254,15 @@
         "https://smt.st/current_tree/equations/KLEE_eq/klee_eq2.c"
       ],
       "semantic_relation": "Preserve the selected word projection of the independently scoped exported KLEE query. The export already fixes circle to 5; it is not the full generic C path formula. Project square only.",
-      "blocked": {
-        "choco": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.",
-        "z3": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.",
-        "alloy": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix."
-      },
       "patched_checks": {
         "summary": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete expected projection and every auxiliary bit/carry validates. The signed nonnegative and mismatched-high-bit negative scenarios also pass. This does not replace the recorded release blocker or establish an Alloy result."
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161): {\"alloy\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"choco\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"z3\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\"}",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (5.69s; previously blocked on 0.6.1 by PR #161).",
+        "z3": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (1.50s; previously blocked on 0.6.1 by PR #161).",
+        "alloy": "inconclusive: Exceeded correctness-check limit."
       }
     },
     {
@@ -4294,7 +4292,7 @@
       "section": "problem.3.8.query2",
       "model": "school-equations/klee-q2-bits.cfr",
       "projection": "school-klee-q2-bits",
-      "status": "blocked-implementation",
+      "status": "checked",
       "workload": "complete-enumeration",
       "enumeration_cap": 128,
       "backends": [
@@ -4307,13 +4305,15 @@
         "https://smt.st/current_tree/equations/KLEE_eq/klee_eq2.c"
       ],
       "semantic_relation": "Preserve the selected word projection of the independently scoped exported KLEE query. The export already fixes circle to 5; it is not the full generic C path formula. Project square and triangle.",
-      "blocked": {
-        "choco": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.",
-        "z3": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.",
-        "alloy": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix."
-      },
       "patched_checks": {
         "summary": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete expected projection and every auxiliary bit/carry validates. The signed nonnegative and mismatched-high-bit negative scenarios also pass. This does not replace the recorded release blocker or establish an Alloy result."
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161): {\"alloy\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"choco\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\", \"z3\": \"Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.\"}",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (6.35s; previously blocked on 0.6.1 by PR #161).",
+        "z3": "Complete projected solution-set agreement and negative checks on 0.6.2-dev+627ce7be (3.10s; previously blocked on 0.6.1 by PR #161).",
+        "alloy": "inconclusive: Exceeded correctness-check limit."
       }
     },
     {
@@ -7719,7 +7719,7 @@
         "https://smt.st/current_tree/latin/latin_utils.py",
         "https://smt.st/current_tree/latin/MOLS_naive/2-MOLS8.txt"
       ],
-      "status": "checked-on-patch",
+      "status": "checked",
       "workload": "mols",
       "order": 8,
       "mols_encoding": "references",
@@ -7728,17 +7728,20 @@
       "consistency_model": "orthogonal-latin/references-8-normalized.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained.",
       "resource_limited": {
-        "choco": "The correctness workload did not finish within the limit; no complete workload conclusion.",
-        "z3": "The correctness workload did not finish within the limit; no complete workload conclusion."
-      },
-      "blocked": {
-        "alloy": "Release frontend long-union alternative explosion; existing fix https://github.com/gsdlab/chocosolver/pull/161. No conclusive release result."
+        "alloy": "Timed out at 60s on 0.6.2-dev+627ce7be; no semantic conclusion."
       },
       "patched_checks": {
         "pull_request": "https://github.com/gsdlab/chocosolver/pull/161",
         "choco": "Exact published pair and independent repeated-pair rejection pass with the isolated union fix.",
         "z3": "Exact published pair and independent repeated-pair rejection pass with the isolated union fix.",
         "alloy": "Remains inconclusive within the check limit."
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161): {\"alloy\": \"Release frontend long-union alternative explosion; existing fix https://github.com/gsdlab/chocosolver/pull/161. No conclusive release result.\"}",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Exact published order-8 pair and repeated-pair rejection pass on 0.6.2-dev+627ce7be (1.64s).",
+        "z3": "Exact published order-8 pair and repeated-pair rejection pass on 0.6.2-dev+627ce7be (5.19s).",
+        "alloy": "inconclusive: Timed out at 60s on 0.6.2-dev+627ce7be; no semantic conclusion."
       }
     },
     {
@@ -8543,16 +8546,15 @@
         "https://smt.st/current_tree/latin/MOLS_transv/MOLS.py",
         "https://smt.st/current_tree/latin/latin_utils.py"
       ],
-      "status": "blocked-implementation",
+      "status": "inconclusive",
       "workload": "transversal-mates",
       "knuth_case": "a",
       "consistency_model": "transversal-mates/a-options.cfr",
       "semantic_relation": "Original fixed square. Every transversal is enumerated before Clafer selects ten candidates by feature presence and requires each cell exactly once. Labeling a selected transversal by its row in column zero uniquely reconstructs the canonical mate. Completeness depends on the complete candidate set, checked against the original enumerator.",
-      "checks": {},
-      "blocked": {
-        "choco": "Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.",
-        "z3": "Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.",
-        "alloy": "The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately."
+      "checks": {
+        "choco": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
+        "z3": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
+        "alloy": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; consistency base passes but full search timed out at 60s."
       },
       "notes": "Complete independent mate counts are not completed Clafer proofs. Candidate enumeration agrees with the original source. Original native CNF proves no exact cover for (b) and (d); (a) and (c) complete searches are inconclusive.",
       "patched_checks": {
@@ -8563,6 +8565,12 @@
         "choco": "Long-union compilation succeeds with the union fix; complete search remains inconclusive.",
         "z3": "Complete search remains inconclusive. Known valid mates are emitted for (a) and (c), without proving exhaustion.",
         "alloy": "With both fixes, the feature consistency base enumerates exactly the ten forced choices. Complete exact-cover search remains inconclusive."
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161 and PR #172): {\"alloy\": \"The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately.\", \"choco\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\", \"z3\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\"}",
+      "resource_limited": {
+        "choco": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
+        "z3": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
+        "alloy": "Unblocked by merged PR #161 and PR #172; consistency base passes but full exact-cover search timed out at 60s."
       }
     },
     {
@@ -8580,16 +8588,15 @@
         "https://smt.st/current_tree/latin/MOLS_transv/MOLS.py",
         "https://smt.st/current_tree/latin/latin_utils.py"
       ],
-      "status": "blocked-implementation",
+      "status": "inconclusive",
       "workload": "transversal-mates",
       "knuth_case": "b",
       "consistency_model": "transversal-mates/b-options.cfr",
       "semantic_relation": "Original fixed square. Every transversal is enumerated before Clafer selects ten candidates by feature presence and requires each cell exactly once. Labeling a selected transversal by its row in column zero uniquely reconstructs the canonical mate. Completeness depends on the complete candidate set, checked against the original enumerator.",
-      "checks": {},
-      "blocked": {
-        "choco": "Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.",
-        "z3": "Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.",
-        "alloy": "The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately."
+      "checks": {
+        "choco": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
+        "z3": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
+        "alloy": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; consistency base passes but full search timed out at 60s."
       },
       "notes": "Complete independent mate counts are not completed Clafer proofs. Candidate enumeration agrees with the original source. Original native CNF proves no exact cover for (b) and (d); (a) and (c) complete searches are inconclusive.",
       "patched_checks": {
@@ -8600,6 +8607,12 @@
         "choco": "Long-union compilation succeeds with the union fix; complete search remains inconclusive.",
         "z3": "Complete search remains inconclusive. Known valid mates are emitted for (a) and (c), without proving exhaustion.",
         "alloy": "With both fixes, the feature consistency base enumerates exactly the ten forced choices. Complete exact-cover search remains inconclusive."
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161 and PR #172): {\"alloy\": \"The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately.\", \"choco\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\", \"z3\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\"}",
+      "resource_limited": {
+        "choco": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
+        "z3": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
+        "alloy": "Unblocked by merged PR #161 and PR #172; consistency base passes but full exact-cover search timed out at 60s."
       }
     },
     {
@@ -8617,16 +8630,15 @@
         "https://smt.st/current_tree/latin/MOLS_transv/MOLS.py",
         "https://smt.st/current_tree/latin/latin_utils.py"
       ],
-      "status": "blocked-implementation",
+      "status": "inconclusive",
       "workload": "transversal-mates",
       "knuth_case": "c",
       "consistency_model": "transversal-mates/c-options.cfr",
       "semantic_relation": "Original fixed square. Every transversal is enumerated before Clafer selects ten candidates by feature presence and requires each cell exactly once. Labeling a selected transversal by its row in column zero uniquely reconstructs the canonical mate. Completeness depends on the complete candidate set, checked against the original enumerator.",
-      "checks": {},
-      "blocked": {
-        "choco": "Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.",
-        "z3": "Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.",
-        "alloy": "The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately."
+      "checks": {
+        "choco": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
+        "z3": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
+        "alloy": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; consistency base passes but full search timed out at 60s."
       },
       "notes": "Complete independent mate counts are not completed Clafer proofs. Candidate enumeration agrees with the original source. Original native CNF proves no exact cover for (b) and (d); (a) and (c) complete searches are inconclusive.",
       "patched_checks": {
@@ -8637,6 +8649,12 @@
         "choco": "Long-union compilation succeeds with the union fix; complete search remains inconclusive.",
         "z3": "Complete search remains inconclusive. Known valid mates are emitted for (a) and (c), without proving exhaustion.",
         "alloy": "With both fixes, the feature consistency base enumerates exactly the ten forced choices. Complete exact-cover search remains inconclusive."
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161 and PR #172): {\"alloy\": \"The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately.\", \"choco\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\", \"z3\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\"}",
+      "resource_limited": {
+        "choco": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
+        "z3": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
+        "alloy": "Unblocked by merged PR #161 and PR #172; consistency base passes but full exact-cover search timed out at 60s."
       }
     },
     {
@@ -8654,16 +8672,15 @@
         "https://smt.st/current_tree/latin/MOLS_transv/MOLS.py",
         "https://smt.st/current_tree/latin/latin_utils.py"
       ],
-      "status": "blocked-implementation",
+      "status": "inconclusive",
       "workload": "transversal-mates",
       "knuth_case": "d",
       "consistency_model": "transversal-mates/d-options.cfr",
       "semantic_relation": "Original fixed square. Every transversal is enumerated before Clafer selects ten candidates by feature presence and requires each cell exactly once. Labeling a selected transversal by its row in column zero uniquely reconstructs the canonical mate. Completeness depends on the complete candidate set, checked against the original enumerator.",
-      "checks": {},
-      "blocked": {
-        "choco": "Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.",
-        "z3": "Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.",
-        "alloy": "The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately."
+      "checks": {
+        "choco": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
+        "z3": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; timed out at 60s.",
+        "alloy": "inconclusive: Unblocked on 0.6.2-dev+627ce7be; consistency base passes but full search timed out at 60s."
       },
       "notes": "Complete independent mate counts are not completed Clafer proofs. Candidate enumeration agrees with the original source. Original native CNF proves no exact cover for (b) and (d); (a) and (c) complete searches are inconclusive.",
       "patched_checks": {
@@ -8674,6 +8691,12 @@
         "choco": "Long-union compilation succeeds with the union fix; complete search remains inconclusive.",
         "z3": "Complete search remains inconclusive. Known valid mates are emitted for (a) and (c), without proving exhaustion.",
         "alloy": "With both fixes, the feature consistency base enumerates exactly the ten forced choices. Complete exact-cover search remains inconclusive."
+      },
+      "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161 and PR #172): {\"alloy\": \"The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately.\", \"choco\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\", \"z3\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\"}",
+      "resource_limited": {
+        "choco": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
+        "z3": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
+        "alloy": "Unblocked by merged PR #161 and PR #172; consistency base passes but full exact-cover search timed out at 60s."
       }
     },
     {
@@ -10007,11 +10030,12 @@
       "checks": {
         "choco": "Complete source-input enumeration agrees with the independent oracle (64 fifteen-byte or 32 restricted sixteen-byte inputs). The corresponding overflow or missing-u negative scenario is rejected.",
         "z3": "Inconclusive within the query limit.",
-        "alloy": "Not completed before the user-requested checkpoint; no verdict."
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       },
       "checked_baseline": "0.6.1",
       "resource_limited": {
-        "z3": "The 60-second per-query limit expired; no complete result for this workload."
+        "z3": "The 60-second per-query limit expired; no complete result for this workload.",
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       }
     },
     {
@@ -10036,11 +10060,12 @@
       "checks": {
         "choco": "A valid fifteen-byte consistency witness is accepted, and the fourteen-byte model has no instance.",
         "z3": "Inconclusive within the query limit.",
-        "alloy": "Not completed before the user-requested checkpoint; no verdict."
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       },
       "checked_baseline": "0.6.1",
       "resource_limited": {
-        "z3": "The 60-second per-query limit expired; no complete result for this workload."
+        "z3": "The 60-second per-query limit expired; no complete result for this workload.",
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       }
     },
     {
@@ -10090,7 +10115,7 @@
         "https://smt.st/current_tree/KLEE/klee_lzss1.c",
         "https://smt.st/current_tree/KLEE/LZSS_EN.tex"
       ],
-      "status": "in-progress",
+      "status": "checked",
       "workload": "lzss",
       "lzss_size": 15,
       "lzss_require_u": false,
@@ -10099,9 +10124,14 @@
       "semantic_relation": "Exact fully initialized, in-bounds source-driver executions producing all 23 target bytes. All compressed bytes and unused flag bits are retained; complete token chains, overlapping ring reads and legal incomplete tails follow the original decoder. Ring addresses are split into a high nibble and low byte to avoid a large integer universe. The independent dynamic program covers every ring offset and match length, with counts 64 at length 15 and 32 at length 16 under input[11]=u. Alternative encoding replaces ring-read quantifiers with the complete set of fixed-target copy ranges. A separate mutable-ring simulation checks every output position and all 4096 offsets, including overlaps, before this specialization is used. Input, flag, token and tail freedoms are unchanged.",
       "lzss_consistency_model": "lzss/table-input-15.cfr",
       "checks": {
-        "choco": "Not completed before the user-requested checkpoint; no verdict.",
-        "z3": "Not completed before the user-requested checkpoint; no verdict.",
-        "alloy": "Not completed before the user-requested checkpoint; no verdict."
+        "choco": "The exact published fifteen-byte input validates independently and the formatted overflow negative scenario is rejected (38.55s).",
+        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       }
     },
     {
@@ -10118,7 +10148,7 @@
         "https://smt.st/current_tree/KLEE/klee_lzss1.c",
         "https://smt.st/current_tree/KLEE/LZSS_EN.tex"
       ],
-      "status": "in-progress",
+      "status": "checked",
       "workload": "lzss",
       "lzss_size": 15,
       "lzss_require_u": false,
@@ -10127,9 +10157,14 @@
       "semantic_relation": "Exact fully initialized, in-bounds source-driver executions producing all 23 target bytes. All compressed bytes and unused flag bits are retained; complete token chains, overlapping ring reads and legal incomplete tails follow the original decoder. Ring addresses are split into a high nibble and low byte to avoid a large integer universe. The independent dynamic program covers every ring offset and match length, with counts 64 at length 15 and 32 at length 16 under input[11]=u. Alternative encoding replaces ring-read quantifiers with the complete set of fixed-target copy ranges. A separate mutable-ring simulation checks every output position and all 4096 offsets, including overlaps, before this specialization is used. Input, flag, token and tail freedoms are unchanged.",
       "lzss_consistency_model": "lzss/table-input-15.cfr",
       "checks": {
-        "choco": "Not completed before the user-requested checkpoint; no verdict.",
-        "z3": "Not completed before the user-requested checkpoint; no verdict.",
-        "alloy": "Not completed before the user-requested checkpoint; no verdict."
+        "choco": "Complete source-input enumeration agrees with the independent oracle (64 fifteen-byte inputs) and rejects the formatted overflow negative scenario (91.71s).",
+        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       }
     },
     {
@@ -10146,7 +10181,7 @@
         "https://smt.st/current_tree/KLEE/klee_lzss2.c",
         "https://smt.st/current_tree/KLEE/LZSS_EN.tex"
       ],
-      "status": "in-progress",
+      "status": "checked",
       "workload": "lzss",
       "lzss_size": 16,
       "lzss_require_u": true,
@@ -10155,9 +10190,14 @@
       "semantic_relation": "Exact fully initialized, in-bounds source-driver executions producing all 23 target bytes. All compressed bytes and unused flag bits are retained; complete token chains, overlapping ring reads and legal incomplete tails follow the original decoder. Ring addresses are split into a high nibble and low byte to avoid a large integer universe. The independent dynamic program covers every ring offset and match length, with counts 64 at length 15 and 32 at length 16 under input[11]=u. Alternative encoding replaces ring-read quantifiers with the complete set of fixed-target copy ranges. A separate mutable-ring simulation checks every output position and all 4096 offsets, including overlaps, before this specialization is used. Input, flag, token and tail freedoms are unchanged.",
       "lzss_consistency_model": "lzss/table-input-15.cfr",
       "checks": {
-        "choco": "Not completed before the user-requested checkpoint; no verdict.",
-        "z3": "Not completed before the user-requested checkpoint; no verdict.",
-        "alloy": "Not completed before the user-requested checkpoint; no verdict."
+        "choco": "A synthesized sixteen-byte input with byte 11 fixed to 'u' validates independently and the missing-u negative scenario is rejected (44.48s).",
+        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       }
     },
     {
@@ -10174,7 +10214,7 @@
         "https://smt.st/current_tree/KLEE/klee_lzss2.c",
         "https://smt.st/current_tree/KLEE/LZSS_EN.tex"
       ],
-      "status": "in-progress",
+      "status": "checked",
       "workload": "lzss",
       "lzss_size": 16,
       "lzss_require_u": true,
@@ -10183,9 +10223,14 @@
       "semantic_relation": "Exact fully initialized, in-bounds source-driver executions producing all 23 target bytes. All compressed bytes and unused flag bits are retained; complete token chains, overlapping ring reads and legal incomplete tails follow the original decoder. Ring addresses are split into a high nibble and low byte to avoid a large integer universe. The independent dynamic program covers every ring offset and match length, with counts 64 at length 15 and 32 at length 16 under input[11]=u. Alternative encoding replaces ring-read quantifiers with the complete set of fixed-target copy ranges. A separate mutable-ring simulation checks every output position and all 4096 offsets, including overlaps, before this specialization is used. Input, flag, token and tail freedoms are unchanged.",
       "lzss_consistency_model": "lzss/table-input-15.cfr",
       "checks": {
-        "choco": "Not completed before the user-requested checkpoint; no verdict.",
-        "z3": "Not completed before the user-requested checkpoint; no verdict.",
-        "alloy": "Not completed before the user-requested checkpoint; no verdict."
+        "choco": "The exact published sixteen-byte input validates independently and the missing-u negative scenario is rejected (35.32s).",
+        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       }
     },
     {
@@ -10202,7 +10247,7 @@
         "https://smt.st/current_tree/KLEE/klee_lzss2.c",
         "https://smt.st/current_tree/KLEE/LZSS_EN.tex"
       ],
-      "status": "in-progress",
+      "status": "checked",
       "workload": "lzss",
       "lzss_size": 16,
       "lzss_require_u": true,
@@ -10211,9 +10256,14 @@
       "semantic_relation": "Exact fully initialized, in-bounds source-driver executions producing all 23 target bytes. All compressed bytes and unused flag bits are retained; complete token chains, overlapping ring reads and legal incomplete tails follow the original decoder. Ring addresses are split into a high nibble and low byte to avoid a large integer universe. The independent dynamic program covers every ring offset and match length, with counts 64 at length 15 and 32 at length 16 under input[11]=u. Alternative encoding replaces ring-read quantifiers with the complete set of fixed-target copy ranges. A separate mutable-ring simulation checks every output position and all 4096 offsets, including overlaps, before this specialization is used. Input, flag, token and tail freedoms are unchanged.",
       "lzss_consistency_model": "lzss/table-input-15.cfr",
       "checks": {
-        "choco": "Not completed before the user-requested checkpoint; no verdict.",
-        "z3": "Not completed before the user-requested checkpoint; no verdict.",
-        "alloy": "Not completed before the user-requested checkpoint; no verdict."
+        "choco": "Complete source-input enumeration agrees with the independent oracle (32 restricted sixteen-byte inputs) and rejects the missing-u negative scenario (57.93s).",
+        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       }
     },
     {
@@ -10230,16 +10280,164 @@
         "https://smt.st/current_tree/KLEE/klee_lzss1.c",
         "https://smt.st/current_tree/KLEE/LZSS_EN.tex"
       ],
-      "status": "in-progress",
+      "status": "inconclusive",
       "workload": "lzss",
       "lzss_size": 14,
       "lzss_case": "minimum",
       "semantic_relation": "The full safe stream model at fourteen input bytes, with an independently validated fifteen-byte consistency witness before the no-input query. The source failed attempt is distinguished from the independent exhaustive minimum-size proof. Alternative encoding replaces ring-read quantifiers with the complete set of fixed-target copy ranges. A separate mutable-ring simulation checks every output position and all 4096 offsets, including overlaps, before this specialization is used. Input, flag, token and tail freedoms are unchanged.",
       "lzss_consistency_model": "lzss/table-input-15.cfr",
       "checks": {
-        "choco": "Not completed before the user-requested checkpoint; no verdict.",
-        "z3": "Not completed before the user-requested checkpoint; no verdict.",
-        "alloy": "Not completed before the user-requested checkpoint; no verdict."
+        "choco": "Fifteen-byte consistency witness passed, but the fourteen-byte no-input query exceeded the 60-second limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
+      },
+      "resource_limited": {
+        "choco": "Fourteen-byte no-input query exceeded the 60-second limit on 0.6.2-dev+627ce7be.",
+        "z3": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion.",
+        "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
+      }
+    },
+    {
+      "id": "strtodx-parser-witnesses",
+      "section": "problem.18.7.table-read",
+      "model": "strtodx/parser.cfr",
+      "projection": null,
+      "workload": "strtodx",
+      "strtodx_case": "witnesses",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/KLEE/strtodx.c",
+        "https://smt.st/current_tree/KLEE/strtodx_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Retain all seven bytes of the radix-ten NUL-terminated source driver and model ASCII whitespace/sign/mantissa/dot/exponent parsing up to the first out-of-bounds read of powersOf10[0..5]. Saturating raw exponent accumulation at 313 is independently proved equivalent to exact clamping at maxExponent=307 across all 0..6 fractional digits and four-digit exponents. Stops before undefined array reads, floating-point evaluation, and main()'s double-to-int cast.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "All 14 exact seven-byte fixtures (including printed .0f-79, safe63, fault6/7/8, clamped 1e9999, fraction, negative-exponent, signed, empty, second-dot, no-exponent-digits, early-nul, ignored-suffix) decode uniquely and agree with independent parsing; wrong-first-read and safe63 forced-fault negative checks rejected (21.11s).",
+        "z3": "All 14 exact seven-byte fixtures decode uniquely and agree with independent parsing; wrong-first-read and safe63 forced-fault negative checks rejected (17.53s).",
+        "alloy": "inconclusive: Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
+      },
+      "resource_limited": {
+        "alloy": "Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
+      }
+    },
+    {
+      "id": "strtodx-fault-6",
+      "section": "problem.18.7.table-read",
+      "model": "strtodx/fault-6.cfr",
+      "projection": null,
+      "workload": "strtodx",
+      "strtodx_case": "synthesis",
+      "strtodx_index": 6,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/KLEE/strtodx.c",
+        "https://smt.st/current_tree/KLEE/strtodx_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Retain all seven bytes of the radix-ten NUL-terminated source driver and model ASCII whitespace/sign/mantissa/dot/exponent parsing up to the first out-of-bounds read of powersOf10[0..5]. Saturating raw exponent accumulation at 313 is independently proved equivalent to exact clamping at maxExponent=307 across all 0..6 fractional digits and four-digit exponents. Stops before undefined array reads, floating-point evaluation, and main()'s double-to-int cast.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Synthesizes a valid seven-byte input reaching missing powersOf10[6] first; empty-mantissa negative check rejected (1.97s).",
+        "z3": "Synthesizes a valid seven-byte input reaching missing powersOf10[6] first; empty-mantissa negative check rejected (1.86s).",
+        "alloy": "inconclusive: Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
+      },
+      "resource_limited": {
+        "alloy": "Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
+      }
+    },
+    {
+      "id": "strtodx-fault-7",
+      "section": "problem.18.7.table-read",
+      "model": "strtodx/fault-7.cfr",
+      "projection": null,
+      "workload": "strtodx",
+      "strtodx_case": "synthesis",
+      "strtodx_index": 7,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/KLEE/strtodx.c",
+        "https://smt.st/current_tree/KLEE/strtodx_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Retain all seven bytes of the radix-ten NUL-terminated source driver and model ASCII whitespace/sign/mantissa/dot/exponent parsing up to the first out-of-bounds read of powersOf10[0..5]. Saturating raw exponent accumulation at 313 is independently proved equivalent to exact clamping at maxExponent=307 across all 0..6 fractional digits and four-digit exponents. Stops before undefined array reads, floating-point evaluation, and main()'s double-to-int cast.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Synthesizes a valid seven-byte input reaching missing powersOf10[7] first; empty-mantissa negative check rejected (1.77s).",
+        "z3": "Synthesizes a valid seven-byte input reaching missing powersOf10[7] first; empty-mantissa negative check rejected (1.74s).",
+        "alloy": "inconclusive: Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
+      },
+      "resource_limited": {
+        "alloy": "Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
+      }
+    },
+    {
+      "id": "strtodx-fault-8",
+      "section": "problem.18.7.table-read",
+      "model": "strtodx/fault-8.cfr",
+      "projection": null,
+      "workload": "strtodx",
+      "strtodx_case": "synthesis",
+      "strtodx_index": 8,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/KLEE/strtodx.c",
+        "https://smt.st/current_tree/KLEE/strtodx_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Retain all seven bytes of the radix-ten NUL-terminated source driver and model ASCII whitespace/sign/mantissa/dot/exponent parsing up to the first out-of-bounds read of powersOf10[0..5]. Saturating raw exponent accumulation at 313 is independently proved equivalent to exact clamping at maxExponent=307 across all 0..6 fractional digits and four-digit exponents. Stops before undefined array reads, floating-point evaluation, and main()'s double-to-int cast.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Synthesizes a valid seven-byte input reaching missing powersOf10[8] first; empty-mantissa negative check rejected (1.75s).",
+        "z3": "Synthesizes a valid seven-byte input reaching missing powersOf10[8] first; empty-mantissa negative check rejected (1.94s).",
+        "alloy": "inconclusive: Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
+      },
+      "resource_limited": {
+        "alloy": "Required integer scope (--maxint=4000, 13-bit signed universe) exhausts Alloy relational translation heap (Java heap space)."
+      }
+    },
+    {
+      "id": "strtodx-power-table",
+      "section": "problem.18.7.table-read",
+      "model": "strtodx/access.cfr",
+      "projection": null,
+      "workload": "strtodx",
+      "strtodx_case": "classification",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/KLEE/strtodx.c",
+        "https://smt.st/current_tree/KLEE/strtodx_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Isolate the exact relation between clamped exponent magnitude (0..307) and the first out-of-bounds index (6, 7 or 8) read from the truncated six-element powersOf10[] table.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Complete enumeration of all 308 clamped exponents (0..307) matches independent lowest-set-bit classification; safe magnitude-63 forced-fault negative check rejected (1.02s).",
+        "z3": "Complete enumeration of all 308 clamped exponents (0..307) matches independent lowest-set-bit classification; safe magnitude-63 forced-fault negative check rejected (1.84s).",
+        "alloy": "inconclusive: Exceeded 60-second check limit enumerating 308 10-bit integer models; no semantic conclusion."
+      },
+      "resource_limited": {
+        "alloy": "Exceeded 60-second check limit enumerating 308 10-bit integer models; no semantic conclusion."
       }
     }
   ]

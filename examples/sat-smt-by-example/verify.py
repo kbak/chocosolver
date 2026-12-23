@@ -33,6 +33,7 @@ from harness.problems.base64_decoder import check_case as check_base64_case
 from harness.problems.unix_time import check_case as check_time_case
 from harness.problems.calculator import check_case as check_calculator_case
 from harness.problems.lzss import check_case as check_lzss_case
+from harness.problems.strtodx import check_case as check_strtodx_case
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from harness.problems.reference_problems import (
@@ -85,6 +86,7 @@ WORKLOAD_CHECKERS = {
     'unix-time': check_time_case,
     'calculator': check_calculator_case,
     'lzss': check_lzss_case,
+    'strtodx': check_strtodx_case,
 }
 
 

@@ -114,6 +114,7 @@ modeling mistakes and resource-limited trials distinct.
 | UNIX date/time, §18.4, pp.503–508 | [ordinal epoch day](unix-time/calendar.cfr), [split epoch day](unix-time/split-calendar.cfr), [inverse date](unix-time/day.cfr), [inverse instant](unix-time/instant.cfr) | Preserve every unsigned 32-bit timestamp. Distinguish the faulty month calculation from the correction, stop at the first invalid table read, and retain free clock values in the date-only query. |
 | Source calculator, §18.8 | [binary expressions](calculator/binary.cfr), [division errors](calculator/division.cfr), [remainder errors](calculator/remainder.cfr) | Complete three-token binary sublanguage and the complete zero-divisor families in the four-byte source driver; other parser behavior remains separately pending. |
 | Inverse LZSS decompression, §18.6 | [stream semantics](lzss/stream.cfr), [15-byte source](lzss/input-15.cfr), [16-byte source](lzss/input-16.cfr), [14-byte attempt](lzss/input-14.cfr) | Preserve flags, token boundaries, initialized ring reads and incomplete tails. An independent compression oracle finds 64 and 32 source inputs and proves the minimum safe size is 15 bytes; Clafer outcomes are tracked separately. |
+| Truncated `strtodx` power table, §18.7 | [ASCII parser](strtodx/parser.cfr), [entry-6 fault](strtodx/fault-6.cfr), [entry-7 fault](strtodx/fault-7.cfr), [entry-8 fault](strtodx/fault-8.cfr), [power-table classifier](strtodx/access.cfr) | Preserve the full seven-byte NUL-terminated radix-ten driver up to the first out-of-bounds `powersOf10[0..5]` read. Compare all 14 fixtures (including `.0f-79`), synthesize faults for indices 6–8, and exhaustively classify clamped exponents `0..307`. |
 | Boolean quantifiers, §20.1, p.536 | [presence strategies](quantified-logic/presence-aee.cfr), [explicit truth domain](quantified-logic/prefix-aee.cfr) | Both encodings cover all eight universal/existential prefixes; compare with exhaustive quantifier evaluation and complete winning strategies. |
 | Boolean identities, §20.2, p.537 | [presence counterexamples](quantified-logic/counterexamples-a.cfr), [universal identity](quantified-logic/identity-a.cfr) | Optional variables test counterexamples; an explicit truth domain supports direct universal quantification. The first identity is false; the other two hold. |
 | Ménage seating, §22.3, pp.576–577 | [three couples](menage/3.cfr), [four](menage/4.cfr), [five](menage/5.cfr), [either sex first](menage/both-3.cfr) | A circular successor relation excludes spouses on both sides. Distinct references preserve every participant; an optional sex-swap feature distinguishes the book's two counting conventions. |
@@ -376,12 +377,15 @@ separate synthesis, exact printed witnesses, complete instance sets and the
 fourteen-byte no-input query; the latter first requires a valid consistency
 witness from the fifteen-byte model.
 
-Choco completes all of those checks for the ring model, including both exact
-input sets and the fourteen-byte impossibility query. Z3 remains inconclusive
-within the query limit. Completed Alloy attempts also reach that limit; its
-remaining checks were stopped at the checkpoint. The copy-range alternative
-passes Choco synthesis for fifteen bytes; its other workloads remain pending
-or inconclusive, as recorded individually in the manifest.
+Choco completes all seven ring-model checks on `0.6.1`, including both exact
+input sets and the fourteen-byte impossibility query. Z3 and Alloy reach the
+query limit on all seven ring workloads (the final two Alloy workloads were
+completed on `0.6.2-dev+627ce7be`). For the copy-range alternative, Choco
+passes fifteen-byte synthesis (`0.6.1`) and, on `0.6.2-dev+627ce7be`, passes
+sixteen-byte synthesis, both printed witnesses, and both complete 64- and
+32-input enumerations; its fourteen-byte impossibility query exceeds the
+60-second limit after passing the consistency witness, and Z3 and Alloy remain
+inconclusive across all seven copy-range workloads.
 
 The [book's raw fifteen-byte witness](https://smt.st/current_tree/KLEE/LZSS_EN.tex)
 ends in `0xf4`, while its later formatted C string ends in `0xf5`. The raw input
@@ -395,6 +399,38 @@ destination makes the formatted variant's extra write observable without an
 overflow. An additional unconstrained sixteen-byte diagnostic covers legal
 incomplete-copy tails; it explicitly omits the second driver's `u` constraint.
 No KLEE execution or behavior after invalid accesses is claimed.
+
+**Truncated `strtodx` power table.** The [source driver](https://smt.st/current_tree/KLEE/strtodx.c)
+passes a seven-byte NUL-terminated buffer to `strtodx(buf, NULL, 10)`. Its
+`powersOf10[]` array comments out `1e64`, `1e128` and `1e256`, leaving only
+indices `0..5`. After whitespace, optional sign, mantissa digits with at most
+one decimal point, and an optional exponent introduced by any of `EeSsFfDdLl`,
+the clamped magnitude `0..307` selects table entries by set bits; the first
+out-of-bounds read can be index `6`, `7` or `8`.
+
+Because the seven-byte driver holds at most six fractional digits and four
+exponent digits, saturating the raw decimal exponent accumulator at `313`
+preserves `min(abs(-fractional ± raw_exp), 307)` identically across all
+`7 * 2 * 10,000` combinations (checked exhaustively in `tests/test_strtodx.py`).
+The [ASCII parser](strtodx/parser.cfr) keeps all seven bytes, models parsing up
+to the first invalid read (stopping before undefined array access, floating-point
+arithmetic and `main()`'s double-to-int cast), and uses distinct names
+(`mantissaStop`, `exponentStop`, `expValue`, `expNegative`, `expPositive`) to
+avoid name shadowing in `claferc -m clafer`. The separate
+[power-table classifier](strtodx/access.cfr) isolates and exhaustively enumerates
+all 308 clamped exponents `0..307`.
+
+On `0.6.2-dev+627ce7be`, Choco and Z3 pass all 14 exact fixtures (including the
+published KLEE witness `.0f-79\0`, which reaches `powersOf10[6]` with clamped
+magnitude 80), synthesize valid seven-byte fault inputs for each missing index
+`6`, `7` and `8` (in ~1.7–2.0s each, versus 3m23s reported for KLEE), reject
+negative scenarios, and complete the 308-case table classification. Alloy
+exhausts Java heap on the 13-bit parser scope (`--maxint=4000`) and times out on
+308-model 10-bit table enumeration. Native replay compiles the unchanged
+`strtodx()` parser with `cc`, guarding `powTab[i]` before any out-of-bounds read
+at `i >= 6`, and confirms exact `endPosition` and `invalidRead` agreement across
+351 inputs covering all 308 magnitudes, all 10 exponent markers and high-bit
+bytes (0.19s).
 
 **Source calculator.** The [source interpreter](https://smt.st/current_tree/KLEE/calc.c)
 uses integer arithmetic, despite its introductory floating-point comment.

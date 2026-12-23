@@ -6189,15 +6189,17 @@
       "title": "Truncated decimal-power table in strtodx",
       "pdf_page": 516,
       "printed_page": 514,
-      "status": "pilot-in-progress",
+      "status": "pilot-checked",
       "entry_kind": "embedded-problem",
-      "encodings": [],
+      "encodings": [
+        "strtodx-parser-witnesses",
+        "strtodx-fault-6",
+        "strtodx-fault-7",
+        "strtodx-fault-8",
+        "strtodx-power-table"
+      ],
       "source_entry": "https://smt.st/current_tree/KLEE/strtodx.c",
-      "review_notes": "Seven-byte final-NUL radix-ten source reviewed. Printed .0f-79 reaches missing power-table entry 6. A draft declarative parser and independent sequential checker are saved, but neither has completed compiler, solver or native validation; they are deliberately unregistered in the verified encoding manifest. The first-invalid-read profile is separate from binary64 output and the driver conversion. Resume by validating the draft, not by treating it as a checked example.",
-      "draft_files": [
-        "strtodx/parser.cfr",
-        "harness/problems/strtodx.py"
-      ]
+      "review_notes": "Seven-byte final-NUL radix-ten source validated on release-0-6-2@627ce7be. Fixed a draft name-shadowing bug where exponent's inner stop hid mantissaStop. Choco and Z3 pass all 14 exact fixtures (including printed .0f-79 reaching powersOf10[6]), fault synthesis for missing entries 6, 7 and 8, negative checks, and complete 0..307 power-table classification. Exhaustive unit test proves raw-exponent saturation at 313 preserves clamping at 307 across all 0..6 fractional digits and 0..9999 exponents. Guarded native C replay agrees on all 351 tested inputs (0.19s). Alloy exhausts heap on the 13-bit parser scope and times out on complete 10-bit table enumeration."
     },
     {
       "id": "problem.18.7.conversion",

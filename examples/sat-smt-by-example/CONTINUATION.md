@@ -35,24 +35,40 @@ consequences and validation outcomes.
 
 ## Resume priorities
 
-1. Review the checkpoint and decide whether to consolidate the collection's
-   organization and checking workflow before adding another large batch.
-2. Finish the LZSS copy-range alternative and the remaining Alloy checks.
-   Ring-model Choco synthesis, published witnesses, both complete input sets
-   and the fourteen-byte impossibility check pass. The exact sets contain
-   64 fifteen-byte inputs and 32 sixteen-byte inputs with `input[11] = 'u'`.
-   The table alternative currently passes only fifteen-byte Choco synthesis.
-   Other outcomes are explicitly pending or inconclusive in `encodings.json`.
-3. Validate the saved `strtodx/parser.cfr` and `strtodx.py` drafts. They have
-   **not** completed compilation, solver checking, oracle tests or native
-   replay and are not registered as verified encodings. The proposed model
-   retains the full seven-byte input and describes parsing up to the first
-   invalid decimal-power-table read. Confirm name resolution, reference
-   navigation and the capped-exponent argument before trusting it. The
-   classifier-only workload still needs its model and harness registration.
-   Native comparison and malformed-evidence tests are also missing.
-4. Continue section-by-section review of eligible problems and variants,
-   retaining pending entries for source behavior outside each modeled profile.
+1. **Completed at this checkpoint:**
+   - Consolidated harness layout into `harness/common.py`, `harness/problems/` and
+     `harness/native/`, normalized `encodings.json` schema (`checked_baseline`
+     on every `checked` row, dict-typed `patched_checks`), added diagnostic
+     `elapsed_seconds` + JAR SHA-256 reporting, `study_status.py`, and modular
+     `tests/` (137 unit tests passing).
+   - Finished all pending LZSS checks (`lzss-16-complete` and `lzss-14-minimum`
+     Alloy timeouts; `lzss-table-*` Choco passes 15-witness, 15-complete (64),
+     16-synthesis, 16-witness, and 16-complete (32), while `lzss-table-14-minimum`
+     and Z3/Alloy hit the 60s limit).
+   - Validated `strtodx` (§18.7, `problem.18.7.table-read`): fixed a draft
+     name-shadowing bug (`exponent.stop` hiding `mantissaStop`), added
+     `access.cfr` and `fault-6/7/8.cfr`, verified all 5 workloads on Choco and
+     Z3 (`0.6.2-dev+627ce7be`, ~1–2s per fault/table workload), added guarded
+     native C replay (351 inputs, 0.19s) and exhaustive clamping/malformed-evidence
+     tests (`tests/test_strtodx.py`).
+   - Rechecked all 15 previously `0.6.1`-blocked encodings and 3 `checked-on-patch`
+     encodings against `0.6.2-dev+627ce7be`: 11 now pass cleanly and 7 compile
+     cleanly and hit solver resource limits (0 `blocked-implementation`, 0
+     `in-progress`, 0 `checked-on-patch` remaining on `0.6.2-dev+627ce7be`).
+2. **Active bottleneck investigation (Z3 `SymmetryBreaking`):**
+   - Diagnosed why Z3 timed out on LZSS (while Choco passes in seconds):
+     `SymmetryBreaking.java` skips `byte` completely when incoming
+     `renamedReferences > 16` (43 in LZSS) and emits disjunctive lex chains
+     including incoming object-reference ITEs for `token`. Prototyping a
+     4-tier global prefix vector with conjunctive `prefixEq => a <= b` bounds
+     already cuts `lzss-table-15-wit` on Z3 from >60s timeout to ~8.8s. Follow
+     up for a separate regression-tested PR if benchmarked clean across the suite.
+3. **Next high-stress chapters:**
+   - Continue section-by-section into unstarted chapters that push Clafer's
+     temporal, quantifier, bit-level and optimization limits (e.g., Ch. 21
+     Cellular Automata — Game of Life + 1D CA temporal/static, Ch. 7 Balanced
+     Gray Code, Ch. 15 Synthesis, Ch. 5 Verification, Ch. 13 CRC), while
+     retaining pending entries for out-of-profile source behavior.
 
 The completed recent batches include Base64 inverse decoding, UNIX calendar
 conversion and the source calculator's bounded binary language. Consult the
