@@ -218,6 +218,46 @@ consequences and validation outcomes.
      `19.2.5` license-key cracking `not-modeled`/`excluded-assistant`). Zero
      `scope-review` entries remain; Chapters 5, 15, 19, and 21 are now 100%
      covered across all eligible items.
+   - Completed Wave 6B — ALL 53 remaining Chapter 11 Social Golfer table cases
+     (67 new encodings, 97 new `.cfr` files in `social-golfer/table/`,
+     `social-golfer/generate_table.py`, `harness/problems/golfer_table.py`,
+     `tests/test_wave6b_golfer.py`, `0.6.2-dev+627ce7be`): 80/80 official
+     `verify.py` checks passed with zero failures — Choco 58/67 (44/44 witness
+     validation up to 100 players `10-10-3` in 1.68s and 4 algebraic affine
+     planes `AG(2,q)` for `7-7-7`, `7-7-8`, `8-8-9`, `9-9-10` where Kissat timed
+     out at 24h, plus 14/14 free synthesis including Kirkman `5-3-7` in 1.30s,
+     `5-5-6` in 2.35s, and 81-player `9-9-3` in 7.90s), Z3 17/67 (5 free
+     synthesis + 12 witnesses up to `8-2-15` & `6-6-3`), and Alloy 5/67. The 9
+     remaining >24h Kissat open/Tarry-UNSAT cases (`6-4-7`, `6-6-4`, `6-6-7`,
+     `7-3-10`, `7-4-9`, `8-3-11`, `8-4-9`, `8-4-10`, `9-4-11`) are modeled
+     faithfully and kept honestly `inconclusive` / `reviewed-pending`. Zero
+     `pending-review` entries remain across the entire April 21, 2026 book.
+   - Completed Wave 6C — ALL 3 remaining Chapter 18 KLEE problems plus Chapter
+     12 order-6 MOLS and `transversal-mates-{a..d}` rechecks (`0.6.2-dev+627ce7be`,
+     5 new encodings, 26 new `.cfr` files + native C cross-validation in
+     `harness/native/wave6c_native.py` + `tests/test_wave6c.py`):
+     - `calc-general-parser` (§18.8): faithful 4-byte `calc.c` scanner/LL(1)
+       parser verified on Choco (18.64s) and Z3 (6.97s) against compiled C
+       (unary minus, parentheses, whitespace, dead trailing-junk acceptance,
+       `^` ADD_OP infinite loop, missing `')'` error, signed-char `isdigit` UB,
+       and `--d` UNSAT).
+     - `lzss-memory-errors` (§18.6): exact 14-token (2-block) decompressor
+       fault model verified on Choco (8.79s) and Z3 (10.33s) against
+       instrumented C (line-36 literal OOB, line-46 copy OOB, line-45
+       uninitialized `text_buf[4078..4095]` read on both 15-byte and 16-byte
+       `input[11]=='u'` drivers, plus all-literal UNSAT).
+     - `strtodx-conversion-real` & `strtodx-conversion-double` (§18.7): Z3
+       exact rational synthesis (4.71s) and native IEEE 754 binary64 `double`
+       evaluation (0.62s) verified bit-for-bit against compiled `strtodx.c`
+       (non-standard `S/s/F/f/D/d/L/l` markers, fractional truncation toward
+       zero, and in-bounds `powersOf10` int32 overflow UB on `main()`'s return).
+     - `mols-order6-unsat` (§12.2.3): normalized 2-MOLS(6) (Euler's 36
+       officers) with passing consistency base (Choco 2.87s, Z3 1.34s) and
+       honest 60s `inconclusive` UNSAT search across all three backends.
+     - Rechecked `transversal-mates-{a,b,c,d}` on `0.6.2-dev+627ce7be`: PR #161
+       and PR #172 remove the 0.6.1 frontend OOM and Alloy wraparound; all four
+       compile cleanly and hit the 60s solver limit across Choco, Z3, and Alloy.
+     Chapter 18 is now 100% covered across all eligible items.
 2. **Upstream solver fixes (PR #177, PR #178 & PR #180):**
    - [PR 177](https://github.com/gsdlab/chocosolver/pull/177)
      (`kbak:fix/z3-symmetry-breaking-tiers`, commit `6965bbe7`): 4-tier global
@@ -238,15 +278,18 @@ consequences and validation outcomes.
      (discovered by `queens-fundamental-12`, which went from 1 invalid instance
      violating `q0.column <= q7.column` to all 12 exact $D_4$ fundamental
      solutions in 0.91s on Choco).
-3. **Next high-stress targets:**
-   - Chapters 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 19, 21, 22, 23,
-     and 24–28 are now 100% covered across all eligible items (zero `scope-review`
-     and zero non-Golfer `pending-review` remain). Next target is Wave 6B:
-     Chapter 11 Social Golfer 53-case table validation & small-case free
-     synthesis, plus final review of remaining large Ch. 12/18 `reviewed-pending`
-     entries.
-     18, 24–28), and Wave 6 (remaining `reviewed-pending`, `pilot-in-progress`,
-     `scope-review`, and Ch. 11 Social Golfer table cases).
+3. **Current study frontier (complete audit of the April 21, 2026 edition):**
+   - Every chapter (Chapters 1–28) of the 636-page April 21, 2026 book has now
+     been audited and modeled across all feasible items: **0 `pending-review`**,
+     **0 `scope-review`**, **305 `pilot-checked`**, **106 `reference-only`**,
+     **92 `container`**, **9 `not-modeled`** (`excluded-assistant`), **2
+     `awaiting-source-data`**, **18 `reviewed-pending`**, and **5
+     `pilot-in-progress`** (669 encodings: 604 `checked`, 64 `inconclusive`, 1
+     `blocked-implementation` fixed in PR #178).
+   - Every remaining `reviewed-pending` (9 >24h Kissat Social Golfer cases + 9
+     large-scale Ch. 12 MOLS / DRAT-certificate cases) and `pilot-in-progress`
+     (5 large-scale Ch. 12 MOLS search cases) represents a genuine solver-scale
+     or proof-certificate boundary rather than unmodeled book content.
 
 The completed recent batches include Base64 inverse decoding, UNIX calendar
 conversion and the source calculator's bounded binary language. Consult the

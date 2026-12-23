@@ -8568,9 +8568,9 @@
       },
       "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161 and PR #172): {\"alloy\": \"The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately.\", \"choco\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\", \"z3\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\"}",
       "resource_limited": {
-        "choco": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
-        "z3": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
-        "alloy": "Unblocked by merged PR #161 and PR #172; consistency base passes but full exact-cover search timed out at 60s."
+        "choco": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (61.53s); no semantic conclusion.",
+        "z3": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (62.40s); no semantic conclusion.",
+        "alloy": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PRs #161 and #172 merged) and exceeded the 60s solver limit (86.93s); no semantic conclusion."
       }
     },
     {
@@ -8610,9 +8610,9 @@
       },
       "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161 and PR #172): {\"alloy\": \"The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately.\", \"choco\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\", \"z3\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\"}",
       "resource_limited": {
-        "choco": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
-        "z3": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
-        "alloy": "Unblocked by merged PR #161 and PR #172; consistency base passes but full exact-cover search timed out at 60s."
+        "choco": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (61.30s); no semantic conclusion.",
+        "z3": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (61.84s); no semantic conclusion.",
+        "alloy": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PRs #161 and #172 merged) and exceeded the 60s solver limit (81.88s); no semantic conclusion."
       }
     },
     {
@@ -8652,9 +8652,9 @@
       },
       "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161 and PR #172): {\"alloy\": \"The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately.\", \"choco\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\", \"z3\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\"}",
       "resource_limited": {
-        "choco": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
-        "z3": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
-        "alloy": "Unblocked by merged PR #161 and PR #172; consistency base passes but full exact-cover search timed out at 60s."
+        "choco": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (61.32s); no semantic conclusion.",
+        "z3": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (61.80s); no semantic conclusion.",
+        "alloy": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PRs #161 and #172 merged) and exceeded the 60s solver limit (79.24s); no semantic conclusion."
       }
     },
     {
@@ -8694,9 +8694,9 @@
       },
       "baseline_061_note": "Blocked on released 0.6.1 (fixed by merged PR #161 and PR #172): {\"alloy\": \"The release can satisfy numeric group cardinalities by integer wraparound. Separate fix: https://github.com/gsdlab/chocosolver/pull/172. Patched full-search outcomes are tracked separately.\", \"choco\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\", \"z3\": \"Release frontend retains exponentially many implicit-presence alternatives in long unions. Existing fix: https://github.com/gsdlab/chocosolver/pull/161. Patched search outcomes are tracked separately.\"}",
       "resource_limited": {
-        "choco": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
-        "z3": "Unblocked by merged PR #161 on 0.6.2-dev+627ce7be; exact-cover search timed out at 60s.",
-        "alloy": "Unblocked by merged PR #161 and PR #172; consistency base passes but full exact-cover search timed out at 60s."
+        "choco": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (61.43s); no semantic conclusion.",
+        "z3": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PR #161 merged) and exceeded the 60s solver limit (61.89s); no semantic conclusion.",
+        "alloy": "Rechecked on 0.6.2-dev+627ce7be: compiled cleanly (PRs #161 and #172 merged) and exceeded the 60s solver limit (79.71s); no semantic conclusion."
       }
     },
     {
@@ -15896,6 +15896,2012 @@
         "alloy": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (6.12s)."
       },
       "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "golf-table-10-10-3-witness",
+      "section": "chapter.11.case.10-10-3",
+      "model": "social-golfer/table/10-10-3-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "10-10-3",
+      "golfer_mode": "witness",
+      "semantic_relation": "10 groups of 10 over 3 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/10-10-3.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 10-10-3 schedule validated against full generic Social Golfer constraints with native symmetry (3.96s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-10-2-19-witness",
+      "section": "chapter.11.case.10-2-19",
+      "model": "social-golfer/table/10-2-19-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "10-2-19",
+      "golfer_mode": "witness",
+      "semantic_relation": "10 groups of 2 over 19 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/10-2-19.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 10-2-19 schedule validated against full generic Social Golfer constraints with native symmetry (4.99s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-10-3-13-witness",
+      "section": "chapter.11.case.10-3-13",
+      "model": "social-golfer/table/10-3-13-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "10-3-13",
+      "golfer_mode": "witness",
+      "semantic_relation": "10 groups of 3 over 13 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/10-3-13.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 10-3-13 schedule validated against full generic Social Golfer constraints with native symmetry (4.67s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-10-4-9-witness",
+      "section": "chapter.11.case.10-4-9",
+      "model": "social-golfer/table/10-4-9-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "10-4-9",
+      "golfer_mode": "witness",
+      "semantic_relation": "10 groups of 4 over 9 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/10-4-9.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 10-4-9 schedule validated against full generic Social Golfer constraints with native symmetry (4.35s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-10-5-7-witness",
+      "section": "chapter.11.case.10-5-7",
+      "model": "social-golfer/table/10-5-7-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "10-5-7",
+      "golfer_mode": "witness",
+      "semantic_relation": "10 groups of 5 over 7 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/10-5-7.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 10-5-7 schedule validated against full generic Social Golfer constraints with native symmetry (3.19s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-10-6-6-witness",
+      "section": "chapter.11.case.10-6-6",
+      "model": "social-golfer/table/10-6-6-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "10-6-6",
+      "golfer_mode": "witness",
+      "semantic_relation": "10 groups of 6 over 6 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/10-6-6.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 10-6-6 schedule validated against full generic Social Golfer constraints with native symmetry (3.02s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-10-7-5-witness",
+      "section": "chapter.11.case.10-7-5",
+      "model": "social-golfer/table/10-7-5-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "10-7-5",
+      "golfer_mode": "witness",
+      "semantic_relation": "10 groups of 7 over 5 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/10-7-5.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 10-7-5 schedule validated against full generic Social Golfer constraints with native symmetry (3.79s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-10-8-4-witness",
+      "section": "chapter.11.case.10-8-4",
+      "model": "social-golfer/table/10-8-4-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "10-8-4",
+      "golfer_mode": "witness",
+      "semantic_relation": "10 groups of 8 over 4 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/10-8-4.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 10-8-4 schedule validated against full generic Social Golfer constraints with native symmetry (3.49s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-10-9-3-witness",
+      "section": "chapter.11.case.10-9-3",
+      "model": "social-golfer/table/10-9-3-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "10-9-3",
+      "golfer_mode": "witness",
+      "semantic_relation": "10 groups of 9 over 3 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/10-9-3.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 10-9-3 schedule validated against full generic Social Golfer constraints with native symmetry (3.32s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-3-2-5-free",
+      "section": "chapter.11.case.3-2-5",
+      "model": "social-golfer/table/3-2-5.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "3-2-5",
+      "golfer_mode": "free",
+      "semantic_relation": "3 groups of 2 over 5 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Published results.tar:with symm/3-2-5.solution schedule).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Free synthesis found and independently validated a 3-2-5 schedule with native symmetry (1.26s).",
+        "z3": "Free synthesis found and independently validated a 3-2-5 schedule with native symmetry (1.48s).",
+        "alloy": "Free synthesis found and independently validated a 3-2-5 schedule with native symmetry (15.02s)."
+      }
+    },
+    {
+      "id": "golf-table-3-2-5-witness",
+      "section": "chapter.11.case.3-2-5",
+      "model": "social-golfer/table/3-2-5-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "3-2-5",
+      "golfer_mode": "witness",
+      "semantic_relation": "3 groups of 2 over 5 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/3-2-5.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 3-2-5 schedule validated against full generic Social Golfer constraints with native symmetry (1.16s).",
+        "z3": "Supplied 3-2-5 schedule validated against full generic Social Golfer constraints with native symmetry (1.46s).",
+        "alloy": "Supplied 3-2-5 schedule validated against full generic Social Golfer constraints with native symmetry (20.72s)."
+      }
+    },
+    {
+      "id": "golf-table-3-3-4-free",
+      "section": "chapter.11.case.3-3-4",
+      "model": "social-golfer/table/3-3-4.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "3-3-4",
+      "golfer_mode": "free",
+      "semantic_relation": "3 groups of 3 over 4 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Published results.tar:with symm/3-3-4.solution schedule).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Free synthesis found and independently validated a 3-3-4 schedule with native symmetry (1.16s).",
+        "z3": "Free synthesis found and independently validated a 3-3-4 schedule with native symmetry (2.80s).",
+        "alloy": "Free synthesis found and independently validated a 3-3-4 schedule with native symmetry (26.95s)."
+      }
+    },
+    {
+      "id": "golf-table-3-3-4-witness",
+      "section": "chapter.11.case.3-3-4",
+      "model": "social-golfer/table/3-3-4-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "3-3-4",
+      "golfer_mode": "witness",
+      "semantic_relation": "3 groups of 3 over 4 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/3-3-4.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 3-3-4 schedule validated against full generic Social Golfer constraints with native symmetry (1.45s).",
+        "z3": "Supplied 3-3-4 schedule validated against full generic Social Golfer constraints with native symmetry (1.79s).",
+        "alloy": "Supplied 3-3-4 schedule validated against full generic Social Golfer constraints with native symmetry (9.47s)."
+      }
+    },
+    {
+      "id": "golf-table-4-2-7-free",
+      "section": "chapter.11.case.4-2-7",
+      "model": "social-golfer/table/4-2-7.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "4-2-7",
+      "golfer_mode": "free",
+      "semantic_relation": "4 groups of 2 over 7 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Published results.tar:with symm/4-2-7.solution schedule).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Free synthesis found and independently validated a 4-2-7 schedule with native symmetry (1.46s).",
+        "z3": "Free synthesis found and independently validated a 4-2-7 schedule with native symmetry (3.32s)."
+      },
+      "resource_limited": {
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-4-2-7-witness",
+      "section": "chapter.11.case.4-2-7",
+      "model": "social-golfer/table/4-2-7-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "4-2-7",
+      "golfer_mode": "witness",
+      "semantic_relation": "4 groups of 2 over 7 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/4-2-7.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 4-2-7 schedule validated against full generic Social Golfer constraints with native symmetry (1.63s).",
+        "z3": "Supplied 4-2-7 schedule validated against full generic Social Golfer constraints with native symmetry (2.14s)."
+      },
+      "resource_limited": {
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-4-3-4-free",
+      "section": "chapter.11.case.4-3-4",
+      "model": "social-golfer/table/4-3-4.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "4-3-4",
+      "golfer_mode": "free",
+      "semantic_relation": "4 groups of 3 over 4 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Published results.tar:with symm/4-3-4.solution schedule).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Free synthesis found and independently validated a 4-3-4 schedule with native symmetry (1.73s).",
+        "z3": "Free synthesis found and independently validated a 4-3-4 schedule with native symmetry (10.02s)."
+      },
+      "backend_options": {
+        "z3": [
+          "--timeout",
+          "55000"
+        ]
+      },
+      "resource_limited": {
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-4-3-4-witness",
+      "section": "chapter.11.case.4-3-4",
+      "model": "social-golfer/table/4-3-4-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "4-3-4",
+      "golfer_mode": "witness",
+      "semantic_relation": "4 groups of 3 over 4 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/4-3-4.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 4-3-4 schedule validated against full generic Social Golfer constraints with native symmetry (1.48s).",
+        "z3": "Supplied 4-3-4 schedule validated against full generic Social Golfer constraints with native symmetry (2.02s).",
+        "alloy": "Supplied 4-3-4 schedule validated against full generic Social Golfer constraints with native symmetry (34.15s)."
+      }
+    },
+    {
+      "id": "golf-table-4-4-4-free",
+      "section": "chapter.11.case.4-4-4",
+      "model": "social-golfer/table/4-4-4.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "4-4-4",
+      "golfer_mode": "free",
+      "semantic_relation": "4 groups of 4 over 4 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Published results.tar:with symm/4-4-4.solution schedule).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Free synthesis found and independently validated a 4-4-4 schedule with native symmetry (1.12s)."
+      },
+      "resource_limited": {
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-4-4-4-witness",
+      "section": "chapter.11.case.4-4-4",
+      "model": "social-golfer/table/4-4-4-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "4-4-4",
+      "golfer_mode": "witness",
+      "semantic_relation": "4 groups of 4 over 4 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/4-4-4.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 4-4-4 schedule validated against full generic Social Golfer constraints with native symmetry (0.98s).",
+        "z3": "Supplied 4-4-4 schedule validated against full generic Social Golfer constraints with native symmetry (4.01s)."
+      },
+      "resource_limited": {
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-4-4-5-free",
+      "section": "chapter.11.case.4-4-5",
+      "model": "social-golfer/table/4-4-5.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "4-4-5",
+      "golfer_mode": "free",
+      "semantic_relation": "4 groups of 4 over 5 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Published results.tar:with symm/4-4-5.solution schedule).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Free synthesis found and independently validated a 4-4-5 schedule with native symmetry (1.56s)."
+      },
+      "resource_limited": {
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-4-4-5-witness",
+      "section": "chapter.11.case.4-4-5",
+      "model": "social-golfer/table/4-4-5-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "4-4-5",
+      "golfer_mode": "witness",
+      "semantic_relation": "4 groups of 4 over 5 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/4-4-5.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 4-4-5 schedule validated against full generic Social Golfer constraints with native symmetry (1.20s).",
+        "z3": "Supplied 4-4-5 schedule validated against full generic Social Golfer constraints with native symmetry (5.88s)."
+      },
+      "resource_limited": {
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-5-2-9-free",
+      "section": "chapter.11.case.5-2-9",
+      "model": "social-golfer/table/5-2-9.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "5-2-9",
+      "golfer_mode": "free",
+      "semantic_relation": "5 groups of 2 over 9 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Published results.tar:with symm/5-2-9.solution schedule).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Free synthesis found and independently validated a 5-2-9 schedule with native symmetry (1.51s).",
+        "z3": "Free synthesis found and independently validated a 5-2-9 schedule with native symmetry (22.54s)."
+      },
+      "backend_options": {
+        "z3": [
+          "--timeout",
+          "55000"
+        ]
+      },
+      "resource_limited": {
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-5-2-9-witness",
+      "section": "chapter.11.case.5-2-9",
+      "model": "social-golfer/table/5-2-9-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "5-2-9",
+      "golfer_mode": "witness",
+      "semantic_relation": "5 groups of 2 over 9 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/5-2-9.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 5-2-9 schedule validated against full generic Social Golfer constraints with native symmetry (1.30s).",
+        "z3": "Supplied 5-2-9 schedule validated against full generic Social Golfer constraints with native symmetry (3.40s)."
+      },
+      "resource_limited": {
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-5-3-7-free",
+      "section": "chapter.11.case.5-3-7",
+      "model": "social-golfer/table/5-3-7.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "5-3-7",
+      "golfer_mode": "free",
+      "semantic_relation": "5 groups of 3 over 7 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Published results.tar:with symm/5-3-7.solution schedule).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Free synthesis found and independently validated a 5-3-7 schedule with native symmetry (1.52s)."
+      },
+      "resource_limited": {
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-5-3-7-witness",
+      "section": "chapter.11.case.5-3-7",
+      "model": "social-golfer/table/5-3-7-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "5-3-7",
+      "golfer_mode": "witness",
+      "semantic_relation": "5 groups of 3 over 7 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/5-3-7.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 5-3-7 schedule validated against full generic Social Golfer constraints with native symmetry (1.00s).",
+        "z3": "Supplied 5-3-7 schedule validated against full generic Social Golfer constraints with native symmetry (10.09s)."
+      },
+      "backend_options": {
+        "z3": [
+          "--timeout",
+          "55000"
+        ]
+      },
+      "resource_limited": {
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-5-5-6-free",
+      "section": "chapter.11.case.5-5-6",
+      "model": "social-golfer/table/5-5-6.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "5-5-6",
+      "golfer_mode": "free",
+      "semantic_relation": "5 groups of 5 over 6 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Published results.tar:with symm/5-5-6.solution schedule).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Free synthesis found and independently validated a 5-5-6 schedule with native symmetry (2.81s)."
+      },
+      "resource_limited": {
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-5-5-6-witness",
+      "section": "chapter.11.case.5-5-6",
+      "model": "social-golfer/table/5-5-6-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "5-5-6",
+      "golfer_mode": "witness",
+      "semantic_relation": "5 groups of 5 over 6 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/5-5-6.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 5-5-6 schedule validated against full generic Social Golfer constraints with native symmetry (1.25s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-6-2-11-free",
+      "section": "chapter.11.case.6-2-11",
+      "model": "social-golfer/table/6-2-11.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "6-2-11",
+      "golfer_mode": "free",
+      "semantic_relation": "6 groups of 2 over 11 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Published results.tar:with symm/6-2-11.solution schedule).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Free synthesis found and independently validated a 6-2-11 schedule with native symmetry (2.62s)."
+      },
+      "resource_limited": {
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-6-2-11-witness",
+      "section": "chapter.11.case.6-2-11",
+      "model": "social-golfer/table/6-2-11-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "6-2-11",
+      "golfer_mode": "witness",
+      "semantic_relation": "6 groups of 2 over 11 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/6-2-11.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 6-2-11 schedule validated against full generic Social Golfer constraints with native symmetry (1.33s).",
+        "z3": "Supplied 6-2-11 schedule validated against full generic Social Golfer constraints with native symmetry (9.19s)."
+      },
+      "backend_options": {
+        "z3": [
+          "--timeout",
+          "55000"
+        ]
+      },
+      "resource_limited": {
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-6-3-8-witness",
+      "section": "chapter.11.case.6-3-8",
+      "model": "social-golfer/table/6-3-8-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "6-3-8",
+      "golfer_mode": "witness",
+      "semantic_relation": "6 groups of 3 over 8 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/6-3-8.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 6-3-8 schedule validated against full generic Social Golfer constraints with native symmetry (1.43s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-6-4-5-free",
+      "section": "chapter.11.case.6-4-5",
+      "model": "social-golfer/table/6-4-5.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "6-4-5",
+      "golfer_mode": "free",
+      "semantic_relation": "6 groups of 4 over 5 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Published results.tar:with symm/6-4-5.solution schedule).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Free synthesis found and independently validated a 6-4-5 schedule with native symmetry (7.84s)."
+      },
+      "resource_limited": {
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-6-4-5-witness",
+      "section": "chapter.11.case.6-4-5",
+      "model": "social-golfer/table/6-4-5-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "6-4-5",
+      "golfer_mode": "witness",
+      "semantic_relation": "6 groups of 4 over 5 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/6-4-5.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 6-4-5 schedule validated against full generic Social Golfer constraints with native symmetry (1.17s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-6-4-7-free",
+      "section": "chapter.11.case.6-4-7",
+      "model": "social-golfer/table/6-4-7.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "inconclusive",
+      "workload": "golfer_table",
+      "golfer_case": "6-4-7",
+      "golfer_mode": "free",
+      "semantic_relation": "6 groups of 4 over 7 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Kissat >24h timeout in book table (no published schedule)).",
+      "resource_limited": {
+        "choco": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-6-5-6-witness",
+      "section": "chapter.11.case.6-5-6",
+      "model": "social-golfer/table/6-5-6-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "6-5-6",
+      "golfer_mode": "witness",
+      "semantic_relation": "6 groups of 5 over 6 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/6-5-6.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 6-5-6 schedule validated against full generic Social Golfer constraints with native symmetry (1.62s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-6-6-3-free",
+      "section": "chapter.11.case.6-6-3",
+      "model": "social-golfer/table/6-6-3.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "6-6-3",
+      "golfer_mode": "free",
+      "semantic_relation": "6 groups of 6 over 3 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Published results.tar:with symm/6-6-3.solution schedule).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Free synthesis found and independently validated a 6-6-3 schedule with native symmetry (1.59s)."
+      },
+      "resource_limited": {
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-6-6-3-witness",
+      "section": "chapter.11.case.6-6-3",
+      "model": "social-golfer/table/6-6-3-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "6-6-3",
+      "golfer_mode": "witness",
+      "semantic_relation": "6 groups of 6 over 3 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/6-6-3.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 6-6-3 schedule validated against full generic Social Golfer constraints with native symmetry (1.31s).",
+        "z3": "Supplied 6-6-3 schedule validated against full generic Social Golfer constraints with native symmetry (50.74s)."
+      },
+      "backend_options": {
+        "z3": [
+          "--timeout",
+          "55000"
+        ]
+      },
+      "resource_limited": {
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-6-6-4-free",
+      "section": "chapter.11.case.6-6-4",
+      "model": "social-golfer/table/6-6-4.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "inconclusive",
+      "workload": "golfer_table",
+      "golfer_case": "6-6-4",
+      "golfer_mode": "free",
+      "semantic_relation": "6 groups of 6 over 4 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Kissat >24h timeout in book table; provably UNSAT by Tarry (1901) 36-officers theorem).",
+      "resource_limited": {
+        "choco": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-6-6-7-free",
+      "section": "chapter.11.case.6-6-7",
+      "model": "social-golfer/table/6-6-7.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "inconclusive",
+      "workload": "golfer_table",
+      "golfer_case": "6-6-7",
+      "golfer_mode": "free",
+      "semantic_relation": "6 groups of 6 over 7 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Kissat >24h timeout in book table; provably UNSAT by Tarry (1901) 36-officers theorem).",
+      "resource_limited": {
+        "choco": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-7-2-13-witness",
+      "section": "chapter.11.case.7-2-13",
+      "model": "social-golfer/table/7-2-13-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "7-2-13",
+      "golfer_mode": "witness",
+      "semantic_relation": "7 groups of 2 over 13 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/7-2-13.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 7-2-13 schedule validated against full generic Social Golfer constraints with native symmetry (1.75s).",
+        "z3": "Supplied 7-2-13 schedule validated against full generic Social Golfer constraints with native symmetry (32.26s)."
+      },
+      "backend_options": {
+        "z3": [
+          "--timeout",
+          "55000"
+        ]
+      },
+      "resource_limited": {
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-7-3-10-free",
+      "section": "chapter.11.case.7-3-10",
+      "model": "social-golfer/table/7-3-10.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "inconclusive",
+      "workload": "golfer_table",
+      "golfer_case": "7-3-10",
+      "golfer_mode": "free",
+      "semantic_relation": "7 groups of 3 over 10 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Kissat >24h timeout in book table (no published schedule)).",
+      "resource_limited": {
+        "choco": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-7-4-7-witness",
+      "section": "chapter.11.case.7-4-7",
+      "model": "social-golfer/table/7-4-7-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "7-4-7",
+      "golfer_mode": "witness",
+      "semantic_relation": "7 groups of 4 over 7 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/7-4-7.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 7-4-7 schedule validated against full generic Social Golfer constraints with native symmetry (1.50s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-7-4-9-free",
+      "section": "chapter.11.case.7-4-9",
+      "model": "social-golfer/table/7-4-9.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "inconclusive",
+      "workload": "golfer_table",
+      "golfer_case": "7-4-9",
+      "golfer_mode": "free",
+      "semantic_relation": "7 groups of 4 over 9 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Kissat >24h timeout in book table (no published schedule)).",
+      "resource_limited": {
+        "choco": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-7-5-5-witness",
+      "section": "chapter.11.case.7-5-5",
+      "model": "social-golfer/table/7-5-5-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "7-5-5",
+      "golfer_mode": "witness",
+      "semantic_relation": "7 groups of 5 over 5 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/7-5-5.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 7-5-5 schedule validated against full generic Social Golfer constraints with native symmetry (1.93s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-7-6-4-witness",
+      "section": "chapter.11.case.7-6-4",
+      "model": "social-golfer/table/7-6-4-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "7-6-4",
+      "golfer_mode": "witness",
+      "semantic_relation": "7 groups of 6 over 4 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/7-6-4.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 7-6-4 schedule validated against full generic Social Golfer constraints with native symmetry (1.65s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-7-7-7-witness",
+      "section": "chapter.11.case.7-7-7",
+      "model": "social-golfer/table/7-7-7-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "7-7-7",
+      "golfer_mode": "witness",
+      "semantic_relation": "7 groups of 7 over 7 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Exact algebraic AG(2,7) affine-plane schedule (book Kissat timed out at 24h) fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 7-7-7 schedule validated against full generic Social Golfer constraints with native symmetry (2.61s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-7-7-8-witness",
+      "section": "chapter.11.case.7-7-8",
+      "model": "social-golfer/table/7-7-8-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "7-7-8",
+      "golfer_mode": "witness",
+      "semantic_relation": "7 groups of 7 over 8 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Exact algebraic AG(2,7) affine-plane schedule (book Kissat timed out at 24h) fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 7-7-8 schedule validated against full generic Social Golfer constraints with native symmetry (2.14s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-8-2-15-free",
+      "section": "chapter.11.case.8-2-15",
+      "model": "social-golfer/table/8-2-15.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "8-2-15",
+      "golfer_mode": "free",
+      "semantic_relation": "8 groups of 2 over 15 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Published results.tar:with symm/8-2-15.solution schedule).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Free synthesis found and independently validated a 8-2-15 schedule with native symmetry (7.21s)."
+      },
+      "resource_limited": {
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-8-2-15-witness",
+      "section": "chapter.11.case.8-2-15",
+      "model": "social-golfer/table/8-2-15-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "8-2-15",
+      "golfer_mode": "witness",
+      "semantic_relation": "8 groups of 2 over 15 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/8-2-15.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 8-2-15 schedule validated against full generic Social Golfer constraints with native symmetry (2.37s).",
+        "z3": "Supplied 8-2-15 schedule validated against full generic Social Golfer constraints with native symmetry (46.12s)."
+      },
+      "backend_options": {
+        "z3": [
+          "--timeout",
+          "55000"
+        ]
+      },
+      "resource_limited": {
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-8-3-10-witness",
+      "section": "chapter.11.case.8-3-10",
+      "model": "social-golfer/table/8-3-10-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "8-3-10",
+      "golfer_mode": "witness",
+      "semantic_relation": "8 groups of 3 over 10 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/8-3-10.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 8-3-10 schedule validated against full generic Social Golfer constraints with native symmetry (2.07s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-8-3-11-free",
+      "section": "chapter.11.case.8-3-11",
+      "model": "social-golfer/table/8-3-11.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "inconclusive",
+      "workload": "golfer_table",
+      "golfer_case": "8-3-11",
+      "golfer_mode": "free",
+      "semantic_relation": "8 groups of 3 over 11 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Kissat >24h timeout in book table (no published schedule)).",
+      "resource_limited": {
+        "choco": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-8-4-10-free",
+      "section": "chapter.11.case.8-4-10",
+      "model": "social-golfer/table/8-4-10.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "inconclusive",
+      "workload": "golfer_table",
+      "golfer_case": "8-4-10",
+      "golfer_mode": "free",
+      "semantic_relation": "8 groups of 4 over 10 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Kissat >24h timeout in book table (no published schedule)).",
+      "resource_limited": {
+        "choco": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-8-4-9-free",
+      "section": "chapter.11.case.8-4-9",
+      "model": "social-golfer/table/8-4-9.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "inconclusive",
+      "workload": "golfer_table",
+      "golfer_case": "8-4-9",
+      "golfer_mode": "free",
+      "semantic_relation": "8 groups of 4 over 9 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Kissat >24h timeout in book table (no published schedule)).",
+      "resource_limited": {
+        "choco": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-8-5-6-witness",
+      "section": "chapter.11.case.8-5-6",
+      "model": "social-golfer/table/8-5-6-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "8-5-6",
+      "golfer_mode": "witness",
+      "semantic_relation": "8 groups of 5 over 6 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/8-5-6.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 8-5-6 schedule validated against full generic Social Golfer constraints with native symmetry (1.87s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-8-6-5-witness",
+      "section": "chapter.11.case.8-6-5",
+      "model": "social-golfer/table/8-6-5-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "8-6-5",
+      "golfer_mode": "witness",
+      "semantic_relation": "8 groups of 6 over 5 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/8-6-5.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 8-6-5 schedule validated against full generic Social Golfer constraints with native symmetry (2.20s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-8-7-4-witness",
+      "section": "chapter.11.case.8-7-4",
+      "model": "social-golfer/table/8-7-4-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "8-7-4",
+      "golfer_mode": "witness",
+      "semantic_relation": "8 groups of 7 over 4 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/8-7-4.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 8-7-4 schedule validated against full generic Social Golfer constraints with native symmetry (1.86s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-8-8-9-witness",
+      "section": "chapter.11.case.8-8-9",
+      "model": "social-golfer/table/8-8-9-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "8-8-9",
+      "golfer_mode": "witness",
+      "semantic_relation": "8 groups of 8 over 9 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Exact algebraic AG(2,8) affine-plane schedule (book Kissat timed out at 24h) fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 8-8-9 schedule validated against full generic Social Golfer constraints with native symmetry (3.20s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-9-2-17-witness",
+      "section": "chapter.11.case.9-2-17",
+      "model": "social-golfer/table/9-2-17-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "9-2-17",
+      "golfer_mode": "witness",
+      "semantic_relation": "9 groups of 2 over 17 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/9-2-17.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 9-2-17 schedule validated against full generic Social Golfer constraints with native symmetry (3.05s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-9-3-11-witness",
+      "section": "chapter.11.case.9-3-11",
+      "model": "social-golfer/table/9-3-11-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "9-3-11",
+      "golfer_mode": "witness",
+      "semantic_relation": "9 groups of 3 over 11 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/9-3-11.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 9-3-11 schedule validated against full generic Social Golfer constraints with native symmetry (2.71s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-9-4-11-free",
+      "section": "chapter.11.case.9-4-11",
+      "model": "social-golfer/table/9-4-11.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "inconclusive",
+      "workload": "golfer_table",
+      "golfer_case": "9-4-11",
+      "golfer_mode": "free",
+      "semantic_relation": "9 groups of 4 over 11 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Kissat >24h timeout in book table (no published schedule)).",
+      "resource_limited": {
+        "choco": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-9-4-8-witness",
+      "section": "chapter.11.case.9-4-8",
+      "model": "social-golfer/table/9-4-8-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "9-4-8",
+      "golfer_mode": "witness",
+      "semantic_relation": "9 groups of 4 over 8 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/9-4-8.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 9-4-8 schedule validated against full generic Social Golfer constraints with native symmetry (2.52s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-9-5-6-witness",
+      "section": "chapter.11.case.9-5-6",
+      "model": "social-golfer/table/9-5-6-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "9-5-6",
+      "golfer_mode": "witness",
+      "semantic_relation": "9 groups of 5 over 6 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/9-5-6.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 9-5-6 schedule validated against full generic Social Golfer constraints with native symmetry (2.49s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-9-6-5-witness",
+      "section": "chapter.11.case.9-6-5",
+      "model": "social-golfer/table/9-6-5-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "9-6-5",
+      "golfer_mode": "witness",
+      "semantic_relation": "9 groups of 6 over 5 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/9-6-5.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 9-6-5 schedule validated against full generic Social Golfer constraints with native symmetry (2.32s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-9-7-4-witness",
+      "section": "chapter.11.case.9-7-4",
+      "model": "social-golfer/table/9-7-4-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "9-7-4",
+      "golfer_mode": "witness",
+      "semantic_relation": "9 groups of 7 over 4 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/9-7-4.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 9-7-4 schedule validated against full generic Social Golfer constraints with native symmetry (2.30s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-9-8-3-witness",
+      "section": "chapter.11.case.9-8-3",
+      "model": "social-golfer/table/9-8-3-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "9-8-3",
+      "golfer_mode": "witness",
+      "semantic_relation": "9 groups of 8 over 3 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/9-8-3.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 9-8-3 schedule validated against full generic Social Golfer constraints with native symmetry (2.39s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-9-9-10-witness",
+      "section": "chapter.11.case.9-9-10",
+      "model": "social-golfer/table/9-9-10-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/main.tex"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "9-9-10",
+      "golfer_mode": "witness",
+      "semantic_relation": "9 groups of 9 over 10 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Exact algebraic AG(2,9) affine-plane schedule (book Kissat timed out at 24h) fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 9-9-10 schedule validated against full generic Social Golfer constraints with native symmetry (4.54s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-9-9-3-free",
+      "section": "chapter.11.case.9-9-3",
+      "model": "social-golfer/table/9-9-3.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "9-9-3",
+      "golfer_mode": "free",
+      "semantic_relation": "9 groups of 9 over 3 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Free synthesis query without a supplied witness (Published results.tar:with symm/9-9-3.solution schedule).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Free synthesis found and independently validated a 9-9-3 schedule with native symmetry (12.45s)."
+      },
+      "resource_limited": {
+        "z3": "The free schedule search exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The free schedule search exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "golf-table-9-9-3-witness",
+      "section": "chapter.11.case.9-9-3",
+      "model": "social-golfer/table/9-9-3-witness.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/SGP/gen.py",
+        "https://smt.st/current_tree/SGP/results.tar"
+      ],
+      "status": "checked",
+      "workload": "golfer_table",
+      "golfer_case": "9-9-3",
+      "golfer_mode": "witness",
+      "semantic_relation": "9 groups of 9 over 3 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Published results.tar:with symm/9-9-3.solution schedule fixed while retaining full generic constraints; this is witness validation, not free synthesis.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Supplied 9-9-3 schedule validated against full generic Social Golfer constraints with native symmetry (2.38s)."
+      },
+      "resource_limited": {
+        "z3": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion.",
+        "alloy": "The supplied-schedule validation exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "calc-general-parser",
+      "section": "problem.18.8.general-parser",
+      "model": "calculator/general.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/KLEE/calc.c",
+        "https://smt.st/current_tree/KLEE/calc_EN.tex"
+      ],
+      "status": "checked",
+      "workload": "wave6c_extra",
+      "semantic_relation": "Faithful scanner and LL(1) parser for the full 4-byte NUL-terminated calc.c driver (char input[4], input[3]==0). Synthesizes witnesses for unary minus (-12), parentheses ((7)), whitespace skipping ( -5), dead trailing-junk acceptance (5~), the caret ADD_OP infinite loop (1^2), missing right paren ((7), and signed-char isdigit(ch<-1) UB, plus UNSAT rejection of double-minus (--5); every witness matches both Python and compiled C calc.c.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "All 7 positive parser/bug/UB scenarios and 1 negative double-minus UNSAT check passed and matched oracle (20.88s).",
+        "z3": "All 7 positive parser/bug/UB scenarios and 1 negative double-minus UNSAT check passed and matched oracle (6.85s)."
+      },
+      "resource_limited": {
+        "alloy": "Required signed 11-bit integer scope (--minint=-1000 --maxint=1000) exceeded the 60-second check limit; no semantic conclusion."
+      }
+    },
+    {
+      "id": "lzss-memory-errors",
+      "section": "problem.18.6.memory-errors",
+      "model": "lzss/memory-errors.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/KLEE/klee_lzss1.c",
+        "https://smt.st/current_tree/KLEE/klee_lzss2.c",
+        "https://smt.st/current_tree/KLEE/LZSS_EN.tex"
+      ],
+      "status": "checked",
+      "workload": "wave6c_extra",
+      "semantic_relation": "Exact 14-token (2-block) decompressor trace for all 15-byte (klee_lzss1.c) and 16-byte (klee_lzss2.c, input[11]=='u') inputs into plain[23]. Synthesizes minimal first-fault witnesses for line-36 literal OOB, line-46 copy OOB, and line-45 uninitialized text_buf[4078..4095] reads, and proves all-literal streams cannot fault (UNSAT). Alloy omitted because --maxint=4120 overflows Kodkod translation stack (StackOverflowError).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "backend_options": {
+        "z3": [
+          "--timeout",
+          "55000"
+        ]
+      },
+      "checks": {
+        "choco": "All 5 memory-fault synthesis witnesses (15-byte and 16-byte input[11]==u) and 1 all-literal UNSAT proof passed and matched native C replay (8.73s).",
+        "z3": "All 5 memory-fault synthesis witnesses (15-byte and 16-byte input[11]==u) and 1 all-literal UNSAT proof passed and matched native C replay (10.36s)."
+      }
+    },
+    {
+      "id": "strtodx-conversion-real",
+      "section": "problem.18.7.conversion",
+      "model": "strtodx/conversion.cfr",
+      "projection": null,
+      "backends": [
+        "z3"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/KLEE/strtodx.c",
+        "https://smt.st/current_tree/KLEE/strtodx_EN.tex"
+      ],
+      "status": "checked",
+      "workload": "wave6c_extra",
+      "semantic_relation": "Exact rational (Z3 real) semantics of the 7-byte radix-10 strtodx driver over all in-bounds powersOf10[0..5] inputs (|exp|<=63). Synthesizes non-standard exponent markers (S/s/F/f/D/d/L/l) yielding exact 42, negative fractional truncation toward zero (-3.9 -> -3), in-bounds powersOf10 int32 overflow UB on main()'s return cast, and empty-mantissa marker reset (e5 -> 0, endPos=0), plus proves no exponent-free 6-digit mantissa can overflow int32 (UNSAT).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "z3": "All 4 positive conversion/truncation/overflow witnesses and 1 no-exponent overflow UNSAT proof passed and matched native C strtodx.c (4.52s)."
+      }
+    },
+    {
+      "id": "strtodx-conversion-double",
+      "section": "problem.18.7.conversion",
+      "model": "strtodx/conversion-double.cfr",
+      "projection": null,
+      "backends": [
+        "z3"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/KLEE/strtodx.c",
+        "https://smt.st/current_tree/KLEE/strtodx_EN.tex"
+      ],
+      "status": "checked",
+      "workload": "wave6c_extra",
+      "semantic_relation": "Direct IEEE 754 binary64 (Z3 double) evaluation of strtodx.c powersOf10[0..5] scaling and main() int32 range classification across five canonical outcomes (4.2d1 -> 42.0, -3.9 -> -3.9, 1e10 -> 1e10 overflow UB, 3l-1 -> 0.3, 1s-2 -> 0.01), bit-exact against compiled C strtodx.c.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "z3": "All 5 IEEE 754 binary64 scaling and int32-range outcomes matched compiled C strtodx.c bit-for-bit (0.60s)."
+      }
+    },
+    {
+      "id": "mols-order6-unsat",
+      "section": "problem.12.2.3.order6",
+      "model": "orthogonal-latin/arithmetic-6-normalized.cfr",
+      "consistency_model": "orthogonal-latin/arithmetic-6-consistency.cfr",
+      "projection": null,
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/latin/MOLS_naive/MOLS2_par.py",
+        "https://smt.st/current_tree/latin/MOLS_naive/main_EN.tex"
+      ],
+      "status": "inconclusive",
+      "workload": "wave6c_extra",
+      "backend_options": {
+        "z3": [
+          "--timeout",
+          "55000"
+        ]
+      },
+      "semantic_relation": "Normalized 2-MOLS(6) (Euler thirty-six officers, UNSAT by Tarry 1901). Satisfiable consistency base without orthogonality passes Choco (2.87s) and Z3 (1.34s), while the full UNSAT query exceeds 60s on all three backends (book Gimsatul proof is ~31 MiB).",
+      "resource_limited": {
+        "choco": "Normalized 2-MOLS(6) consistency base passed (2.87s), but full UNSAT search exceeded the 60-second check limit; no semantic conclusion.",
+        "z3": "Normalized 2-MOLS(6) consistency base passed (1.34s), but full UNSAT search returned UNKNOWN timeout at 55s; no semantic conclusion.",
+        "alloy": "Normalized 2-MOLS(6) full UNSAT search exceeded the 60-second check limit; no semantic conclusion."
+      }
     }
   ]
 }
