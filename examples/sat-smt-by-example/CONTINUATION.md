@@ -78,24 +78,36 @@ consequences and validation outcomes.
      2/2 Pearls, 12/12 Wikipedia, 40/40 labeled, non-graphic UNSAT, 12-vertex
      default). §15.2.2/§15.2.5 recorded `excluded-assistant`; §15.2.4 remains
      `reviewed-pending`.
-2. **Upstream Z3 fix (`SymmetryBreaking.java`, PR #177):**
-   - Diagnosed why Z3 timed out on LZSS (and any model with >16 incoming
-     references to a multi-sibling indexed clafer): `SymmetryBreaking.java`
-     skipped all symmetry breaking when `renamedReferences > 16` and emitted
-     disjunctive lex chains putting optional flags before primitive keys.
-   - Opened [PR 177](https://github.com/gsdlab/chocosolver/pull/177)
-     (`kbak:fix/z3-symmetry-breaking-tiers` -> `gsdlab:release-0-6-2`, commit
-     `6965bbe7`) implementing a sound 4-tier global lex vector with Tier-3
-     truncation, involution half-reduction, mandatory-child `ITE` elimination,
-     and conjunctive Plaisted-Greenbaum prefix-equality chaining. All 5/5
-     GitHub Actions CI checks passed; drops `B8`+20 refs from >15s timeout to
-     0.60s and `lzss-{table,ring}-15-wit`/`lzss-table-16-wit` from >60s timeout
-     to 10.9–18.8s with zero regression on MOLS witnesses.
+   - Completed Chapter 5 (Verification, 20 encodings + 4 native Z3Py/`cc`
+     replays, `0.6.2-dev+627ce7be`): 19/20 pass on Z3 (1.0–11.3s), 13/14 on
+     Alloy, and 8/12 on Choco across §5.1 integer overflow (signed add/mean/
+     `a*1024`/`abs(INT_MIN)`, LLVM `__addvsi3` guard, 32-bit Dietz `floor` vs
+     C/Z3 truncating `SDiv`), §5.2 popcount (full 64-bit `a==b`, `b==c`,
+     `a==table` over all `2^64` inputs, 16-bit `#Bit`, monolithic 12-bit +
+     compositional 32-bit HAKMEM `% 63`, 8-bit unrolled + `--tl 10` temporal
+     Kernighan), §5.3 KMP (`ok`, `eel`, 4-stage `cocos`, `--tl 12` temporal
+     `cocos`), and §5.4 Boyer-Moore (`v1`/`v2` `LEN=10` + `read_ops` + buggy-skip
+     mutation). `verif-add-overflow-mul` exposed a real Z3 linear-optimization
+     bug (fixed by PR #178, passing in 0.56s on the patched build); §5.3.3
+     DFA-less `KMP_restarts.c` remains `reviewed-pending`.
+2. **Upstream Z3 fixes (PR #177 & PR #178):**
+   - [PR 177](https://github.com/gsdlab/chocosolver/pull/177)
+     (`kbak:fix/z3-symmetry-breaking-tiers`, commit `6965bbe7`): 4-tier global
+     lex vector keeping Z3 primitive symmetry breaking active under >16 incoming
+     references (`lzss` witnesses drop from >60s timeout to 10.9–18.8s). All 5/5
+     GitHub Actions CI checks passed.
+   - [PR 178](https://github.com/gsdlab/chocosolver/pull/178)
+     (`kbak:fix/z3-linear-constant-optimization`, commit `6af030be`): stops
+     `ExpressionEncoder.scalar()` from wrapping singleton constants in
+     `(+ 0 (ite true c 0))` and updates `ParetoSearch.linear()` to recognize
+     ground constant factors/divisors so linear programs with constant
+     multiplication/division use native Z3 `Optimize` (`verif-add-overflow-mul`
+     goes from `Pareto improvement limit reached` to certified optimum in 0.56s).
 3. **Next high-stress chapters:**
    - Continue section-by-section into unstarted chapters that push Clafer's
-     temporal, quantifier, bit-level and optimization limits (Ch. 5 Verification,
-     Ch. 13 CRC, Ch. 16 Toy decompiler, Ch. 17 Symbolic execution, Ch. 23 Toy
-     solvers), while retaining pending entries for out-of-profile source behavior.
+     temporal, quantifier, bit-level and optimization limits (Ch. 13 CRC,
+     Ch. 16 Toy decompiler, Ch. 17 Symbolic execution, Ch. 23 Toy solvers),
+     while retaining pending entries for out-of-profile source behavior.
 
 The completed recent batches include Base64 inverse decoding, UNIX calendar
 conversion and the source calculator's bounded binary language. Consult the
@@ -105,6 +117,10 @@ calculator and the KLEE source calculator are distinct native checks, named
 
 ## Tool fixes
 
+- [PR 178](https://github.com/gsdlab/chocosolver/pull/178) simplifies
+  `ExpressionEncoder.scalar()` and extends `ParetoSearch.linear()` so linear
+  optimization models with constant factors/divisors use native Z3 `Optimize`.
+  Full 6-module local `mvn verify` passed; open against `release-0-6-2`.
 - [PR 177](https://github.com/gsdlab/chocosolver/pull/177) keeps Z3 primitive
   symmetry breaking active under high fan-in incoming references via a 4-tier
   conjunctive lex vector. Local 6-module verify and all 5/5 GitHub Actions CI

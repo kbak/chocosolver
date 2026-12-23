@@ -11658,6 +11658,547 @@
         "alloy": "Passed complete Chapter 15 synthesis workload and minimality/negative checks on 0.6.2-dev+627ce7be (53.43s)."
       },
       "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-add-overflow",
+      "section": "subsection.5.1.1",
+      "model": "verification/int-overflow/add-overflow-min.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-add-overflow",
+      "backends": [
+        "z3"
+      ],
+      "unsupported": {
+        "choco": "32-bit/64-bit signed integer range (-2^31..2^32) exceeds bounded Choco integer domain.",
+        "alloy": "32-bit/64-bit signed integer range (-2^31..2^32) exceeds Alloy bitwidth."
+      },
+      "sources": [
+        "https://smt.st/current_tree/verif/int_over/1.py",
+        "https://smt.st/current_tree/verif/int_over/main.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "32-bit vs 64-bit signed addition overflow with branch-encoded wrap adjustment (avoiding constant multiplication), minimizing positive a32 to (1, 2147483647) and proving both LLVM __addvsi3 (>=) and main.tex (>) abort guards equivalent to overflow across all 2^64 pairs.",
+      "checks": {
+        "choco": "unsupported: 32-bit/64-bit signed integer range (-2^31..2^32) exceeds bounded Choco integer domain.",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (2.09s).",
+        "alloy": "unsupported: 32-bit/64-bit signed integer range (-2^31..2^32) exceeds Alloy bitwidth."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-add-overflow-mul",
+      "section": "subsection.5.1.1",
+      "model": "verification/int-overflow/add-overflow-mul-min.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-add-overflow-mul",
+      "backends": [
+        "z3"
+      ],
+      "unsupported": {
+        "choco": "32-bit/64-bit signed integer range exceeds bounded Choco integer domain.",
+        "alloy": "32-bit/64-bit signed integer range exceeds Alloy bitwidth."
+      },
+      "sources": [
+        "https://smt.st/current_tree/verif/int_over/1.py"
+      ],
+      "status": "blocked-implementation",
+      "semantic_relation": "Direct multiplicative wrap encoding (out32 = out64 - wrap * 4294967296) with << minimize Problem.a32 >>. On 0.6.2-dev+627ce7be, ExpressionEncoder.scalar() wraps 4294967296 in (+ 0 (ite true 4294967296 0)), causing ParetoSearch.linear() to disable native Z3 Optimize and fail with Pareto improvement limit reached (fixed by PR #178).",
+      "checks": {
+        "choco": "unsupported: 32-bit/64-bit signed integer range exceeds bounded Choco integer domain.",
+        "alloy": "unsupported: 32-bit/64-bit signed integer range exceeds Alloy bitwidth."
+      },
+      "blocked": {
+        "z3": "On 0.6.2-dev+627ce7be, ExpressionEncoder.scalar() wraps constant 4294967296 in (+ 0 (ite true 4294967296 0)), causing ParetoSearch.linear() to disable native Z3 Optimize and abort with 'Pareto improvement limit reached' (0.62s). Fixed by https://github.com/gsdlab/chocosolver/pull/178."
+      },
+      "patched_checks": {
+        "summary": "With PR #178 (commit 6af030be, jar_sha256 25d18ab6f24fa3e8), verif-add-overflow-mul passes Z3 in 0.56s, certifying unique optimum a32=1, b32=2147483647."
+      }
+    },
+    {
+      "id": "verif-mean-overflow",
+      "section": "subsection.5.1.2",
+      "model": "verification/int-overflow/mean-overflow-min.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-mean-overflow",
+      "backends": [
+        "z3"
+      ],
+      "unsupported": {
+        "choco": "32-bit/64-bit signed integer range exceeds bounded Choco integer domain.",
+        "alloy": "32-bit/64-bit signed integer range exceeds Alloy bitwidth."
+      },
+      "sources": [
+        "https://smt.st/current_tree/verif/int_over/main.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "32-bit signed arithmetic mean (a+b)/2 overflow under C/Z3 truncating division: finds unique positive minimum (1, 2147483647) giving out32=-1073741824 vs out64=1073741824, and proves guarded half-range safe.",
+      "checks": {
+        "choco": "unsupported: 32-bit/64-bit signed integer range exceeds bounded Choco integer domain.",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (1.09s).",
+        "alloy": "unsupported: 32-bit/64-bit signed integer range exceeds Alloy bitwidth."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-mean-dietz",
+      "section": "subsection.5.1.2",
+      "model": "verification/int-overflow/mean-dietz-equiv-floor.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-mean-dietz",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/verif/int_over/main.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "32-bit optional-bit circuit for Dietz mean ((a^b)>>1)+(a&b): checks (1, 2147483647) consistency, proves equivalence with exact floor((a+b)/2) (and 64-bit Dietz) across all 2^64 signed pairs (UNSAT), proves negative odd-sum discrepancy vs C/Z3 truncating (a+b)/2 (SAT), and proves nonnegative equivalence with truncating (a+b)/2 (UNSAT).",
+      "checks": {
+        "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.90s); no semantic conclusion.",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (3.13s).",
+        "alloy": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (11.84s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.90s); no semantic conclusion."
+      }
+    },
+    {
+      "id": "verif-chunks-alloc",
+      "section": "subsection.5.1.3",
+      "model": "verification/int-overflow/chunks-alloc-min.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-chunks-alloc",
+      "backends": [
+        "z3"
+      ],
+      "unsupported": {
+        "choco": "32-bit/64-bit signed integer range exceeds bounded Choco integer domain.",
+        "alloy": "32-bit/64-bit signed integer range exceeds Alloy bitwidth."
+      },
+      "sources": [
+        "https://smt.st/current_tree/verif/int_over/2.py",
+        "https://smt.st/current_tree/verif/int_over/main.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Chunk allocation a * 1024 (2.py): finds minimal positive overflow a32=2097152, exhibits negative counterexample under half-guard a32 < 100, and proves 0 < a32 < 100 overflow-free (UNSAT).",
+      "checks": {
+        "choco": "unsupported: 32-bit/64-bit signed integer range exceeds bounded Choco integer domain.",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (1.57s).",
+        "alloy": "unsupported: 32-bit/64-bit signed integer range exceeds Alloy bitwidth."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-abs-intmin",
+      "section": "subsection.5.1.4",
+      "model": "verification/int-overflow/abs-intmin-z3.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-abs-intmin",
+      "backends": [
+        "z3"
+      ],
+      "unsupported": {
+        "choco": "32-bit signed integer range exceeds bounded Choco integer domain.",
+        "alloy": "32-bit signed integer range exceeds Alloy bitwidth."
+      },
+      "sources": [
+        "https://smt.st/current_tree/verif/int_over/itoa_KR.c",
+        "https://smt.st/current_tree/verif/int_over/main.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "32-bit signed abs() / K&R itoa(): complete enumeration proves INT_MIN (-2147483648) is the unique overflow counterexample, and a32 != INT_MIN is UNSAT.",
+      "checks": {
+        "choco": "unsupported: 32-bit signed integer range exceeds bounded Choco integer domain.",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (1.01s).",
+        "alloy": "unsupported: 32-bit signed integer range exceeds Alloy bitwidth."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-abs-intmin-bits",
+      "section": "subsection.5.1.4",
+      "model": "verification/int-overflow/abs-intmin-bits.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-abs-intmin-bits",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/verif/int_over/itoa_KR.c",
+        "https://smt.st/current_tree/verif/int_over/main.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "32-bit optional-bit two's-complement negation (~a + 1) encoding of abs(): complete enumeration across all 2^32 inputs proves 0x80000000 is the unique input whose 32-bit abs remains negative.",
+      "checks": {
+        "choco": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (1.33s).",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (1.32s).",
+        "alloy": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (2.86s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-popcount64-a-vs-b",
+      "section": "subsection.5.2.1",
+      "model": "verification/popcount/popcount64-a-vs-b-equiv.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-popcount64-a-vs-b",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/verif/popcount/files/1.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "Full 64-bit optional-bit equivalence proof of popcount64a(x) == popcount64b(x) (active assert in 1.c line 169) over all 2^64 inputs, with 0x123456789abcdef0 consistency check and 1-bit m4 mask mutation counterexample.",
+      "checks": {
+        "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (61.51s); no semantic conclusion.",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (4.23s).",
+        "alloy": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (94.37s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (61.51s); no semantic conclusion."
+      }
+    },
+    {
+      "id": "verif-popcount64-b-vs-c",
+      "section": "subsection.5.2.1",
+      "model": "verification/popcount/popcount64-b-vs-c-equiv.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-popcount64-b-vs-c",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/verif/popcount/files/1.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "Full 64-bit optional-bit equivalence proof of popcount64b(x) == popcount64c(x) ((x * 0x0101010101010101) >> 56, 1.c line 170) over all 2^64 inputs, with consistency and h01-byte-omission mutation checks.",
+      "checks": {
+        "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (61.60s); no semantic conclusion.",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (4.44s).",
+        "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (83.73s); no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (61.60s); no semantic conclusion.",
+        "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (83.73s); no semantic conclusion."
+      }
+    },
+    {
+      "id": "verif-popcount64-a-vs-table",
+      "section": "subsection.5.2.1",
+      "model": "verification/popcount/popcount64-a-vs-table-equiv.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-popcount64-a-vs-table",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/verif/popcount/files/1.c",
+        "https://smt.st/current_tree/verif/popcount/files/1.smt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Full 64-bit optional-bit equivalence proof of popcount64a(x) == popcount64_table(x) (16-nibble 4-bit LUT + binary adder tree, 1.c line 173) over all 2^64 inputs, with consistency and tbl[13] mutation checks.",
+      "checks": {
+        "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (61.38s); no semantic conclusion.",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (3.76s).",
+        "alloy": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (53.31s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (61.38s); no semantic conclusion."
+      }
+    },
+    {
+      "id": "verif-popcount16-a-vs-naive",
+      "section": "subsection.5.2.2",
+      "model": "verification/popcount/popcount16-a-vs-naive-equiv.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-popcount16-a-vs-naive",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/verif/popcount/files/1.c",
+        "https://smt.st/current_tree/verif/popcount/files/t1.smt"
+      ],
+      "status": "checked",
+      "semantic_relation": "16-bit SWAR popcount_a directly checked against Clafer cardinality #Bit (naive bit sum), with consistency and 1-bit m1 mutation checks.",
+      "checks": {
+        "choco": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (3.21s).",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (11.26s).",
+        "alloy": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (13.83s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-popcount-hakmem",
+      "section": "subsection.5.2.1",
+      "model": "verification/popcount/popcount32-hakmem-bits-equiv.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-popcount-hakmem",
+      "backends": [
+        "z3"
+      ],
+      "unsupported": {
+        "choco": "32-bit casting-out-63 arithmetic lemma uses integers up to 2^32.",
+        "alloy": "32-bit casting-out-63 arithmetic lemma uses integers up to 2^32."
+      },
+      "sources": [
+        "https://smt.st/current_tree/verif/popcount/files/1.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "HAKMEM 169 casting out 63 (1.c hakmem169_32): monolithic 12-bit end-to-end (x % 63 == #Bit) proof plus compositional full 32-bit proof (32-bit octal-digit extraction == popcount32a over all 2^32 inputs + base-64 mod-63 integer lemma) and mutation check.",
+      "checks": {
+        "choco": "unsupported: 32-bit casting-out-63 arithmetic lemma uses integers up to 2^32.",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (6.00s).",
+        "alloy": "unsupported: 32-bit casting-out-63 arithmetic lemma uses integers up to 2^32."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-popcount-kernighan-8",
+      "section": "subsection.5.2.1",
+      "model": "verification/popcount/popcount-kernighan-8-equiv.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-popcount-kernighan-8",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/verif/popcount/files/1.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "8-bit unrolled Kernighan popcount (x &= x - 1, scaled from 64-bit popcount64d_unrolled): proves 8 steps zero x and equal #Bit across all 256 words, and reproduces the p. 146 truncated-unroll experiment proving 7 steps fail uniquely on 0xFF.",
+      "checks": {
+        "choco": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (2.77s).",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (2.23s).",
+        "alloy": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (6.63s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-popcount-kernighan-temporal",
+      "section": "subsection.5.2.1",
+      "model": "verification/popcount/popcount-kernighan-temporal-equiv.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-popcount-kernighan-temporal",
+      "backends": [
+        "z3",
+        "alloy"
+      ],
+      "unsupported": {
+        "choco": "No temporal Choco backend."
+      },
+      "backend_options": {
+        "z3": [
+          "--tl",
+          "10"
+        ],
+        "alloy": [
+          "--tl",
+          "10"
+        ]
+      },
+      "sources": [
+        "https://smt.st/current_tree/verif/popcount/files/1.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "Temporal lasso (--tl 10) modeling Kernighan's while (x) { x &= x - 1; count++; } on 8-bit words: verifies consistency trace on 0b10110101 and proves both termination and count == #Init.Bit across all 256 inputs.",
+      "checks": {
+        "choco": "unsupported: No temporal Choco backend.",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (3.38s).",
+        "alloy": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (11.48s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-kmp-ok",
+      "section": "subsection.5.3.1",
+      "model": "verification/kmp/kmp-ok-equiv.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-kmp-ok",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/verif/KMP/files_1/ok.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "Bounded verification (LEN=10) of search_ok_1 vs single-read search_ok_2 over exact alphabet bisimulation {o, k, other}: consistency on 'oook' and equivalence UNSAT.",
+      "checks": {
+        "choco": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (1.25s).",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (1.19s).",
+        "alloy": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (2.37s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-kmp-eel",
+      "section": "subsection.5.3.1",
+      "model": "verification/kmp/kmp-eel-fixed-len10.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-kmp-eel",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/verif/KMP/files_1/kmp_eel2.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "Faithful kmp_eel2.c verification over exact alphabet bisimulation {e, l, other}: proves 'eeel' is the unique LEN=4 counterexample for search_eel_naive and proves search_eel_fixed == search_eel_brute UNSAT for LEN=10.",
+      "checks": {
+        "choco": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (1.86s).",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (1.85s).",
+        "alloy": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (3.60s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-kmp-cocos-stages",
+      "section": "subsection.5.3.1",
+      "model": "verification/kmp/kmp-cocos-fixed-len10.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-kmp-cocos-stages",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/verif/KMP/files_1/kmp_cocos.c",
+        "https://smt.st/current_tree/verif/KMP/1.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "All four progressive CBMC stages of kmp_cocos.c over exact alphabet bisimulation {c, o, s, other}: naive LEN=6 -> unique 'ccocos', fix1 LEN=6 UNSAT / LEN=7 -> unique 'cococos', fix2 LEN=7 UNSAT / LEN=8 -> unique 'coccocos', fixed LEN=10 UNSAT.",
+      "checks": {
+        "choco": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (5.58s).",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (4.91s).",
+        "alloy": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (9.34s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-kmp-cocos-temporal",
+      "section": "subsection.5.3.2",
+      "model": "verification/kmp/kmp-cocos-temporal-equiv.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-kmp-cocos-temporal",
+      "backends": [
+        "z3",
+        "alloy"
+      ],
+      "unsupported": {
+        "choco": "No temporal Choco backend."
+      },
+      "backend_options": {
+        "z3": [
+          "--tl",
+          "12"
+        ],
+        "alloy": [
+          "--tl",
+          "12"
+        ]
+      },
+      "sources": [
+        "https://smt.st/current_tree/verif/KMP/files_1/kmp_cocos.c",
+        "https://smt.st/current_tree/verif/KMP/files_2/kmp.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Temporal streaming DFA verification for 'cocos': compares inline xor dfa state machine against a 5-character delay window across lassos up to --tl 12 (fixed UNSAT, consistency on 'coccocos', naive counterexample at --tl 8).",
+      "checks": {
+        "choco": "unsupported: No temporal Choco backend.",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (3.42s).",
+        "alloy": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (16.88s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-bm-cat-v1",
+      "section": "subsection.5.4.1",
+      "model": "verification/boyer-moore/bm-cat-v1-equiv.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-bm-cat-v1",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/verif/boyer_moore/files/BM_cat_v1.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "Bounded verification (LEN=10, matching CBMC --unwind 9) of search_cat_BM_v1 vs search_cat_brute over exact alphabet bisimulation {c, a, t, other}: verifies 'cacat' read_ops (brute=7, v1=5) and proves equivalence UNSAT.",
+      "checks": {
+        "choco": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (2.43s).",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (2.02s).",
+        "alloy": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (8.79s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-bm-cat-v2",
+      "section": "subsection.5.4.2",
+      "model": "verification/boyer-moore/bm-cat-v2-equiv.cfr",
+      "projection": null,
+      "workload": "verification",
+      "verif_case": "verif-bm-cat-v2",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/verif/boyer_moore/files/BM_cat_v2.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "Bounded verification (LEN=10) of search_cat_BM_v2 (adding char3=='c' -> skip=2) vs search_cat_brute: verifies 'cacat' read_ops (brute=7, v2=4), proves equivalence UNSAT, and catches a buggy char3=='a' -> skip=2 mutation.",
+      "checks": {
+        "choco": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (4.11s).",
+        "z3": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (3.24s).",
+        "alloy": "Passed complete Chapter 5 verification workload (consistency, equivalence, and mutation/negative checks) on 0.6.2-dev+627ce7be (13.63s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
     }
   ]
 }

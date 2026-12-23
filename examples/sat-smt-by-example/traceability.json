@@ -1190,8 +1190,11 @@
       "title": "Signed addition",
       "pdf_page": 136,
       "printed_page": 134,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "verif-add-overflow",
+        "verif-add-overflow-mul"
+      ],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
     {
@@ -1200,8 +1203,11 @@
       "title": "Arithmetic mean",
       "pdf_page": 139,
       "printed_page": 137,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "verif-mean-overflow",
+        "verif-mean-dietz"
+      ],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
     {
@@ -1210,8 +1216,10 @@
       "title": "Allocate memory for some chunks",
       "pdf_page": 140,
       "printed_page": 138,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "verif-chunks-alloc"
+      ],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
     {
@@ -1220,8 +1228,11 @@
       "title": "abs()",
       "pdf_page": 141,
       "printed_page": 139,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "verif-abs-intmin",
+        "verif-abs-intmin-bits"
+      ],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
     {
@@ -1230,7 +1241,7 @@
       "title": "Games",
       "pdf_page": 143,
       "printed_page": 141,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
@@ -1240,7 +1251,7 @@
       "title": "Year 2038",
       "pdf_page": 143,
       "printed_page": 141,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
@@ -1250,7 +1261,7 @@
       "title": "Summary",
       "pdf_page": 143,
       "printed_page": 141,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
@@ -1260,7 +1271,7 @@
       "title": "Further work",
       "pdf_page": 143,
       "printed_page": 141,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
@@ -1270,7 +1281,7 @@
       "title": "Some discussion",
       "pdf_page": 143,
       "printed_page": 141,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
@@ -1280,7 +1291,7 @@
       "title": "Further reading",
       "pdf_page": 144,
       "printed_page": 142,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
@@ -1300,8 +1311,15 @@
       "title": "CBMC",
       "pdf_page": 144,
       "printed_page": 142,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "verif-popcount64-a-vs-b",
+        "verif-popcount64-b-vs-c",
+        "verif-popcount64-a-vs-table",
+        "verif-popcount-hakmem",
+        "verif-popcount-kernighan-8",
+        "verif-popcount-kernighan-temporal"
+      ],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
     {
@@ -1310,8 +1328,10 @@
       "title": "SMT solver",
       "pdf_page": 151,
       "printed_page": 149,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "verif-popcount16-a-vs-naive"
+      ],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
     {
@@ -1320,7 +1340,7 @@
       "title": "Files used",
       "pdf_page": 154,
       "printed_page": 152,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
@@ -1340,8 +1360,12 @@
       "title": "My homebrew algorithms formally verified using CBMC",
       "pdf_page": 154,
       "printed_page": 152,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "verif-kmp-ok",
+        "verif-kmp-eel",
+        "verif-kmp-cocos-stages"
+      ],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
     {
@@ -1350,8 +1374,10 @@
       "title": "The DFA version",
       "pdf_page": 162,
       "printed_page": 160,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "verif-kmp-cocos-temporal"
+      ],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
     {
@@ -1360,7 +1386,7 @@
       "title": "The DFA-less version",
       "pdf_page": 165,
       "printed_page": 163,
-      "status": "pending-review",
+      "status": "reviewed-pending",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
@@ -1370,7 +1396,7 @@
       "title": "A discussion at HN",
       "pdf_page": 167,
       "printed_page": 165,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
@@ -1390,8 +1416,10 @@
       "title": "Version 1",
       "pdf_page": 167,
       "printed_page": 165,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "verif-bm-cat-v1"
+      ],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
     {
@@ -1400,8 +1428,10 @@
       "title": "Version 2",
       "pdf_page": 169,
       "printed_page": 167,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "verif-bm-cat-v2"
+      ],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
     {
@@ -1410,9 +1440,13 @@
       "title": "Formal verification using CBMC",
       "pdf_page": 171,
       "printed_page": 169,
-      "status": "pending-review",
+      "status": "pilot-checked",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/verif/main.tex"
+      "source_entry": "https://smt.st/current_tree/verif/main.tex",
+      "related_encodings": [
+        "verif-bm-cat-v1",
+        "verif-bm-cat-v2"
+      ]
     },
     {
       "id": "subsection.5.4.4",
@@ -1420,7 +1454,7 @@
       "title": "But this algorithm is not finished.",
       "pdf_page": 172,
       "printed_page": 170,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
@@ -1430,7 +1464,7 @@
       "title": "Files",
       "pdf_page": 173,
       "printed_page": 171,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
@@ -1440,7 +1474,7 @@
       "title": "Discussion at Hacker News",
       "pdf_page": 173,
       "printed_page": 171,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },

@@ -71,6 +71,10 @@ modeling mistakes and resource-limited trials distinct.
 | Floor and ceiling, §4.14, pp.126–129 | [exact rounding relation](floor-ceiling/rounded.cfr), [sum](floor-ceiling/additivity.cfr), [inequality counterexample](floor-ceiling/inequality-d-counterexample.cfr), [integer parity](floor-ceiling/halves-parity.cfr) | Model mathematical floor and ceiling with exact reals and integer bounds. Distinguish the printed statements from the source programs' modular Q8.8 arithmetic and inconsistent guards. |
 | Q8.8 floor and ceiling, §4.14, pp.126–129 | [bytewise sum](fixed-point/add.cfr), [signed division](fixed-point/equation-2.cfr), [compact classifier](fixed-point/equation-3-compact.cfr), [equivalence query](fixed-point/equation-3-equivalence.cfr) | Preserve all original 16-bit inputs, wrapping arithmetic and truncation toward zero. Check derived classifiers against complete independent word arithmetic and the original native relations. |
 | XML-digit function equivalence, §4.15, pp.130–133 | [presence control flow](xml-digits/c-base.cfr), [literal SMT points](xml-digits/smt-base.cfr), [C equivalence](xml-digits/c-equivalence.cfr), [SMT mutation](xml-digits/smt-mutation.cfr) | Retain the complete C unsigned 32-bit and SMT 16-bit domains. Compare outputs and distinguish the source point equations from actual early-return reachability. Enumerate both supplied mutations separately. |
+| Integer overflow verification, §5.1, pp.134–141 | [signed add](verification/int-overflow/add-overflow-min.cfr), [add mul (PR #178)](verification/int-overflow/add-overflow-mul-min.cfr), [mean overflow](verification/int-overflow/mean-overflow-min.cfr), [Dietz 32-bit](verification/int-overflow/mean-dietz-equiv-floor.cfr), [chunks `a*1024`](verification/int-overflow/chunks-alloc-min.cfr), [`abs` Z3](verification/int-overflow/abs-intmin-z3.cfr), [`abs` bits](verification/int-overflow/abs-intmin-bits.cfr) | Minimize positive 32-bit signed addition/mean/chunk overflows, prove LLVM `__addvsi3` guard and Dietz `floor((a+b)/2)` across all `2^64` pairs (distinguishing Dietz `floor` from C/Z3 truncating `SDiv`), and prove `INT_MIN` is the unique `abs()` counterexample. |
+| Population count verification, §5.2, pp.142–152 | [64-bit `a==b`](verification/popcount/popcount64-a-vs-b-equiv.cfr), [64-bit `b==c`](verification/popcount/popcount64-b-vs-c-equiv.cfr), [64-bit `a==table`](verification/popcount/popcount64-a-vs-table-equiv.cfr), [16-bit `a==#Bit`](verification/popcount/popcount16-a-vs-naive-equiv.cfr), [HAKMEM `% 63`](verification/popcount/popcount32-hakmem-bits-equiv.cfr), [Kernighan 8-bit](verification/popcount/popcount-kernighan-8-equiv.cfr), [Kernighan temporal](verification/popcount/popcount-kernighan-temporal-equiv.cfr) | Prove full 64-bit SWAR/table equivalences over all `2^64` words, 16-bit `#Bit` equivalence across all 3 backends, monolithic 12-bit plus compositional 32-bit HAKMEM casting-out-63, and unrolled + temporal (`--tl 10`) Kernighan loops with mutation counterexamples. |
+| KMP string search verification, §5.3, pp.152–163 | [`ok`](verification/kmp/kmp-ok-equiv.cfr), [`eel`](verification/kmp/kmp-eel-fixed-len10.cfr), [`cocos` 4-stage](verification/kmp/kmp-cocos-fixed-len10.cfr), [`cocos` temporal](verification/kmp/kmp-cocos-temporal-equiv.cfr) | Exact alphabet bisimulations reproduce every CBMC counterexample (`"eeel"`, `"ccocos"`, `"cococos"`, `"coccocos"`), prove fixed `LEN=10` equivalence on all 3 backends, and verify the streaming `"cocos"` DFA temporally (`--tl 12`) on Z3 and Alloy. |
+| Boyer-Moore string search, §5.4, pp.165–170 | [`BM_cat_v1`](verification/boyer-moore/bm-cat-v1-equiv.cfr), [`BM_cat_v2`](verification/boyer-moore/bm-cat-v2-equiv.cfr) | Bounded `LEN=10` verification with exact `read_ops` tracking (`cacat`: brute=7, v1=5, v2=4), equivalence UNSAT on all 3 backends, and buggy-skip (`char3=='a' -> skip=2`) mutation counterexample. |
 | Finite regular expressions, §6.2.1–4, pp.174–181 | [color/colour](regular-expressions/color.cfr), [BSD names](regular-expressions/bsd.cfr), [Steven variants](regular-expressions/steven.cfr), [color phrases](regular-expressions/colors.cfr) | Optional and exclusive features build strings. Compare each complete language with independent enumeration and the source automaton. |
 | Balanced Gray code, §§7.1–7.2, pp.204–211 | [3-bit complete](gray-code/gray-3-all.cfr), [4-bit balanced](gray-code/gray-4-balanced.cfr), [4-bit minimax](gray-code/gray-4-optimize.cfr), [16-state temporal FSM](gray-code/gray-4-balanced-temporal.cfr), [16-state temporal let](gray-code/gray-4-balanced-temporal-let.cfr), [5-bit bitwise](gray-code/gray-5-balanced-bitwise.cfr), [5-bit values](gray-code/gray-5-balanced-values.cfr), [6-bit balanced](gray-code/gray-6-balanced.cfr) | Compare complete 3-bit cyclic Gray codes (12 starting at 0), 4-bit balanced synthesis and exact printed pp. 206–207 witness, 16-state temporal lassos (`--tl 16`), 5-bit bitwise vs integer-value encodings, and 6-bit 64-row synthesis (matching `5.txt`/`6.txt`). Minimax `<< minimize maxChanges >>` corrects the §7.2 `gray_MaxSAT.py` discrepancy. |
 | Sudoku, §8.1.1, p.212 | [fixed coordinates](sudoku/book.cfr) | The exact native-source puzzle. Check every row, column, box and clue; compare complete decoded solutions with independent backtracking. |
@@ -1554,6 +1558,52 @@ For universal identities, the simpler [presence counterexample models](quantifie
 declare optional variables and constrain the identity to be false. An empty
 solution set establishes the identity; a solution supplies a counterexample.
 This reverses the SAT interpretation of the enum-based universal constraint.
+
+**Verification (Chapter 5).** Twenty encodings verify all four families of
+Chapter 5 (`0.6.2-dev+627ce7be`: 19/20 pass on Z3 with 1 exposing PR #178,
+13/14 on Alloy, 8/12 on Choco, plus 4/4 native Z3Py/`cc` replays):
+
+- *Integer overflow (`§5.1`)*: Signed 32-bit vs 64-bit addition
+  ([`1.py`](https://smt.st/current_tree/verif/int_over/1.py)), arithmetic mean,
+  chunk allocation `a * 1024` ([`2.py`](https://smt.st/current_tree/verif/int_over/2.py)),
+  and `abs()` ([`itoa_KR.c`](https://smt.st/current_tree/verif/int_over/itoa_KR.c)).
+  Two semantic subtleties emerge from the original sources: (1) Dietz's
+  overflow-free formula `((a ^ b) >> 1) + (a & b)` equals `floor((a + b) / 2)`
+  (and 64-bit Dietz) across all `2^64` signed 32-bit pairs (proved UNSAT on Z3
+  in 3.13s and Alloy in 11.84s via 32-bit optional bits), whereas C/Z3
+  `(a + b) / 2` truncates toward zero and therefore disagrees with Dietz on
+  negative odd sums such as `(-1, -2)` (SAT counterexample) while agreeing on
+  all nonnegative pairs (UNSAT); (2) `1.py` line 45 prints `m[out32]` instead
+  of `m[out32_extended]` (yielding `+2147483648` rather than `-2147483648`).
+  Meanwhile, `verif-add-overflow-mul` (`wrap * 4294967296` with
+  `<< minimize Problem.a32 >>`) exposed a real Z3 optimization bug where
+  `ExpressionEncoder.scalar()` wrapped constant `4294967296` in
+  `(+ 0 (ite true 4294967296 0))`, causing `ParetoSearch.linear()` to disable
+  native Z3 `Optimize` and fail with `Pareto improvement limit reached`; the
+  branch-wrap encoding passes on `0.6.2-dev+627ce7be` (2.09s) and
+  [PR #178](https://github.com/gsdlab/chocosolver/pull/178) fixes the
+  multiplicative form (0.56s).
+- *Population count (`§5.2`)*: Proves full 64-bit bitwise equivalences over all
+  `2^64` inputs matching [`1.c`](https://smt.st/current_tree/verif/popcount/files/1.c):
+  `popcount64a == popcount64b` (Z3 4.23s, Alloy 94.37s),
+  `popcount64b == popcount64c` (`(x * h01) >> 56`, Z3 4.44s), and
+  `popcount64a == popcount64_table` (16-nibble LUT, Z3 3.76s, Alloy 53.31s), each
+  with consistency and 1-bit/table mutation checks; 16-bit SWAR vs `#Bit`
+  passes all 3 backends (Choco 3.21s, Z3 11.26s, Alloy 13.83s). For HAKMEM 169
+  (`% 63`, which took CBMC ~163s), Z3 proves both a monolithic 12-bit end-to-end
+  `val % 63 == #Bit` check and a compositional full 32-bit proof (32-bit octal
+  extraction == `popcount32a` over all `2^32` inputs plus the base-64 mod-63
+  arithmetic lemma) in 6.00s total. Kernighan's `x &= x - 1` is verified both as
+  an 8-bit unrolled circuit (all 3 backends, reproducing the p. 146 truncated
+  mutation failing uniquely on `0xFF`) and as a `--tl 10` temporal lasso proving
+  termination and count equality on Z3 (3.38s) and Alloy (11.48s).
+- *KMP & Boyer-Moore string search (`§§5.3–5.4`)*: Exact alphabet bisimulations
+  (matching `1.tex` p. 160) pass Choco, Z3 and Alloy across `ok.c`,
+  `kmp_eel2.c` (synthesizing unique `"eeel"`), all four CBMC stages of
+  `kmp_cocos.c` (`"ccocos"`, `"cococos"`, `"coccocos"`, and fixed `LEN=10`
+  UNSAT in 4.9–9.3s), a streaming `--tl 12` temporal `"cocos"` DFA (Z3 3.42s,
+  Alloy 16.88s), and both `BM_cat_v1.c` and `BM_cat_v2.c` (`LEN=10`, tracking
+  exact `read_ops` `7 vs 5 vs 4` on `"cacat"` plus a buggy-skip mutation).
 
 **Balanced Gray code (Chapter 7).** The native Z3 script
 [`gray.py`](https://smt.st/current_tree/gray_code/SMT/gray.py) (`§7.1`) encodes

@@ -48,6 +48,12 @@ from harness.native.synthesis_native import (
     check_logic as check_synth_logic_native,
     check_program as check_synth_program_native,
 )
+from harness.native.verification_native import (
+    check_boyer_moore as check_verif_bm_native,
+    check_int_over as check_verif_int_over_native,
+    check_kmp as check_verif_kmp_native,
+    check_popcount as check_verif_popcount_native,
+)
 import itertools
 
 from verify import ROOT, purchases, require, subset_solutions, sudoku_solutions, validate_sudoku, validate_pour_path, validate_nonogram
@@ -79,6 +85,10 @@ from harness.problems.reference_problems import (
 
 
 SOURCES = {
+    'verif-int-over': 'verif/int_over/1.py',
+    'verif-popcount': 'verif/popcount/files/1.c',
+    'verif-kmp': 'verif/KMP/files_1/kmp_cocos.c',
+    'verif-boyer-moore': 'verif/boyer_moore/files/BM_cat_v1.c',
     'synth-logic': 'synth/logic/simple_and_Apollo/logic.py',
     'synth-program': 'synth/pgm/mult/mult.py',
     'synth-dfa': 'synth/DFA/1.py',
@@ -807,6 +817,14 @@ def worker(kind, path):
         return check_ca1d_native(path)
     if kind == 'gray-code':
         return check_gray_native(path)
+    if kind == 'verif-int-over':
+        return check_verif_int_over_native(path)
+    if kind == 'verif-popcount':
+        return check_verif_popcount_native(path)
+    if kind == 'verif-kmp':
+        return check_verif_kmp_native(path)
+    if kind == 'verif-boyer-moore':
+        return check_verif_bm_native(path)
     if kind == 'synth-logic':
         return check_synth_logic_native(path)
     if kind == 'synth-program':
