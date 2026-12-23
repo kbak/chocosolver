@@ -155,7 +155,28 @@ consequences and validation outcomes.
      package manager (`test1`/`test2`/`test6`/`test_circ`), factored exact-cover
      polyomino tiling & 5-part Kangaroo packing, and 3×3/10×10 job-shop
      scheduling. Chapter 22 is now 100% covered across all eligible items.
-2. **Upstream Z3 fixes (PR #177 & PR #178):**
+   - Completed Wave 3 — remaining sections of Chapter 8 (Recreational Mathematics
+     and Puzzles, 24 encodings, 35 new `.cfr` files + native replay across 7
+     upstream puzzle scripts, `0.6.2-dev+627ce7be`): Z3 passed 21/24 (0.55–36.48s,
+     including Killer Sudoku 36.48s, 9×9×9 SAT Sudoku 2.97s, 8×16 pipe both
+     solutions 0.84s, 8-queens all 92 & exact 12 $D_4$ fundamental solutions,
+     2×2×2 `rdur` both commuting solutions, full 8-step 3×3×3 one-face cube
+     15.23s & temporal 3×3×3 cube 18.20s, 7×7 Numberlink, and 4×4/10×10 PCB SAT),
+     Choco passed 18/22 (0.52–22.88s, including Greater-Than Sudoku in 0.97s
+     where native Z3Py `Int` timed out, Killer Sudoku in 12.81s, and 10×10 PCB
+     SAT in 22.88s), and Alloy passed 15/21 (0.75–51.07s, including all 4 Zebra
+     models, 8×16 pipe, 8-queens 92 & 12 fundamental, temporal 2×2×2 `rdur` in
+     4.99s, temporal 3×3×3 in 3.02s, and full 8-step 3×3×3 in 51.07s). Exposed
+     and documented source discrepancies in `sudoku_array.smt` (`#x84=9` typo
+     producing >=2 non-Inkala solutions), `sudoku_GT.py` (duplicated `(4,0)<(5,0)`
+     and underconstrained >=2 solutions), `killer_sudoku.py` (25 cages covering
+     77/81 cells yet uniquely forced), and `missing_MK85.py` (`global n` overflow
+     on tree #2 + 8-bit wraparound target 52). `queens-fundamental-12` uncovered
+     a genuine Choco IR soundness bug in `DuplicateConstraints.removeDuplicates`
+     (fixed in PR #180); `numberlink-pcb-10x10-opt` is tracked honestly as
+     `inconclusive` (matching native Z3Py `Optimize` timeout). Chapter 8 is now
+     100% covered across all eligible items (201/201 unit tests passing).
+2. **Upstream solver fixes (PR #177, PR #178 & PR #180):**
    - [PR 177](https://github.com/gsdlab/chocosolver/pull/177)
      (`kbak:fix/z3-symmetry-breaking-tiers`, commit `6965bbe7`): 4-tier global
      lex vector keeping Z3 primitive symmetry breaking active under >16 incoming
@@ -168,11 +189,19 @@ consequences and validation outcomes.
      ground constant factors/divisors so linear programs with constant
      multiplication/division use native Z3 `Optimize` (`verif-add-overflow-mul`
      goes from `Pareto improvement limit reached` to certified optimum in 0.56s).
+   - [PR 180](https://github.com/gsdlab/chocosolver/pull/180)
+     (`kbak:fix/duplicate-constraints-converse-lte`, commit `e9def163`): fixes
+     `DuplicateConstraints.removeDuplicates` line 77 adding `converse` (`b < a`)
+     instead of `pair` (`a < b`) when reducing `b != a` together with `a <= b`
+     (discovered by `queens-fundamental-12`, which went from 1 invalid instance
+     violating `q0.column <= q7.column` to all 12 exact $D_4$ fundamental
+     solutions in 0.91s on Choco).
 3. **Next high-stress targets:**
-   - Chapters 3, 4, 5, 7, 13, 14, 15, 16, 17, 21, 22, and 23 are now covered across
-     all eligible items. Next high-value targets are Wave 3 (Chapter 8:
-     Recreational Mathematics & Puzzles), Wave 4 (Chapter 6: Regular
-     Expressions), Wave 5 (prose/basics/glossary triage Ch. 1, 2, 9, 10, 12,
+   - Chapters 3, 4, 5, 7, 8, 13, 14, 15, 16, 17, 21, 22, and 23 are now covered
+     across all eligible items. Next targets are Wave 4 (Chapter 6: Regular
+     Expressions), Wave 5 (prose/basics/glossary & single-remaining items in Ch.
+     1, 2, 9, 10, 12, 18, 24–28), and Wave 6 (remaining `reviewed-pending`,
+     Chapter 11 Social Golfer cases, and Chapter 19 `scope-review`).
      18, 24–28), and Wave 6 (remaining `reviewed-pending`, `pilot-in-progress`,
      `scope-review`, and Ch. 11 Social Golfer table cases).
 

@@ -14596,6 +14596,632 @@
         "choco": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.08s total)."
       },
       "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "sudoku-array-source",
+      "section": "subsection.8.1.2",
+      "model": "sudoku/array-source.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "sudoku-array-source",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/sudoku/2/sudoku_array.smt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Faithful profile split of sudoku_array.smt: literal #x84=9 typo admits >=2 solutions distinct from Inkala's grid, while comment-consistent #x85=9 uniquely recovers Inkala's grid.",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (3.09s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (2.69s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "alloy": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.14s total)."
+      }
+    },
+    {
+      "id": "sudoku-greater-than",
+      "section": "subsection.8.1.3",
+      "model": "sudoku/greater-than.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "sudoku-greater-than",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/sudoku/GT/sudoku_GT.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Greater Than Sudoku with zero given digits and all 48 unique box inequalities from sudoku_GT.py (lines 115 & 117 duplicate (4,0)<(5,0)); verifies source puzzle is underconstrained (>=2 distinct solutions).",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.97s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "z3": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.04s total).",
+        "alloy": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.14s total)."
+      }
+    },
+    {
+      "id": "sudoku-killer",
+      "section": "subsection.8.1.4",
+      "model": "sudoku/killer.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "sudoku-killer",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/sudoku/killer/killer_sudoku.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 25 distinct-digit sum cages from killer_sudoku.py (covering 77/81 cells; cells (2,0),(2,1),(3,0),(3,1) omitted from cages yet uniquely forced); certifies the unique Killer Sudoku solution.",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (12.81s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (36.48s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "alloy": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.16s total)."
+      }
+    },
+    {
+      "id": "sudoku-klee-bitmask",
+      "section": "subsection.8.1.5",
+      "model": "sudoku/klee-bitmask.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "sudoku-klee-bitmask",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/sudoku/KLEE/klee_sudoku_or1.c",
+        "https://smt.st/current_tree/puzzles/sudoku/KLEE/klee_sudoku_or2.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "Pure-Boolean 9-bit one-hot mask OR == 0x3FE encoding mirroring klee_sudoku_or1.c/or2.c; certifies Inkala's unique solution with zero integers.",
+      "checks": {
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (3.99s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "choco": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.10s total).",
+        "alloy": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.27s total)."
+      }
+    },
+    {
+      "id": "sudoku-sat-onehot",
+      "section": "subsection.8.1.6",
+      "model": "sudoku/sat-onehot.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "sudoku-sat-onehot",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/sudoku/SAT/sudoku_SAT.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 9x9x9 one-hot SAT encoding with popcnt=1 per digit per row/column/box mirroring sudoku_SAT.py; certifies Inkala's unique solution.",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (3.10s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (2.97s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "alloy": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.12s total)."
+      }
+    },
+    {
+      "id": "zebra-smt",
+      "section": "subsection.8.2.1",
+      "model": "zebra/smt.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "zebra-smt",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/zebra/SMT/zebra.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Direct integer house-number encoding of all 15 Zebra puzzle clues certifying the unique solution (Norwegian drinks Water in house 1, Japanese owns Zebra in house 5) plus sensitivity check relaxing clue 15.",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (1.15s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (1.15s).",
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (1.99s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "zebra-klee-guards",
+      "section": "subsection.8.2.2",
+      "model": "zebra/klee.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "zebra-klee-guards",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/zebra/KLEE/klee_zebra1.c",
+        "https://smt.st/current_tree/puzzles/zebra/KLEE/klee_zebra2.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "Guarded path-condition reachability of assert(0) mirroring klee_zebra1.c/klee_zebra2.c; certifies unique Zebra assignment reaching assertReached.",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.59s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.61s).",
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (1.01s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "zebra-cbmc-houses",
+      "section": "subsection.8.2.3",
+      "model": "zebra/cbmc-houses.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "zebra-cbmc-houses",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/zebra/CBMC/CBMC_zebra.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "Idiomatic Clafer structural House class model with xor attributes mirroring CBMC_zebra.c's 0x3E bitmask bijection; same-house clues live directly in House context.",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.59s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.61s).",
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (1.24s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "zebra-sat-onehot",
+      "section": "subsection.8.2.4",
+      "model": "zebra/sat-onehot.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "zebra-sat-onehot",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/zebra/SAT/zebra_SAT.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Pure-Boolean 5-bit one-hot encoding mirroring zebra_SAT.py with zero integers; certifies unique Zebra solution.",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.75s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.68s).",
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (1.58s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "pipe-gen-invariant",
+      "section": "subsection.8.3.1",
+      "model": "pipe/gen-4x4.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "pipe-gen-invariant",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/pipe/generator/gen_pipe_puzzle.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "4x4 pipe-generation post-remove_danglings() invariant: shared internal joints, zero border leaks, no degree-1 dangling ends (valid witness + forced degree-1 UNSAT).",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (1.09s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (1.18s).",
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (1.80s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "pipe-solve-8x16",
+      "section": "subsection.8.3.2",
+      "model": "pipe/solve-8x16.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "pipe-solve-8x16",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/pipe/solver/solve_pipe_puzzle1.py",
+        "https://smt.st/current_tree/puzzles/pipe/solver/solve_pipe_puzzle2.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 8x16 (128-cell) pipe puzzle using pure-Boolean xor tile orientations and shared-edge matching; enumerates both exact solutions matching solve_pipe_puzzle2.py.",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.94s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.84s).",
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (3.44s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "queens-one-hot",
+      "section": "subsection.8.4.1",
+      "model": "queens/one-hot.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "queens-one-hot",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/8queens/popcnt1.cnf"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 5-variable 11-clause popcnt1.cnf make_one_hot encoding equated to Clafer's native xor group; enumerates all 5 unit vectors.",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.52s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.55s).",
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.75s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "queens-sat-grid",
+      "section": "subsection.8.4.2",
+      "model": "queens/sat-grid.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "queens-sat-grid",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/8queens/8queens.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Direct 64-cell pure-Boolean SAT translation of 8queens.py (row xor + column/diagonal AtMost1) checking valid non-attacking placement.",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.84s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.76s).",
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (1.42s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "queens-bijection-92",
+      "section": "subsection.8.4.3",
+      "model": "queens/bijection-92.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "queens-bijection-92",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/8queens/8queens.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Pure-Boolean row-xor + column-coverage bijection + diagonal AtMost1 exhaustively enumerating all 92 eight-queens solutions.",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.89s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (1.14s).",
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (1.75s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "queens-fundamental-12",
+      "section": "subsection.8.4.4",
+      "model": "queens/fundamental-12.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "queens-fundamental-12",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/8queens/8queens.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Declarative dihedral-group D4 lexicographic symmetry breaking (q <=_lex g(q) for all 7 non-identity symmetries via inverse permutation p) enumerating the exact 12 fundamental solutions.",
+      "checks": {
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (1.00s).",
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (6.61s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "blocked": {
+        "choco": "Blocked on 0.6.2-dev+627ce7be by Choco IR bug in DuplicateConstraints.removeDuplicates (line 77 adds converse b < a instead of pair a < b when combining b != a with a <= b, inverting q0.column <= q7.column); fixed and verified (12/12 in 0.91s) in gsdlab/chocosolver#180."
+      }
+    },
+    {
+      "id": "rubik2-rdur-smt",
+      "section": "subsection.8.5.2",
+      "model": "rubik/pocket-rdur-4.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "rubik2-rdur-smt",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/rubik2/failed_SMT/rubik2_z3.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 24-facelet 6-color Pocket Cube with all 18 turns from rubik2_z3.py: certifies 1-turn RCW consistency, 3-turn rdur UNSAT, and exact 2 commuting 4-turn solutions (RCW,DCW,UCW,RCW) and (RCW,UCW,DCW,RCW).",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (3.85s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (3.50s).",
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (8.43s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "rubik2-rdur-sat",
+      "section": "subsection.8.6.1",
+      "model": "rubik/pocket-rdur-sat4.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "rubik2-rdur-sat",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/rubik2/SAT/solver.py",
+        "https://smt.st/current_tree/puzzles/rubik2/SAT/post_RDUR.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Pure-Boolean 3-bit facelet SAT encoding mirroring rubik2/SAT/solver.py (zero integers); exhaustively enumerates both commuting 4-turn rdur solutions.",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (2.35s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (1.46s).",
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (9.54s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "rubik2-rdur-temporal",
+      "section": "subsection.8.6.1",
+      "model": "rubik/pocket-rdur-temporal.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "rubik2-rdur-temporal",
+      "backends": [
+        "z3",
+        "alloy"
+      ],
+      "unsupported": {
+        "choco": "Choco backend does not support temporal Clafer models."
+      },
+      "sources": [
+        "https://smt.st/current_tree/puzzles/rubik2/SAT/solver.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Temporal Clafer state-machine encoding of the 2x2x2 Pocket Cube (--tl 5) solving the 4-turn rdur scramble via X-transitions.",
+      "checks": {
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (4.99s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "backend_options": {
+        "z3": [
+          "--tl",
+          "5"
+        ],
+        "alloy": [
+          "--tl",
+          "5"
+        ]
+      },
+      "resource_limited": {
+        "z3": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.11s total)."
+      }
+    },
+    {
+      "id": "rubik3-one-face",
+      "section": "section.8.7",
+      "model": "rubik/cube3-8step.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "rubik3-one-face",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/rubik3/one_face_SMT/rubik3_z3.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 54-facelet Boolean white/non-white 3x3x3 cube with all 18 moves from rubik3_z3.py: certifies 1-step UNSAT & 2-step SAT consistency plus an 8-step solution to the book's exact scramble.",
+      "checks": {
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (15.23s).",
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (51.07s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "choco": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (61.38s total)."
+      }
+    },
+    {
+      "id": "rubik3-one-face-temporal",
+      "section": "section.8.7",
+      "model": "rubik/cube3-temporal.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "rubik3-one-face-temporal",
+      "backends": [
+        "z3",
+        "alloy"
+      ],
+      "unsupported": {
+        "choco": "Choco backend does not support temporal Clafer models."
+      },
+      "sources": [
+        "https://smt.st/current_tree/puzzles/rubik3/one_face_SMT/rubik3_z3.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Temporal Clafer state-machine formulation of the 54-facelet 3x3x3 one-face cube (--tl 3) solving a 2-step scramble via X-transitions.",
+      "checks": {
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (18.20s).",
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (3.02s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "backend_options": {
+        "z3": [
+          "--tl",
+          "3"
+        ],
+        "alloy": [
+          "--tl",
+          "3"
+        ]
+      }
+    },
+    {
+      "id": "numberlink-z3-7x7",
+      "section": "subsection.8.8.1",
+      "model": "numberlink/z3-7x7.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "numberlink-z3-7x7",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/numberlink/Z3/numberlink.py",
+        "https://smt.st/current_tree/puzzles/numberlink/Z3/solution.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 7x7 5-pair Numberlink from numberlink.py (terminals degree 1, non-terminals degree 2, shared edge color equality); certifies the unique full-board solution.",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.90s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (0.77s).",
+        "alloy": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (2.10s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "numberlink-pcb-maxsat",
+      "section": "subsection.8.8.2",
+      "model": "numberlink/pcb-small-maxsat.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "numberlink-pcb-maxsat",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Alloy backend does not support maximize #EmptyCell optimization objectives."
+      },
+      "sources": [
+        "https://smt.st/current_tree/puzzles/numberlink/MaxSAT/numberlink_WBO.py",
+        "https://smt.st/current_tree/puzzles/numberlink/MaxSAT/results_SAT.txt",
+        "https://smt.st/current_tree/puzzles/numberlink/MaxSAT/results_MaxSAT.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Numberlink PCB router: proves pure-SAT degree in {0,2} permits spurious disconnected loops (empty=4) while maximize #EmptyCell eliminates loops (empty=8) on 4x4, plus checks SAT routing on the book's exact 10x10 9-pair PCB grid.",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (22.88s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (2.37s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "numberlink-pcb-10x10-opt",
+      "section": "subsection.8.8.2",
+      "model": "numberlink/pcb-10x10-maxsat.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "numberlink-pcb-10x10-opt",
+      "backends": [
+        "z3",
+        "choco"
+      ],
+      "unsupported": {
+        "alloy": "Alloy backend does not support maximize #EmptyCell optimization objectives."
+      },
+      "sources": [
+        "https://smt.st/current_tree/puzzles/numberlink/MaxSAT/numberlink_WBO.py",
+        "https://smt.st/current_tree/puzzles/numberlink/MaxSAT/results_MaxSAT.txt"
+      ],
+      "status": "inconclusive",
+      "semantic_relation": "Full 10x10 9-pair PCB router optimization maximizing #EmptyCell matching numberlink_WBO.py MaxSAT mode (optimal empty >= 21).",
+      "checks": {},
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "z3": "Z3 optimization returned inconclusive (UNKNOWN: canceled) at both 10s default (11.25s) and --timeout 55000 (57s) on 0.6.2-dev+627ce7be, matching native Z3Py Optimize timeout on the 10x10 PCB grid.",
+        "choco": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.11s total)."
+      }
+    },
+    {
+      "id": "missing-ops-mk85-7leaf",
+      "section": "section.8.18.mk85",
+      "model": "missing-operators/mk85-7leaf-mod256.cfr",
+      "projection": null,
+      "workload": "puzzles_extra",
+      "puzzles_extra_case": "missing-ops-mk85-7leaf",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/puzzles/missing_op/missing_MK85.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 8-bit unsigned modular arithmetic vs exact integer arithmetic on missing_MK85.py tree #1 (before source global-n bug overflows OPS=6): target 13 yields the exact same 4 solutions, while target 52 is UNSAT over Z yet yields 2 mod-256 wraparound solutions (-204 mod 256 = 52).",
+      "checks": {
+        "choco": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (3.69s).",
+        "z3": "Passed complete Wave 3 (Chapter 8) workload on 0.6.2-dev+627ce7be (2.56s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "unsupported": {
+        "alloy": "14-bit signed multiplication (--minint=-5040 --maxint=5040 for 7! = 5040) overflows Kodkod's default JVM stack."
+      }
     }
   ]
 }

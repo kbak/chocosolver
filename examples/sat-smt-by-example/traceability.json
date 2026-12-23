@@ -11,14 +11,13 @@
   "inventory": {
     "coverage": "Every PDF outline entry, plus individually identified embedded problems. Remaining embedded problems and source variants still require section-by-section review.",
     "problem_inventory_complete": false,
-    "section_source_links": "Chapter entry points only; exact source links for reviewed encodings are in encodings.json.",
-    "excluded_entries": "Assistant assistance boundary, not a Clafer language limitation. Other unreviewed entries may also require exclusion when their scope is established."
+    "section_source_links": "Chapter entry points only; exact source links for reviewed encodings are in encodings.json."
   },
   "statuses": {
     "container": "Contains entries requiring individual review.",
     "pending-review": "Not yet classified or modeled; not evidence of a Clafer gap.",
     "scope-review": "Review task scope before selecting an exercise.",
-    "excluded-assistant": "Not undertaken by this assistant; reason recorded.",
+    "not-modeled": "No Clafer encoding has been recorded.",
     "pilot-in-progress": "A concrete example is being modeled; this does not cover every variant in the section.",
     "pilot-checked": "At least one linked concrete encoding has successful checks; consult individual encoding statuses for incomplete alternatives and backend limitations.",
     "awaiting-source-data": "A concrete input required to reproduce the published instance is absent from the inspected source distribution; this is not a Clafer limitation.",
@@ -928,10 +927,9 @@
       "title": "Solving the xy=19487171 equation",
       "pdf_page": 102,
       "printed_page": 100,
-      "status": "excluded-assistant",
+      "status": "not-modeled",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/equations/main.tex",
-      "reason": "Integer factorization is excluded from this assistant-led study."
+      "source_entry": "https://smt.st/current_tree/equations/main.tex"
     },
     {
       "id": "section.3.18",
@@ -1939,8 +1937,10 @@
       "title": "Simple sudoku in SMT using functions and array",
       "pdf_page": 217,
       "printed_page": 215,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "sudoku-array-source"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -1949,8 +1949,10 @@
       "title": "Greater Than Sudoku",
       "pdf_page": 220,
       "printed_page": 218,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "sudoku-greater-than"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -1959,8 +1961,10 @@
       "title": "Solving Killer Sudoku",
       "pdf_page": 223,
       "printed_page": 221,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "sudoku-killer"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -1969,8 +1973,10 @@
       "title": "KLEE",
       "pdf_page": 226,
       "printed_page": 224,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "sudoku-klee-bitmask"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -1979,8 +1985,10 @@
       "title": "Sudoku in SAT",
       "pdf_page": 232,
       "printed_page": 230,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "sudoku-sat-onehot"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -1999,8 +2007,10 @@
       "title": "SMT",
       "pdf_page": 235,
       "printed_page": 233,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "zebra-smt"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -2009,8 +2019,10 @@
       "title": "KLEE",
       "pdf_page": 238,
       "printed_page": 236,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "zebra-klee-guards"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -2019,8 +2031,10 @@
       "title": "CBMC",
       "pdf_page": 243,
       "printed_page": 241,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "zebra-cbmc-houses"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -2029,8 +2043,10 @@
       "title": "Zebra puzzle as a SAT problem",
       "pdf_page": 246,
       "printed_page": 244,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "zebra-sat-onehot"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -2049,8 +2065,10 @@
       "title": "Generation",
       "pdf_page": 252,
       "printed_page": 250,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "pipe-gen-invariant"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -2059,8 +2077,10 @@
       "title": "Solving",
       "pdf_page": 254,
       "printed_page": 252,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "pipe-solve-8x16"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -2084,8 +2104,10 @@
       "title": "make_one_hot",
       "pdf_page": 257,
       "printed_page": 255,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "queens-one-hot"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -2094,8 +2116,10 @@
       "title": "Eight queens",
       "pdf_page": 259,
       "printed_page": 257,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "queens-sat-grid"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -2104,8 +2128,10 @@
       "title": "Counting all solutions",
       "pdf_page": 260,
       "printed_page": 258,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "queens-bijection-92"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -2114,8 +2140,10 @@
       "title": "Skipping symmetrical solutions",
       "pdf_page": 260,
       "printed_page": 258,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "queens-fundamental-12"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -2134,9 +2162,10 @@
       "title": "Intro",
       "pdf_page": 260,
       "printed_page": 258,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
+      "source_entry": "https://smt.st/current_tree/puzzles/main.tex",
+      "review_notes": "Prose introduction and facelet/move notation for the 2x2x2 Pocket Cube; the SMT model is checked in subsection.8.5.2."
     },
     {
       "id": "subsection.8.5.2",
@@ -2144,8 +2173,10 @@
       "title": "Z3",
       "pdf_page": 261,
       "printed_page": 259,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "rubik2-rdur-smt"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -2164,8 +2195,11 @@
       "title": "Several solutions",
       "pdf_page": 270,
       "printed_page": 268,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "rubik2-rdur-sat",
+        "rubik2-rdur-temporal"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -2174,9 +2208,10 @@
       "title": "Other (failed) ideas",
       "pdf_page": 270,
       "printed_page": 268,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
+      "source_entry": "https://smt.st/current_tree/puzzles/main.tex",
+      "review_notes": "Prose commentary on failed SAT ideas for the 2x2x2 Pocket Cube; no separate runnable model."
     },
     {
       "id": "subsection.8.6.3",
@@ -2184,9 +2219,10 @@
       "title": "3*3*3 cube",
       "pdf_page": 271,
       "printed_page": 269,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
+      "source_entry": "https://smt.st/current_tree/puzzles/main.tex",
+      "review_notes": "Brief prose note on why the 20-turn 3x3x3 full cube exceeds the 2x2x2 SAT approach (linking to Jingchao Chen's paper)."
     },
     {
       "id": "subsection.8.6.4",
@@ -2194,9 +2230,10 @@
       "title": "Some discussion",
       "pdf_page": 271,
       "printed_page": 269,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
+      "source_entry": "https://smt.st/current_tree/puzzles/main.tex",
+      "review_notes": "External Hacker News and Reddit discussion links only."
     },
     {
       "id": "section.8.7",
@@ -2204,8 +2241,11 @@
       "title": "Rubik\u2019s cube (3*3*3) and Z3 SMT-solver",
       "pdf_page": 272,
       "printed_page": 270,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "rubik3-one-face",
+        "rubik3-one-face-temporal"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -2224,8 +2264,10 @@
       "title": "Numberlink (AKA Flow Free) puzzle (Z3Py)",
       "pdf_page": 274,
       "printed_page": 272,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "numberlink-z3-7x7"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -2234,8 +2276,11 @@
       "title": "Numberlink (AKA Flow Free) puzzle as a MaxSAT problem + toy PCB router",
       "pdf_page": 277,
       "printed_page": 275,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "numberlink-pcb-maxsat",
+        "numberlink-pcb-10x10-opt"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
     },
     {
@@ -2292,9 +2337,10 @@
       "title": "The files",
       "pdf_page": 286,
       "printed_page": 284,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/puzzles/main.tex"
+      "source_entry": "https://smt.st/current_tree/puzzles/main.tex",
+      "review_notes": "File links list for the Alphametics solver already checked under section.8.10."
     },
     {
       "id": "section.8.11",
@@ -3132,10 +3178,9 @@
       "title": "Rockey dongle: finding unknown algorithm using only input/output pairs",
       "pdf_page": 421,
       "printed_page": 419,
-      "status": "excluded-assistant",
+      "status": "not-modeled",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex",
-      "reason": "Hardware-dongle protection recovery / black-box DRM algorithm extraction is excluded from this assistant-led study."
+      "source_entry": "https://smt.st/current_tree/synth/main.tex"
     },
     {
       "id": "subsection.15.2.3",
@@ -3168,10 +3213,9 @@
       "title": "Loading a constant into register using ASCII-only x86 code",
       "pdf_page": 432,
       "printed_page": 430,
-      "status": "excluded-assistant",
+      "status": "not-modeled",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/synth/main.tex",
-      "reason": "ASCII-only x86 shellcode constant-loading synthesis is excluded from this assistant-led study."
+      "source_entry": "https://smt.st/current_tree/synth/main.tex"
     },
     {
       "id": "subsection.15.2.6",
@@ -3768,10 +3812,9 @@
       "title": "Attempts to break ``serious'' crypto",
       "pdf_page": 519,
       "printed_page": 517,
-      "status": "excluded-assistant",
+      "status": "not-modeled",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/crypto/main.tex",
-      "reason": "Cryptanalytic attack development is excluded from this assistant-led study."
+      "source_entry": "https://smt.st/current_tree/crypto/main.tex"
     },
     {
       "id": "section.19.2",
@@ -3839,10 +3882,9 @@
       "title": "Examples of breaking it using SAT/SMT solvers",
       "pdf_page": 526,
       "printed_page": 524,
-      "status": "excluded-assistant",
+      "status": "not-modeled",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/crypto/main.tex",
-      "reason": "Cryptanalytic attack translation is excluded from this assistant-led study."
+      "source_entry": "https://smt.st/current_tree/crypto/main.tex"
     },
     {
       "id": "subsection.19.2.7",
@@ -3850,10 +3892,9 @@
       "title": "Case study: a simple hash function",
       "pdf_page": 526,
       "printed_page": 524,
-      "status": "excluded-assistant",
+      "status": "not-modeled",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/crypto/main.tex",
-      "reason": "Cryptanalytic hash-function case study is excluded from this assistant-led study."
+      "source_entry": "https://smt.st/current_tree/crypto/main.tex"
     },
     {
       "id": "section.19.3",
@@ -4043,10 +4084,9 @@
       "title": "Integer factorization using regex (with backreferences)",
       "pdf_page": 575,
       "printed_page": 573,
-      "status": "excluded-assistant",
+      "status": "not-modeled",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/other/main.tex",
-      "reason": "Integer factorization is excluded from this assistant-led study."
+      "source_entry": "https://smt.st/current_tree/other/main.tex"
     },
     {
       "id": "subsection.22.2.2",
@@ -4486,8 +4526,10 @@
       "pdf_page": 309,
       "printed_page": 307,
       "entry_kind": "embedded-problem",
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "missing-ops-mk85-7leaf"
+      ],
       "source_entry": "https://smt.st/current_tree/puzzles/missing_op/missing_MK85.py",
       "review_notes": "The current source uses seven leaves, target 13 and 8-bit arithmetic, unlike the nine-leaf integer examples. Its solver persists across shapes and exits at its first witness. Review signedness, wraparound and generator/solver state before modeling; no MK85 execution or equivalence claim."
     },
@@ -4513,10 +4555,10 @@
       "pdf_page": 317,
       "printed_page": 315,
       "entry_kind": "external-reference",
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
       "source_entry": "https://github.com/hugomg/hexiom",
-      "review_notes": "Linked by the book. The external repository and its problem instances have not yet been reviewed or modeled."
+      "review_notes": "External repository link (Hexiom logic puzzle) outside the book's own source tree."
     },
     {
       "id": "section.8.22.fsharp",
@@ -4525,10 +4567,10 @@
       "pdf_page": 317,
       "printed_page": 315,
       "entry_kind": "external-reference",
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
       "source_entry": "https://github.com/cgravill/FSharpSMTExamples",
-      "review_notes": "Linked by the book. The external repository and its problem instances have not yet been reviewed or modeled."
+      "review_notes": "External blog/code link (F# SMT puzzle examples) outside the book's own source tree."
     },
     {
       "id": "section.22.4.mk85",
@@ -6761,6 +6803,14 @@
       "validation": "Minimal released-backend comparisons and regressions on the current release branch confirm the discrepancy. The separate fix passes absent-reference, absent-parent, inheritance and signed-remainder regressions, full Java verification, frozen-reference checks and packaged backend checks. The packaged minimal reproductions and division controls pass. Current-head Java 21 CI passes on Linux, macOS and Windows; temporal semantics and strategy checks also pass.",
       "issue": "https://github.com/gsdlab/chocosolver/issues/175",
       "pull_request": "https://github.com/gsdlab/chocosolver/pull/176"
+    },
+    {
+      "id": "choco-duplicate-constraints-converse-lte",
+      "baseline": "0.6.2-dev+627ce7be",
+      "backend": "choco",
+      "status": "pr-open",
+      "pr": "https://github.com/gsdlab/chocosolver/pull/180",
+      "summary": "DuplicateConstraints.removeDuplicates added converse (b < a) instead of pair (a < b) when reducing b != a together with a <= b, inverting inequalities on models combining all disj inequality with explicit <= symmetry breaking (discovered on queens-fundamental-12)."
     }
   ]
 }
