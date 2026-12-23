@@ -1707,14 +1707,61 @@
       "source_entry": "https://smt.st/current_tree/gray_code/main.tex"
     },
     {
+      "id": "problem.7.1.balanced-4",
+      "parent": "section.7.1",
+      "title": "Balanced 4-bit Gray code (and 3-bit complete baseline)",
+      "pdf_page": 208,
+      "printed_page": 206,
+      "status": "pilot-checked",
+      "encodings": [
+        "gray-3-all",
+        "gray-4-balanced",
+        "gray-4-balanced-temporal",
+        "gray-4-balanced-temporal-let"
+      ],
+      "source_entry": "https://smt.st/current_tree/gray_code/SMT/gray.py",
+      "notes": "Complete 3-bit cyclic Gray code enumeration (12 codes starting at 0), 4-bit balanced Gray code (CHANGES_MAX=4) with exact pp. 206-207 printed table witness, and two 16-state temporal lasso encodings (--tl 16).",
+      "entry_kind": "embedded-problem"
+    },
+    {
+      "id": "problem.7.1.balanced-5",
+      "parent": "section.7.1",
+      "title": "Balanced 5-bit Gray code (BITS=5, CHANGES_MAX=8)",
+      "pdf_page": 209,
+      "printed_page": 207,
+      "status": "pilot-checked",
+      "encodings": [
+        "gray-5-balanced-bitwise",
+        "gray-5-balanced-values"
+      ],
+      "source_entry": "https://smt.st/current_tree/gray_code/SMT/gray.py",
+      "notes": "Default gray.py instance and published 5.txt table (counts [8, 2, 8, 6, 8]); modeled both as pure-Boolean bitwise distinctness and as integer-value all-disjoint.",
+      "entry_kind": "embedded-problem"
+    },
+    {
+      "id": "problem.7.1.balanced-6",
+      "parent": "section.7.1",
+      "title": "Balanced 6-bit Gray code (BITS=6, CHANGES_MAX=12)",
+      "pdf_page": 209,
+      "printed_page": 207,
+      "status": "pilot-checked",
+      "encodings": [
+        "gray-6-balanced"
+      ],
+      "source_entry": "https://smt.st/current_tree/gray_code/SMT/6.txt",
+      "notes": "64-row 6-bit balanced Gray code (CHANGES_MAX=12, optimal since 6*10=60<64 and cyclic per-bit transition counts are even), with exact published 6.txt witness validation.",
+      "entry_kind": "embedded-problem"
+    },
+    {
       "id": "subsection.7.1.1",
       "parent": "section.7.1",
       "title": "Duke Nukem 3D from 1990s",
       "pdf_page": 209,
       "printed_page": 207,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/gray_code/main.tex"
+      "source_entry": "https://smt.st/current_tree/gray_code/main.tex",
+      "notes": "Historical Duke Nukem 3D four-button puzzle applying a 4-bit Gray code; no separate solver source file."
     },
     {
       "id": "subsection.7.1.2",
@@ -1722,9 +1769,10 @@
       "title": "Towers of Hanoi",
       "pdf_page": 210,
       "printed_page": 208,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/gray_code/main.tex"
+      "source_entry": "https://smt.st/current_tree/gray_code/main.tex",
+      "notes": "Brief note connecting n-bit standard Gray code transitions to Towers of Hanoi; no separate solver source file."
     },
     {
       "id": "section.7.2",
@@ -1732,9 +1780,12 @@
       "title": "Gray code in MaxSAT",
       "pdf_page": 210,
       "printed_page": 208,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/gray_code/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "gray-4-optimize"
+      ],
+      "source_entry": "https://smt.st/current_tree/gray_code/main.tex",
+      "notes": "gray_code/MaxSAT/gray_MaxSAT.py puts EQ(ch, XOR) inside a soft clause against False without binding ch hard, making penalty 0 trivially achievable for every Gray code; furthermore, total transitions across all columns are invariant (2^n) for every cyclic Gray code, so balancing requires minimizing the maximum per-bit count (minimax)."
     },
     {
       "id": "section.7.3",
@@ -1742,9 +1793,10 @@
       "title": "Further reading",
       "pdf_page": 213,
       "printed_page": 211,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/gray_code/main.tex"
+      "source_entry": "https://smt.st/current_tree/gray_code/main.tex",
+      "notes": "Bibliography references (Gardner, Knuth TAOCP 7.2.1.1, Arndt)."
     },
     {
       "id": "chapter.8",

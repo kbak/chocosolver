@@ -10922,6 +10922,245 @@
         "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (0.74s).",
         "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.79s)."
       }
+    },
+    {
+      "id": "gray-3-all",
+      "section": "problem.7.1.balanced-4",
+      "model": "gray-code/gray-3-all.cfr",
+      "projection": null,
+      "workload": "gray-code",
+      "gray_case": "gray-3-all",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/gray_code/SMT/gray.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Complete 3-bit cyclic Gray code starting at 000 (12 codes) with negative <=2 balance impossibility check.",
+      "checks": {
+        "choco": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (1.38s).",
+        "z3": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (1.30s).",
+        "alloy": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (6.68s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "gray-4-balanced",
+      "section": "problem.7.1.balanced-4",
+      "model": "gray-code/gray-4-balanced.cfr",
+      "projection": null,
+      "workload": "gray-code",
+      "gray_case": "gray-4-balanced",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/gray_code/SMT/gray.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Pure-Boolean bitwise 4-bit balanced Gray code (CHANGES_MAX=4) matching gray.py, with exact printed pp. 206-207 table witness and impossible col0<=2 check.",
+      "checks": {
+        "choco": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (4.12s).",
+        "z3": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (3.45s).",
+        "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (64.77s); no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (64.77s); no semantic conclusion."
+      }
+    },
+    {
+      "id": "gray-4-optimize",
+      "section": "section.7.2",
+      "model": "gray-code/gray-4-optimize.cfr",
+      "projection": null,
+      "workload": "gray-code",
+      "gray_case": "gray-4-optimize",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "No objective optimization in Alloy backend"
+      },
+      "sources": [
+        "https://smt.st/current_tree/gray_code/MaxSAT/gray_MaxSAT.py",
+        "https://smt.st/current_tree/gray_code/SMT/gray.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Minimax optimization (<< minimize maxChanges >>) for 4-bit Gray code starting at 000, correcting the \u00a77.2 gray_MaxSAT.py discrepancy (total transitions are invariant 2^n and soft EQ(ch,XOR)=False leaves ch unconstrained).",
+      "checks": {
+        "choco": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (2.57s).",
+        "z3": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (2.92s).",
+        "alloy": "unsupported: No objective optimization in Alloy backend"
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "gray-4-balanced-temporal",
+      "section": "problem.7.1.balanced-4",
+      "model": "gray-code/gray-4-balanced-temporal.cfr",
+      "projection": null,
+      "workload": "gray-code",
+      "gray_case": "gray-4-balanced-temporal",
+      "backends": [
+        "z3",
+        "alloy"
+      ],
+      "unsupported": {
+        "choco": "No temporal Choco backend"
+      },
+      "backend_options": {
+        "z3": [
+          "--tl",
+          "16"
+        ],
+        "alloy": [
+          "--tl",
+          "16"
+        ]
+      },
+      "sources": [
+        "https://smt.st/current_tree/gray_code/SMT/gray.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "16-state temporal lasso (--tl 16) with cyclic xor tick, final reg, hierarchical abstract xor Counter per-bit state machines, and initially (F(...)) all-word reachability; checks synthesis, printed pp. 206-207 trace, and consecutive-duplicate rejection.",
+      "checks": {
+        "choco": "unsupported: No temporal Choco backend",
+        "z3": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (17.48s).",
+        "alloy": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (84.68s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "gray-4-balanced-temporal-let",
+      "section": "problem.7.1.balanced-4",
+      "model": "gray-code/gray-4-balanced-temporal-let.cfr",
+      "projection": null,
+      "workload": "gray-code",
+      "gray_case": "gray-4-balanced-temporal-let",
+      "backends": [
+        "z3",
+        "alloy"
+      ],
+      "unsupported": {
+        "choco": "No temporal Choco backend"
+      },
+      "backend_options": {
+        "z3": [
+          "--tl",
+          "16"
+        ],
+        "alloy": [
+          "--tl",
+          "16"
+        ]
+      },
+      "sources": [
+        "https://smt.st/current_tree/gray_code/SMT/gray.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "16-state temporal lasso (--tl 16) alternative using let-captured integer change counters (let nxt = c.dref + (if ch then 1 else 0) in X (c = nxt)) starting at 000.",
+      "checks": {
+        "choco": "unsupported: No temporal Choco backend",
+        "z3": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (8.43s).",
+        "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (111.12s); no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (111.12s); no semantic conclusion."
+      }
+    },
+    {
+      "id": "gray-5-balanced-bitwise",
+      "section": "problem.7.1.balanced-5",
+      "model": "gray-code/gray-5-balanced-bitwise.cfr",
+      "projection": null,
+      "workload": "gray-code",
+      "gray_case": "gray-5-balanced-bitwise",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/gray_code/SMT/gray.py",
+        "https://smt.st/current_tree/gray_code/SMT/5.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Pure-Boolean bitwise 5-bit balanced Gray code (BITS=5, CHANGES_MAX=8) faithful to gray.py, with published 5.txt witness validation and impossible zero-change column check.",
+      "checks": {
+        "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.10s); no semantic conclusion.",
+        "z3": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (5.72s).",
+        "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (80.02s); no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.10s); no semantic conclusion.",
+        "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (80.02s); no semantic conclusion."
+      }
+    },
+    {
+      "id": "gray-5-balanced-values",
+      "section": "problem.7.1.balanced-5",
+      "model": "gray-code/gray-5-balanced-values.cfr",
+      "projection": null,
+      "workload": "gray-code",
+      "gray_case": "gray-5-balanced-values",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/gray_code/SMT/gray.py",
+        "https://smt.st/current_tree/gray_code/SMT/5.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Integer-value alternative (all disj a; b : Row | a.val != b.val) for 5-bit balanced Gray code (BITS=5, CHANGES_MAX=8), contrasting CP integer propagation against SAT/SMT bitwise distinctness.",
+      "checks": {
+        "choco": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (11.85s).",
+        "z3": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (22.89s).",
+        "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.11s); no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.11s); no semantic conclusion."
+      }
+    },
+    {
+      "id": "gray-6-balanced",
+      "section": "problem.7.1.balanced-6",
+      "model": "gray-code/gray-6-balanced.cfr",
+      "projection": null,
+      "workload": "gray-code",
+      "gray_case": "gray-6-balanced",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/gray_code/SMT/gray.py",
+        "https://smt.st/current_tree/gray_code/SMT/6.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Pure-Boolean bitwise 6-bit balanced Gray code (BITS=6, CHANGES_MAX=12, 64 rows, 2016 pairwise clauses) faithful to gray.py, with published 6.txt witness validation and impossible zero-change column check.",
+      "checks": {
+        "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.15s); no semantic conclusion.",
+        "z3": "Passed complete Chapter 7 workload and negative/published checks on 0.6.2-dev+627ce7be (54.94s).",
+        "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.12s); no semantic conclusion."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "choco": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.15s); no semantic conclusion.",
+        "alloy": "Exceeded 60-second process limit on 0.6.2-dev+627ce7be (60.12s); no semantic conclusion."
+      }
     }
   ]
 }

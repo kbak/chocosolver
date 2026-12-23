@@ -72,6 +72,7 @@ modeling mistakes and resource-limited trials distinct.
 | Q8.8 floor and ceiling, §4.14, pp.126–129 | [bytewise sum](fixed-point/add.cfr), [signed division](fixed-point/equation-2.cfr), [compact classifier](fixed-point/equation-3-compact.cfr), [equivalence query](fixed-point/equation-3-equivalence.cfr) | Preserve all original 16-bit inputs, wrapping arithmetic and truncation toward zero. Check derived classifiers against complete independent word arithmetic and the original native relations. |
 | XML-digit function equivalence, §4.15, pp.130–133 | [presence control flow](xml-digits/c-base.cfr), [literal SMT points](xml-digits/smt-base.cfr), [C equivalence](xml-digits/c-equivalence.cfr), [SMT mutation](xml-digits/smt-mutation.cfr) | Retain the complete C unsigned 32-bit and SMT 16-bit domains. Compare outputs and distinguish the source point equations from actual early-return reachability. Enumerate both supplied mutations separately. |
 | Finite regular expressions, §6.2.1–4, pp.174–181 | [color/colour](regular-expressions/color.cfr), [BSD names](regular-expressions/bsd.cfr), [Steven variants](regular-expressions/steven.cfr), [color phrases](regular-expressions/colors.cfr) | Optional and exclusive features build strings. Compare each complete language with independent enumeration and the source automaton. |
+| Balanced Gray code, §§7.1–7.2, pp.204–211 | [3-bit complete](gray-code/gray-3-all.cfr), [4-bit balanced](gray-code/gray-4-balanced.cfr), [4-bit minimax](gray-code/gray-4-optimize.cfr), [16-state temporal FSM](gray-code/gray-4-balanced-temporal.cfr), [16-state temporal let](gray-code/gray-4-balanced-temporal-let.cfr), [5-bit bitwise](gray-code/gray-5-balanced-bitwise.cfr), [5-bit values](gray-code/gray-5-balanced-values.cfr), [6-bit balanced](gray-code/gray-6-balanced.cfr) | Compare complete 3-bit cyclic Gray codes (12 starting at 0), 4-bit balanced synthesis and exact printed pp. 206–207 witness, 16-state temporal lassos (`--tl 16`), 5-bit bitwise vs integer-value encodings, and 6-bit 64-row synthesis (matching `5.txt`/`6.txt`). Minimax `<< minimize maxChanges >>` corrects the §7.2 `gray_MaxSAT.py` discrepancy. |
 | Sudoku, §8.1.1, p.212 | [fixed coordinates](sudoku/book.cfr) | The exact native-source puzzle. Check every row, column, box and clue; compare complete decoded solutions with independent backtracking. |
 | Eight queens, §8.4, p.255 | [fixed rows](queens/book.cfr) | Compare all 92 boards with independent permutation search and the source CNF; account for the 12 symmetry classes. |
 | Two-pan weighing, §8.9, pp.277–279 | [three weights](weighing/three.cfr), [object on the left](weighing/object-left.cfr), [four weights](weighing/four.cfr) | Distinct weight references on disjoint pans. Compare complete arrangements, mirror pairs and the masses they can weigh. |
@@ -1549,6 +1550,34 @@ For universal identities, the simpler [presence counterexample models](quantifie
 declare optional variables and constrain the identity to be false. An empty
 solution set establishes the identity; a solution supplies a counterexample.
 This reverses the SAT interpretation of the enum-based universal constraint.
+
+**Balanced Gray code (Chapter 7).** The native Z3 script
+[`gray.py`](https://smt.st/current_tree/gray_code/SMT/gray.py) (`§7.1`) encodes
+`2^n` rows and their cyclic XOR transition flags in pure Boolean logic, solving
+`BITS=5, CHANGES_MAX=8` in ~0.42s. In Clafer, this exposes a sharp solver
+contrast: encoding row distinctness directly as bitwise XOR disjunctions
+([`gray-5-balanced-bitwise.cfr`](gray-code/gray-5-balanced-bitwise.cfr)) keeps
+Z3 in CDCL/SAT reasoning (5.72s for synthesis, exact `5.txt` validation, and two
+negative checks; [`gray-6-balanced.cfr`](gray-code/gray-6-balanced.cfr) solves
+all 64 rows and validates `6.txt` on Z3 in 54.94s), whereas encoding distinctness
+via integer values (`all disj a; b : Row | a.val != b.val`,
+[`gray-5-balanced-values.cfr`](gray-code/gray-5-balanced-values.cfr)) enables
+Choco's integer CP propagation (11.85s, alongside Z3 at 22.89s). Two 16-state
+temporal lasso models (`--tl 16`, cyclic `xor tick` forcing `loop = 0`, and
+`initially (F(...))` visiting all 16 words) demonstrate both pure finite-state
+hierarchical per-bit counters
+([`gray-4-balanced-temporal.cfr`](gray-code/gray-4-balanced-temporal.cfr),
+passing both Z3 at 17.48s and Alloy at 84.68s) and `let`-captured integer
+counters ([`gray-4-balanced-temporal-let.cfr`](gray-code/gray-4-balanced-temporal-let.cfr),
+Z3 8.43s); using inline `xor c0..c3` rather than a shared `abstract xor Counter`
+avoids scope-4 state identity replacement across frames. For `§7.2`,
+[`gray_MaxSAT.py`](https://smt.st/current_tree/gray_code/MaxSAT/gray_MaxSAT.py)
+places `EQ(ch, XOR)` inside a soft clause against `False` with `ch` otherwise
+unconstrained (so penalty 0 is trivially achieved for every Gray code), and the
+sum of all transitions is invariant (`2^n`) across every cyclic Gray code;
+[`gray-4-optimize.cfr`](gray-code/gray-4-optimize.cfr) models the intended
+minimax objective (`<< minimize maxChanges >>`, proving optimum `4` on Choco and
+Z3 in ~2.6–2.9s).
 
 **Cellular automata (Chapter 21).** In Conway's Game of Life (`§21.1`), each
 cell is an optional feature (`c0 ?`, ...); neighbor counts use cardinality over

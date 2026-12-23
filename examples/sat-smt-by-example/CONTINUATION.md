@@ -55,20 +55,37 @@ consequences and validation outcomes.
      encodings against `0.6.2-dev+627ce7be`: 11 now pass cleanly and 7 compile
      cleanly and hit solver resource limits (0 `blocked-implementation`, 0
      `in-progress`, 0 `checked-on-patch` remaining on `0.6.2-dev+627ce7be`).
-2. **Active bottleneck investigation (Z3 `SymmetryBreaking`):**
-   - Diagnosed why Z3 timed out on LZSS (while Choco passes in seconds):
-     `SymmetryBreaking.java` skips `byte` completely when incoming
-     `renamedReferences > 16` (43 in LZSS) and emits disjunctive lex chains
-     including incoming object-reference ITEs for `token`. Prototyping a
-     4-tier global prefix vector with conjunctive `prefixEq => a <= b` bounds
-     already cuts `lzss-table-15-wit` on Z3 from >60s timeout to ~8.8s. Follow
-     up for a separate regression-tested PR if benchmarked clean across the suite.
+   - Completed Chapter 21 (Cellular Automata, 17 encodings, 45/45 backend checks
+     passing on `0.6.2-dev+627ce7be` plus native GoL/1D CA replay): Game of Life
+     predecessors (static & temporal), 9×11 Steven Eker Garden of Eden UNSAT
+     (source zero-border & unconstrained 11×13 infinite ring), still lifes (3×3,
+     4×4, 4×4 & 5×5 max density), and 1D CA static & cyclic-tick `--tl 3`
+     temporal lassos preserving the `rules = rules[::-1]` bit-reversal discrepancy.
+   - Completed Chapter 7 (Balanced Gray Code, 8 encodings + native replay,
+     `0.6.2-dev+627ce7be`): complete 3-bit enumeration (12 codes), 4-bit balanced
+     with exact pp. 206–207 witness, 4-bit minimax optimization correcting the
+     §7.2 `gray_MaxSAT.py` discrepancy, two 16-state `--tl 16` temporal lasso
+     models (FSM counters passing Z3 & Alloy; `let` integer counters passing Z3),
+     5-bit bitwise (Z3 5.72s) vs integer-value (Choco 11.85s, Z3 22.89s), and
+     6-bit 64-row balanced Gray code (Z3 54.94s, validating `6.txt`).
+2. **Active upstream Z3 fix (`SymmetryBreaking.java`):**
+   - Diagnosed why Z3 timed out on LZSS (and any model with >16 incoming
+     references to a multi-sibling indexed clafer): `SymmetryBreaking.java`
+     skipped all symmetry breaking when `renamedReferences > 16` and emitted
+     disjunctive lex chains putting optional flags before primitive keys.
+   - Implemented a sound 4-tier global lex vector with Tier-3 truncation,
+     involution half-reduction, mandatory-child `ITE` elimination, and
+     conjunctive Plaisted-Greenbaum prefix-equality chaining in an isolated
+     `release-0-6-2` worktree: drops `B8` with 20 incoming refs from >15s
+     timeout to 0.60s and drops `lzss-table-15-wit`, `lzss-ring-15-wit`, and
+     `lzss-table-16-wit` from >60s timeout to 10.9–18.8s with zero regression on
+     MOLS witnesses.
 3. **Next high-stress chapters:**
    - Continue section-by-section into unstarted chapters that push Clafer's
-     temporal, quantifier, bit-level and optimization limits (e.g., Ch. 21
-     Cellular Automata — Game of Life + 1D CA temporal/static, Ch. 7 Balanced
-     Gray Code, Ch. 15 Synthesis, Ch. 5 Verification, Ch. 13 CRC), while
-     retaining pending entries for out-of-profile source behavior.
+     temporal, quantifier, bit-level and optimization limits (Ch. 15 Synthesis —
+     logic circuits, DFA synthesis, degree-sequence non-isomorphic graph
+     realization, program sketching; Ch. 5 Verification; Ch. 13 CRC; Ch. 16–17),
+     while retaining pending entries for out-of-profile source behavior.
 
 The completed recent batches include Base64 inverse decoding, UNIX calendar
 conversion and the source calculator's bounded binary language. Consult the

@@ -35,6 +35,7 @@ from harness.problems.calculator import check_case as check_calculator_case
 from harness.problems.lzss import check_case as check_lzss_case
 from harness.problems.strtodx import check_case as check_strtodx_case
 from harness.problems.cellular_automata import check_case as check_ca_case
+from harness.problems.gray_code import check_case as check_gray_case
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from harness.problems.reference_problems import (
@@ -89,6 +90,7 @@ WORKLOAD_CHECKERS = {
     'lzss': check_lzss_case,
     'strtodx': check_strtodx_case,
     'cellular-automata': check_ca_case,
+    'gray-code': check_gray_case,
 }
 
 
