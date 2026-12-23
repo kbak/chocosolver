@@ -1489,8 +1489,11 @@
       "title": "The DFA-less version",
       "pdf_page": 165,
       "printed_page": 163,
-      "status": "reviewed-pending",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "verif-kmp-restarts",
+        "verif-kmp-restarts-temporal"
+      ],
       "source_entry": "https://smt.st/current_tree/verif/main.tex"
     },
     {
@@ -3279,8 +3282,11 @@
       "title": "TAOCP 7.1.3 Exercise 203, MMIX MOR instruction and program synthesis by sketching",
       "pdf_page": 430,
       "printed_page": 428,
-      "status": "reviewed-pending",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "synth-mmix-mor-64bit",
+        "synth-mmix-mor-sketch"
+      ],
       "source_entry": "https://smt.st/current_tree/synth/main.tex",
       "notes": "TAOCP 7.1.3 Ex 203 MMIX MOR 64-bit bit-matrix sketching (five 64-bit constants across 256 byte inputs); source reviewed, modeling deferred as a 320-bit stress benchmark."
     },
@@ -3870,9 +3876,10 @@
       "title": "(Amateur) cryptography",
       "pdf_page": 519,
       "printed_page": 517,
-      "status": "scope-review",
+      "status": "container",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/crypto/main.tex"
+      "source_entry": "https://smt.st/current_tree/crypto/main.tex",
+      "review_notes": "Container for Chapter 19 cryptography discussion and exclusions."
     },
     {
       "id": "section.19.1",
@@ -3880,9 +3887,10 @@
       "title": "Professional cryptography",
       "pdf_page": 519,
       "printed_page": 517,
-      "status": "scope-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/crypto/main.tex"
+      "source_entry": "https://smt.st/current_tree/crypto/main.tex",
+      "review_notes": "Prose/observation on exponential symbolic-expression blowup in multi-round XXTEA and algebraic-attack bibliography; no separate modeling instance."
     },
     {
       "id": "subsection.19.1.1",
@@ -3900,9 +3908,10 @@
       "title": "Amateur cryptography",
       "pdf_page": 520,
       "printed_page": 518,
-      "status": "scope-review",
+      "status": "container",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/crypto/main.tex"
+      "source_entry": "https://smt.st/current_tree/crypto/main.tex",
+      "review_notes": "Container for amateur cryptography subsections 19.2.1-19.2.5."
     },
     {
       "id": "subsection.19.2.1",
@@ -3910,9 +3919,10 @@
       "title": "Avalanche effect",
       "pdf_page": 523,
       "printed_page": 521,
-      "status": "scope-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/crypto/main.tex"
+      "source_entry": "https://smt.st/current_tree/crypto/main.tex",
+      "review_notes": "Educational Mathematica SHA-256 avalanche-effect bit-count demonstration; no SAT/SMT modeling problem."
     },
     {
       "id": "subsection.19.2.2",
@@ -3920,9 +3930,10 @@
       "title": "Bugs",
       "pdf_page": 524,
       "printed_page": 522,
-      "status": "scope-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/crypto/main.tex"
+      "source_entry": "https://smt.st/current_tree/crypto/main.tex",
+      "review_notes": "Prose observations on implementation bugs in amateur cryptography."
     },
     {
       "id": "subsection.19.2.3",
@@ -3930,9 +3941,10 @@
       "title": "XOR ciphers",
       "pdf_page": 524,
       "printed_page": 522,
-      "status": "scope-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/crypto/main.tex"
+      "source_entry": "https://smt.st/current_tree/crypto/main.tex",
+      "review_notes": "Prose observation on simple linear/XOR obfuscation loops."
     },
     {
       "id": "subsection.19.2.4",
@@ -3940,9 +3952,10 @@
       "title": "Other features",
       "pdf_page": 524,
       "printed_page": 522,
-      "status": "scope-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/crypto/main.tex"
+      "source_entry": "https://smt.st/current_tree/crypto/main.tex",
+      "review_notes": "Brief prose note on low entropy in amateur ciphers."
     },
     {
       "id": "subsection.19.2.5",
@@ -3950,9 +3963,11 @@
       "title": "Examples of amateur cryptography",
       "pdf_page": 525,
       "printed_page": 523,
-      "status": "scope-review",
+      "status": "not-modeled",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/crypto/main.tex"
+      "source_entry": "https://smt.st/current_tree/crypto/main.tex",
+      "review_notes": "License-key / serial-number / FLEXlm / PegasusMail keygenning and cipher-breaking examples; excluded as license-key cracking outside assistant scope.",
+      "exclusion_reason": "excluded-assistant"
     },
     {
       "id": "subsection.19.2.6",
@@ -3980,9 +3995,10 @@
       "title": "Swapping encryption and decryption procedures",
       "pdf_page": 536,
       "printed_page": 534,
-      "status": "scope-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/crypto/main.tex"
+      "source_entry": "https://smt.st/current_tree/crypto/main.tex",
+      "review_notes": "Short PyCrypto AES snippet illustrating symmetric encrypt/decrypt bijection symmetry; no SAT/SMT problem."
     },
     {
       "id": "chapter.20",
@@ -6778,8 +6794,10 @@
       "title": "20x20 non-empty-row/column and chunk-dense still lifes (SL2.py, SL3.py)",
       "pdf_page": 548,
       "printed_page": 546,
-      "status": "reviewed-pending",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "ca-gol-still-20x20"
+      ],
       "source_entry": "https://smt.st/current_tree/CA/GoL/SL2.py",
       "review_notes": "Source scripts identified (SL2.py non-empty rows/cols, SL3.py chunk density, larger commented SL_MaxSAT dimensions); Clafer models remain pending."
     },
@@ -6837,8 +6855,10 @@
       "title": "Other 1D CA rules, unwrapped boundaries and periods in 1D_CA.py",
       "pdf_page": 557,
       "printed_page": 555,
-      "status": "reviewed-pending",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "ca-1d-unwrapped-periods"
+      ],
       "source_entry": "https://smt.st/current_tree/CA/1D/1D_CA.py",
       "review_notes": "The source sweeps all 256 rules x 8 state counts x 3 shift modes (wrapped active, unwrapped commented). Representative palindromic, shifted, and bit-reversed discrepancy cases are modeled; remaining sweeps stay pending."
     }

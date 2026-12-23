@@ -49,6 +49,7 @@ from harness.problems.other_extra import check_case as check_other_extra_case
 from harness.problems.puzzles_extra import check_case as check_puzzles_extra_case
 from harness.problems.regex_extra import check_case as check_regex_extra_case
 from harness.problems.wave5_extra import check_case as check_wave5_extra_case
+from harness.problems.wave6_extra import check_case as check_wave6_extra_case
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from harness.problems.reference_problems import (
@@ -117,6 +118,7 @@ WORKLOAD_CHECKERS = {
     'puzzles_extra': check_puzzles_extra_case,
     'regex_extra': check_regex_extra_case,
     'wave5_extra': check_wave5_extra_case,
+    'wave6_extra': check_wave6_extra_case,
 }
 
 

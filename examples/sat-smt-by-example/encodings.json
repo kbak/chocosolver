@@ -15735,6 +15735,167 @@
       "resource_limited": {
         "alloy": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (64.89s total)."
       }
+    },
+    {
+      "id": "verif-kmp-restarts",
+      "section": "subsection.5.3.3",
+      "model": "verification/kmp/kmp-restarts-eel-equiv.cfr",
+      "projection": null,
+      "workload": "wave6_extra",
+      "wave6_case": "verif-kmp-restarts",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/verif/KMP/files_3/KMP_restarts.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "Bounded symbolic verification of DFA-less KMP_restarts.c against brute force on 'eel' (len 7) and 'cocos' (len 8), plus mutation checks (T[2]=0, T[4]=0) exposing 'eeel' and 'cococos'.",
+      "checks": {
+        "choco": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (7.46s).",
+        "z3": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (4.77s).",
+        "alloy": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (41.55s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "verif-kmp-restarts-temporal",
+      "section": "subsection.5.3.3",
+      "model": "verification/kmp/kmp-restarts-temporal.cfr",
+      "projection": null,
+      "workload": "wave6_extra",
+      "wave6_case": "verif-kmp-restarts-temporal",
+      "backend_options": {
+        "z3": [
+          "--tl",
+          "12"
+        ],
+        "alloy": [
+          "--tl",
+          "12"
+        ]
+      },
+      "backends": [
+        "z3",
+        "alloy"
+      ],
+      "unsupported": {
+        "choco": "Choco backend does not support temporal Clafer models."
+      },
+      "sources": [
+        "https://smt.st/current_tree/verif/KMP/files_3/KMP_restarts.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "Temporal Clafer trace (--tl 12) executing KMP_restarts.c main() on haystack='eex eel', needle='eel' until match at index 4 (i=7).",
+      "checks": {
+        "z3": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (2.29s).",
+        "alloy": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (2.65s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "synth-mmix-mor-64bit",
+      "section": "subsection.15.2.4",
+      "model": "synthesis/mmix-mor/mor-knuth-64bit-equiv.cfr",
+      "projection": null,
+      "workload": "wave6_extra",
+      "wave6_case": "synth-mmix-mor-64bit",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/synth/pgm/TAOCP_713_203/check.c",
+        "https://smt.st/current_tree/synth/pgm/TAOCP_713_203/v1.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Full 64-bit symbolic verification of Knuth's TAOCP 7.1.3 Ex 203 MMIX MOR hex converter AND check.c's Z3-synthesized alternative constants across all 2^32 32-bit inputs (UNSAT disagreement), plus concrete 0xdeadbeef -> 'deadbeef' consistency.",
+      "checks": {
+        "z3": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (2.55s).",
+        "alloy": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (17.49s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "choco": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (61.19s total)."
+      }
+    },
+    {
+      "id": "synth-mmix-mor-sketch",
+      "section": "subsection.15.2.4",
+      "model": "synthesis/mmix-mor/mor-sketch-byte.cfr",
+      "projection": null,
+      "workload": "wave6_extra",
+      "wave6_case": "synth-mmix-mor-sketch",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/synth/pgm/TAOCP_713_203/v2.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Program synthesis by sketching: given a = 0x0008000400020001 and b = 0x0f..., synthesizes byte-uniform constants (cByte, dRow4, eByte) valid over all 16 nibbles 0..15, recovering Knuth's (0x06, 0x27, 0x2a).",
+      "checks": {
+        "choco": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (0.70s).",
+        "z3": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (0.66s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "alloy": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.22s total)."
+      }
+    },
+    {
+      "id": "ca-gol-still-20x20",
+      "section": "problem.21.1.2.still-20x20",
+      "model": "cellular-automata/gol-still-20x20-sl2.cfr",
+      "projection": null,
+      "workload": "wave6_extra",
+      "wave6_case": "ca-gol-still-20x20",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CA/GoL/SL2.py",
+        "https://smt.st/current_tree/CA/GoL/SL3.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 20x20 Game of Life still lifes with zero-border halo, non-empty rows and columns (SL2.py), and 3-cell chunk density (SL3.py).",
+      "checks": {
+        "choco": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (5.52s).",
+        "z3": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (3.45s).",
+        "alloy": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (73.15s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "ca-1d-unwrapped-periods",
+      "section": "problem.21.2.other-rules",
+      "model": "cellular-automata/ca1d-unwrapped-rule110-p3.cfr",
+      "projection": null,
+      "workload": "wave6_extra",
+      "wave6_case": "ca-1d-unwrapped-periods",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CA/1D/1D_CA.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "1D CA sweep extensions from 1D_CA.py: unwrapped zero-border mode (Rule 90 oscillator & Rule 184 shifted glider) and longer period-3 wrapped cycles (Rule 184 & source bit-reversed Rule 110).",
+      "checks": {
+        "choco": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (3.87s).",
+        "z3": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (3.69s).",
+        "alloy": "Passed complete Wave 6A workload on 0.6.2-dev+627ce7be (6.12s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
     }
   ]
 }
