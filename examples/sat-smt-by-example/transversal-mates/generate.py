@@ -3,7 +3,7 @@ import json
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from latin_mates import transversals
+from harness.problems.latin_mates import transversals
 
 
 def generated(data):

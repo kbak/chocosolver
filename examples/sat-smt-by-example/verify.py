@@ -5,34 +5,37 @@ and explicit; normal checking requires only Python and the packaged Java CLI.
 """
 import argparse
 from fractions import Fraction
+import hashlib
 import itertools
 import json
 from pathlib import Path
 import re
 import subprocess
 import tempfile
-from coverage_data import COVERAGE_VARIANTS, coverage_candidates, coverage_clauses
-from minesweeper_data import minesweeper_analysis, validate_mines, mine_witness, mine_layouts
-from sorting_networks import project_sorting, sorting_expected, sorting_probes, integer_constant
-from floor_ceiling import check_floor_case
-from fixed_point import check_fixed_case
-from xml_digits import check_xml_case
-from xml_smt import check_smt_case
-from de_bruijn import check_case as check_de_bruijn_case
-from latin_squares import check_case as check_latin_case
-from orthogonal_latin import check_case as check_mols_case
-from knuth_mates import check_case as check_knuth_case
-from transversal_mates import check_case as check_transversal_case
-from latin_schedules import check_case as check_schedule_case
-from html_color import check_case as check_color_case
-from c_strcmp import check_case as check_strcmp_case
-from base64_decoder import check_case as check_base64_case
-from unix_time import check_case as check_time_case
-from calculator import check_case as check_calculator_case
-from lzss import check_case as check_lzss_case
+import time
+from harness.common import STUDY_ROOT as ROOT, named, require
+from harness.problems.coverage_data import COVERAGE_VARIANTS, coverage_candidates, coverage_clauses
+from harness.problems.minesweeper_data import minesweeper_analysis, validate_mines, mine_witness, mine_layouts
+from harness.problems.sorting_networks import project_sorting, sorting_expected, sorting_probes, integer_constant
+from harness.problems.floor_ceiling import check_floor_case
+from harness.problems.fixed_point import check_fixed_case
+from harness.problems.xml_digits import check_xml_case
+from harness.problems.xml_smt import check_smt_case
+from harness.problems.de_bruijn import check_case as check_de_bruijn_case
+from harness.problems.latin_squares import check_case as check_latin_case
+from harness.problems.orthogonal_latin import check_case as check_mols_case
+from harness.problems.knuth_mates import check_case as check_knuth_case
+from harness.problems.transversal_mates import check_case as check_transversal_case
+from harness.problems.latin_schedules import check_case as check_schedule_case
+from harness.problems.html_color import check_case as check_color_case
+from harness.problems.c_strcmp import check_case as check_strcmp_case
+from harness.problems.base64_decoder import check_case as check_base64_case
+from harness.problems.unix_time import check_case as check_time_case
+from harness.problems.calculator import check_case as check_calculator_case
+from harness.problems.lzss import check_case as check_lzss_case
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from reference_problems import (
+from harness.problems.reference_problems import (
     ASSIGNMENT_COSTS, COMMITTEES, MENU_PRICES, animal_weights, committee_schedules, menu_orders,
     nonattacking, queen_boards, workshop_plans, fred_verdicts, alphametic_solutions,
     assignment_solutions, assignment_cost, maximum_cliques, minimum_backup_selections,
@@ -60,15 +63,29 @@ from reference_problems import (
 )
 
 
-ROOT = Path(__file__).resolve().parent
 ITEMS = dict(zip(
     ("negativeSeven", "negativeThree", "negativeTwo", "positiveFive", "positiveEight"),
     (-7, -3, -2, 5, 8)))
 
 
-def require(condition, message):
-    if not condition:
-        raise ValueError(message)
+WORKLOAD_CHECKERS = {
+    'floor-ceiling': check_floor_case,
+    'fixed-point': check_fixed_case,
+    'xml-c': check_xml_case,
+    'xml-smt': check_smt_case,
+    'de-bruijn': check_de_bruijn_case,
+    'latin': check_latin_case,
+    'mols': check_mols_case,
+    'knuth-mates': check_knuth_case,
+    'transversal-mates': check_transversal_case,
+    'latin-schedules': check_schedule_case,
+    'html-color': check_color_case,
+    'c-strcmp': check_strcmp_case,
+    'base64-decoder': check_base64_case,
+    'unix-time': check_time_case,
+    'calculator': check_calculator_case,
+    'lzss': check_lzss_case,
+}
 
 
 def subset_solutions():
@@ -140,12 +157,6 @@ def validate_sudoku(board, givens):
     require(all(g == '.' or board[r * 9 + c] == int(g)
                 for r, row in enumerate(givens) for c, g in enumerate(row)),
             "A Sudoku given changed")
-
-
-def named(elements):
-    result = {element['ident']: element for element in elements}
-    require(len(result) == len(elements), "Unexpected repeated declaration")
-    return result
 
 
 def project_school(kind, elements):
@@ -1487,6 +1498,12 @@ def check_mine_classification(jar, backend, encoding, timeout, temporary, log_ro
         name: [divmod(i, len(rows[0])) for i in analysis[name]] for name in ('safe', 'mines', 'ambiguous')}, indent=2)+'\n')
 
 
+VALID_ENCODING_STATUSES = frozenset({
+    'checked', 'checked-on-patch', 'in-progress', 'inconclusive', 'blocked-implementation',
+})
+VALID_BACKENDS = frozenset({'choco', 'z3', 'alloy'})
+
+
 def check_catalog():
     catalog = json.loads((ROOT / 'traceability.json').read_text())
     manifest = json.loads((ROOT / 'encodings.json').read_text())
@@ -1502,12 +1519,27 @@ def check_catalog():
         require(section['parent'] is None or section['parent'] in sections, "Missing parent")
         if section['status'] == 'excluded-assistant':
             require(bool(section.get('reason')), "Excluded section needs a reason")
+        for draft in section.get('draft_files', []):
+            require((ROOT / draft).is_file(), f"Missing draft file: {draft}")
         for ident in section['encodings']:
             require(ident in encodings and encodings[ident]['section'] == section['id'],
                     "Broken section-to-encoding link")
         require(all(ident in encodings for ident in section.get('related_encodings', [])),
                 'Broken link to an encoding shared by another source section')
     for encoding in encodings.values():
+        require(encoding['status'] in VALID_ENCODING_STATUSES,
+                f"Unknown encoding status: {encoding.get('status')}")
+        if encoding['status'] == 'checked':
+            require(isinstance(encoding.get('checked_baseline'), str) and bool(encoding['checked_baseline'].strip()),
+                    f"Checked encoding missing checked_baseline: {encoding['id']}")
+        if 'checks' in encoding:
+            require(isinstance(encoding['checks'], dict)
+                    and set(encoding['checks']) <= VALID_BACKENDS
+                    and all(isinstance(v, str) and bool(v.strip()) for v in encoding['checks'].values()),
+                    f"Invalid checks map on {encoding['id']}")
+        if 'patched_checks' in encoding:
+            require(isinstance(encoding['patched_checks'], dict) and bool(encoding['patched_checks']),
+                    f"patched_checks must be a non-empty object on {encoding['id']}")
         require(encoding['section'] in sections, "Unknown source section")
         require(encoding['id'] in sections[encoding['section']]['encodings'], "Missing reverse link")
         require((ROOT / encoding['model']).is_file(), "Missing model")
@@ -1720,7 +1752,10 @@ def main():
                      if e['id'].startswith('sorting-') and e.get('workload') != 'sorting-probes'})
     version = subprocess.run(['java', '-jar', str(args.jar), '--version'],
                              capture_output=True, text=True, check=True, timeout=15).stdout.strip()
-    report = {'tool': version, 'timeout_seconds': args.timeout, 'filter': args.filter,
+    jar_sha256 = hashlib.sha256(args.jar.read_bytes()).hexdigest()[:16]
+    report = {'tool': version, 'jar': str(args.jar), 'jar_sha256': jar_sha256,
+              'timeout_seconds': args.timeout, 'filter': args.filter,
+              'timing_note': 'Diagnostic wall-clock durations for bottleneck triage, not controlled benchmarks.',
               'run_complete': False, 'checks': []}
     log_root = args.report.parent / (args.report.stem + '-logs')
     failures = []
@@ -1754,6 +1789,7 @@ def main():
 
     def record(ident, backend, operation):
         row = {'case': ident, 'backend': backend}
+        started = time.monotonic()
         try:
             operation()
             row['status'] = 'passed'
@@ -1763,149 +1799,29 @@ def main():
         except (ValueError, KeyError, TypeError, OSError) as exc:
             row.update(status='failed', detail=str(exc))
             failures.append(row)
+        row['elapsed_seconds'] = round(time.monotonic() - started, 3)
         report['checks'].append(row)
         save_report()
-        print(f"{ident} / {backend}: {row['status']}", flush=True)
+        print(f"{ident} / {backend}: {row['status']} ({row['elapsed_seconds']:.2f}s)", flush=True)
 
     with tempfile.TemporaryDirectory(prefix='clafer-book-check-') as temporary:
         for encoding in manifest['encodings']:
             ident = encoding['id']
             if not selected.search(ident):
                 continue
-            if encoding.get('workload') in ('html-color', 'c-strcmp', 'base64-decoder', 'unix-time', 'calculator', 'lzss'):
-                checker = {'html-color':check_color_case, 'c-strcmp':check_strcmp_case,
-                           'base64-decoder':check_base64_case, 'unix-time':check_time_case,
-                           'calculator':check_calculator_case, 'lzss':check_lzss_case}[encoding['workload']]
+            workload = encoding.get('workload')
+            if workload in WORKLOAD_CHECKERS:
+                checker = WORKLOAD_CHECKERS[workload]
                 for backend in backends:
                     if skip_backend(ident, encoding, backend):
                         continue
-                    def check_c_unit(encoding=encoding, ident=ident, backend=backend, checker=checker):
+                    def check_workload(encoding=encoding, ident=ident, backend=backend, checker=checker):
                         def run(path, label, cap, complete):
                             return invoke(args.jar, backend, path, args.timeout, cap,
                                           log_root/f'{ident}-{backend}-{label}.log', complete=complete)
                         checker(encoding, ROOT, temporary, run)
-                    record(ident, backend, check_c_unit)
-                    report['checks'][-1]['workload'] = encoding['workload']
-                continue
-            if encoding.get('workload') == 'latin-schedules':
-                for backend in backends:
-                    if skip_backend(ident, encoding, backend):
-                        continue
-                    def check_schedule(encoding=encoding, ident=ident, backend=backend):
-                        def run(path, label, cap, complete):
-                            return invoke(args.jar, backend, path, args.timeout, cap,
-                                          log_root/f'{ident}-{backend}-{label}.log', complete=complete)
-                        check_schedule_case(encoding, ROOT, temporary, run)
-                    record(ident, backend, check_schedule)
-                    report['checks'][-1]['workload'] = 'latin-schedules'
-                continue
-            if encoding.get('workload') == 'transversal-mates':
-                for backend in backends:
-                    if skip_backend(ident, encoding, backend):
-                        continue
-                    def check_transversal(encoding=encoding, ident=ident, backend=backend):
-                        def run(path, label, cap, complete):
-                            return invoke(args.jar, backend, path, args.timeout, cap,
-                                          log_root/f'{ident}-{backend}-{label}.log', complete=complete)
-                        check_transversal_case(encoding, ROOT, temporary, run)
-                    record(ident, backend, check_transversal)
-                    report['checks'][-1]['workload'] = 'transversal-mates'
-                continue
-            if encoding.get('workload') == 'knuth-mates':
-                for backend in backends:
-                    if skip_backend(ident, encoding, backend):
-                        continue
-                    def check_knuth(encoding=encoding, ident=ident, backend=backend):
-                        def run(path, label, cap, complete):
-                            return invoke(args.jar, backend, path, args.timeout, cap,
-                                          log_root/f'{ident}-{backend}-{label}.log', complete=complete)
-                        check_knuth_case(encoding, ROOT, temporary, run)
-                    record(ident, backend, check_knuth)
-                    report['checks'][-1]['workload'] = 'knuth-mates'
-                continue
-            if encoding.get('workload') == 'mols':
-                for backend in backends:
-                    if skip_backend(ident, encoding, backend):
-                        continue
-                    def check_mols(encoding=encoding, ident=ident, backend=backend):
-                        def run(path, label, cap, complete):
-                            return invoke(args.jar, backend, path, args.timeout, cap,
-                                          log_root/f'{ident}-{backend}-{label}.log', complete=complete)
-                        check_mols_case(encoding, ROOT, temporary, run)
-                    record(ident, backend, check_mols)
-                    report['checks'][-1]['workload'] = 'mols'
-                continue
-            if encoding.get('workload') == 'latin':
-                for backend in backends:
-                    if skip_backend(ident, encoding, backend):
-                        continue
-                    def check_latin(encoding=encoding, ident=ident, backend=backend):
-                        def run(path, label, cap, complete):
-                            return invoke(args.jar, backend, path, args.timeout, cap,
-                                          log_root/f'{ident}-{backend}-{label}.log', complete=complete)
-                        check_latin_case(encoding, ROOT, temporary, run)
-                    record(ident, backend, check_latin)
-                    report['checks'][-1]['workload'] = 'latin'
-                continue
-            if encoding.get('workload') == 'de-bruijn':
-                for backend in backends:
-                    if skip_backend(ident, encoding, backend):
-                        continue
-                    def check_de_bruijn(encoding=encoding, ident=ident, backend=backend):
-                        def run(path, label, cap, complete):
-                            return invoke(args.jar, backend, path, args.timeout, cap,
-                                          log_root/f'{ident}-{backend}-{label}.log', complete=complete)
-                        check_de_bruijn_case(encoding, ROOT, temporary, run)
-                    record(ident, backend, check_de_bruijn)
-                    report['checks'][-1]['workload'] = 'de-bruijn'
-                continue
-            if encoding.get('workload') == 'xml-smt':
-                for backend in backends:
-                    if skip_backend(ident, encoding, backend):
-                        continue
-                    def check_smt(encoding=encoding, ident=ident, backend=backend):
-                        def run(path, label, cap, complete):
-                            return invoke(args.jar, backend, path, args.timeout, cap,
-                                          log_root/f'{ident}-{backend}-{label}.log', complete=complete)
-                        check_smt_case(encoding, ROOT, temporary, run)
-                    record(ident, backend, check_smt)
-                    report['checks'][-1]['workload'] = 'xml-smt'
-                continue
-            if encoding.get('workload') == 'xml-c':
-                for backend in backends:
-                    if skip_backend(ident, encoding, backend):
-                        continue
-                    def check_xml(encoding=encoding, ident=ident, backend=backend):
-                        def run(path, label, cap, complete):
-                            return invoke(args.jar, backend, path, args.timeout, cap,
-                                          log_root/f'{ident}-{backend}-{label}.log', complete=complete)
-                        check_xml_case(encoding, ROOT, temporary, run)
-                    record(ident, backend, check_xml)
-                    report['checks'][-1]['workload'] = 'xml-c'
-                continue
-            if encoding.get('workload') == 'fixed-point':
-                for backend in backends:
-                    if skip_backend(ident, encoding, backend):
-                        continue
-                    def check_fixed(encoding=encoding, ident=ident, backend=backend):
-                        def run(path, label, cap, complete):
-                            return invoke(args.jar, backend, path, args.timeout, cap,
-                                          log_root/f'{ident}-{backend}-{label}.log', complete=complete)
-                        check_fixed_case(encoding, ROOT, temporary, run)
-                    record(ident, backend, check_fixed)
-                    report['checks'][-1]['workload'] = 'fixed-point'
-                continue
-            if encoding.get('workload') == 'floor-ceiling':
-                for backend in backends:
-                    if skip_backend(ident, encoding, backend):
-                        continue
-                    def check_floor(encoding=encoding, ident=ident, backend=backend):
-                        def run(path, label, cap, complete):
-                            return invoke(args.jar, backend, path, args.timeout, cap,
-                                          log_root/f'{ident}-{backend}-{label}.log', complete=complete)
-                        check_floor_case(encoding, ROOT, temporary, run)
-                    record(ident, backend, check_floor)
-                    report['checks'][-1]['workload'] = 'floor-ceiling'
+                    record(ident, backend, check_workload)
+                    report['checks'][-1]['workload'] = workload
                 continue
             if encoding.get('workload') == 'sorting-probes':
                 for backend in backends:

@@ -4,7 +4,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
-from fixed_point import classifier_constraint
+from harness.problems.fixed_point import classifier_constraint
 
 
 def generated():

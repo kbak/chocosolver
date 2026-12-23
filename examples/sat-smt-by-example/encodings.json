@@ -3107,7 +3107,8 @@
             "alloy": "The separate UNSAT scenario exceeded the correctness-check deadline; complete matching enumeration succeeds."
           }
         }
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "marriage-presence",
@@ -3125,7 +3126,8 @@
         "https://smt.st/current_tree/other/stable_marriage/stable2.py",
         "https://smt.st/current_tree/other/stable_marriage/stable_fixed.py"
       ],
-      "semantic_relation": "Preserve all ten named men, ten named women, and complete strict preference orders. Require a perfect matching with no blocking pair; compare the complete matching set. Each man chooses one pair feature; one choice per woman enforces a bijection, and presence constraints exclude blocking pairs."
+      "semantic_relation": "Preserve all ten named men, ten named women, and complete strict preference orders. Require a perfect matching with no blocking pair; compare the complete matching set. Each man chooses one pair feature; one choice per woman enforces a bijection, and presence constraints exclude blocking pairs.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "dependency-order",
@@ -3142,7 +3144,8 @@
       "sources": [
         "https://smt.st/current_tree/other/tsort/tsort_Z3.py"
       ],
-      "semantic_relation": "Preserve all eight labeled vertices and nine directed precedences. Tasks own prerequisite references and distinct positions 0..7; complete projected order enumeration is compared with independent available-vertex recursion."
+      "semantic_relation": "Preserve all eight labeled vertices and nine directed precedences. Tasks own prerequisite references and distinct positions 0..7; complete projected order enumeration is compared with independent available-vertex recursion.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "golf-2-2-3",
@@ -3160,7 +3163,8 @@
       "sources": [
         "https://smt.st/current_tree/SGP/gen.py"
       ],
-      "semantic_relation": "2 groups of 2 over 3 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Compare complete canonical schedules."
+      "semantic_relation": "2 groups of 2 over 3 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Compare complete canonical schedules.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "golf-2-2-3-free",
@@ -3182,7 +3186,8 @@
       "backend_workloads": {
         "alloy": "golf-partition-cover"
       },
-      "verification_note": "Alloy raw instance enumeration reaches the cap because multiple representations share a weekly partition. Instead, witness every independently enumerated canonical schedule and require UNSAT after excluding all of them. Week labels remain significant; only seat and group labels are ignored. Combining every exclusion into one disjunction exhausts the 0.6.1 frontend heap; the existing union-alternative fix (https://github.com/gsdlab/chocosolver/pull/161) handles that unchanged formula. Separate logically conjunctive exclusions pass with the released tool."
+      "verification_note": "Alloy raw instance enumeration reaches the cap because multiple representations share a weekly partition. Instead, witness every independently enumerated canonical schedule and require UNSAT after excluding all of them. Week labels remain significant; only seat and group labels are ignored. Combining every exclusion into one disjunction exhausts the 0.6.1 frontend heap; the existing union-alternative fix (https://github.com/gsdlab/chocosolver/pull/161) handles that unchanged formula. Separate logically conjunctive exclusions pass with the released tool.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "golf-2-2-4",
@@ -3200,7 +3205,8 @@
       "sources": [
         "https://smt.st/current_tree/SGP/gen.py"
       ],
-      "semantic_relation": "2 groups of 2 over 4 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Compare complete canonical schedules. This is a derived impossibility scenario beyond the three-week partner bound, not an additional book instance."
+      "semantic_relation": "2 groups of 2 over 4 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Compare complete canonical schedules. This is a derived impossibility scenario beyond the three-week partner bound, not an additional book instance.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "golf-5-4-5",
@@ -3222,7 +3228,8 @@
       "resource_limited": {
         "z3": "The free schedule search exceeded the correctness-check deadline; no semantic conclusion.",
         "alloy": "The free schedule search exceeded the correctness-check deadline; no semantic conclusion."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "golf-5-4-5-witness",
@@ -3243,7 +3250,8 @@
       "semantic_relation": "5 groups of 4 over 5 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Fix the recorded independently validated schedule while retaining the full generic constraints; this is witness validation, not free synthesis.",
       "resource_limited": {
         "alloy": "The supplied-schedule validation exceeded the correctness-check deadline; no semantic conclusion."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "golf-7-3-9",
@@ -3290,7 +3298,8 @@
       "resource_limited": {
         "z3": "The supplied-schedule validation exceeded the correctness-check deadline; no semantic conclusion.",
         "alloy": "The supplied-schedule validation exceeded the correctness-check deadline; no semantic conclusion."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "menage-2",
@@ -3308,7 +3317,8 @@
         "https://smt.st/current_tree/other/menage/menage.py",
         "https://smt.st/current_tree/other/menage/main.tex"
       ],
-      "semantic_relation": "2 labeled couples in labeled seats around a table, alternating sexes and excluding both adjacent spouses including the closing edge. Rotations and reflections remain distinct. The first seat is occupied by a man, matching the native source. Only the COUPLES parameter varies. The two-couple impossibility is an additional boundary scenario, not a printed enumeration."
+      "semantic_relation": "2 labeled couples in labeled seats around a table, alternating sexes and excluding both adjacent spouses including the closing edge. Rotations and reflections remain distinct. The first seat is occupied by a man, matching the native source. Only the COUPLES parameter varies. The two-couple impossibility is an additional boundary scenario, not a printed enumeration.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "menage-3",
@@ -3326,7 +3336,8 @@
         "https://smt.st/current_tree/other/menage/menage.py",
         "https://smt.st/current_tree/other/menage/main.tex"
       ],
-      "semantic_relation": "3 labeled couples in labeled seats around a table, alternating sexes and excluding both adjacent spouses including the closing edge. Rotations and reflections remain distinct. The first seat is occupied by a man, matching the native source. Only the COUPLES parameter varies."
+      "semantic_relation": "3 labeled couples in labeled seats around a table, alternating sexes and excluding both adjacent spouses including the closing edge. Rotations and reflections remain distinct. The first seat is occupied by a man, matching the native source. Only the COUPLES parameter varies.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "menage-4",
@@ -3344,7 +3355,8 @@
         "https://smt.st/current_tree/other/menage/menage.py",
         "https://smt.st/current_tree/other/menage/main.tex"
       ],
-      "semantic_relation": "4 labeled couples in labeled seats around a table, alternating sexes and excluding both adjacent spouses including the closing edge. Rotations and reflections remain distinct. The first seat is occupied by a man, matching the native source. Only the COUPLES parameter varies."
+      "semantic_relation": "4 labeled couples in labeled seats around a table, alternating sexes and excluding both adjacent spouses including the closing edge. Rotations and reflections remain distinct. The first seat is occupied by a man, matching the native source. Only the COUPLES parameter varies.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "menage-5",
@@ -3362,7 +3374,8 @@
         "https://smt.st/current_tree/other/menage/menage.py",
         "https://smt.st/current_tree/other/menage/main.tex"
       ],
-      "semantic_relation": "5 labeled couples in labeled seats around a table, alternating sexes and excluding both adjacent spouses including the closing edge. Rotations and reflections remain distinct. The first seat is occupied by a man, matching the native source. Only the COUPLES parameter varies."
+      "semantic_relation": "5 labeled couples in labeled seats around a table, alternating sexes and excluding both adjacent spouses including the closing edge. Rotations and reflections remain distinct. The first seat is occupied by a man, matching the native source. Only the COUPLES parameter varies.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "menage-3-both",
@@ -3380,7 +3393,8 @@
         "https://smt.st/current_tree/other/menage/menage.py",
         "https://smt.st/current_tree/other/menage/main.tex"
       ],
-      "semantic_relation": "3 labeled couples in labeled seats around a table, alternating sexes and excluding both adjacent spouses including the closing edge. Rotations and reflections remain distinct. An optional feature swaps the sexes of both rows, permitting either sex first and recovering the book's doubled counting convention."
+      "semantic_relation": "3 labeled couples in labeled seats around a table, alternating sexes and excluding both adjacent spouses including the closing edge. Rotations and reflections remain distinct. An optional feature swaps the sexes of both rows, permitting either sex first and recovering the book's doubled counting convention.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "crossword-british",
@@ -3423,7 +3437,9 @@
           "resource_limited": {}
         }
       },
-      "patched_checks": "The corrected Choco build validates the published witness and all negative scenarios, but full-grid free synthesis exceeds the deadline."
+      "patched_checks": {
+        "summary": "The corrected Choco build validates the published witness and all negative scenarios, but full-grid free synthesis exceeds the deadline."
+      }
     },
     {
       "id": "crossword-british-witness",
@@ -3448,7 +3464,10 @@
       "blocked": {
         "choco": "Released frontend emits arithmetic addition for string references. Fixed by https://github.com/gsdlab/chocosolver/pull/166; retry with that build."
       },
-      "patched_checks": "The corrected Choco build returns a fully validated fill."
+      "patched_checks": {
+        "summary": "The corrected Choco build returns a fully validated fill."
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "crossword-khachbar-1",
@@ -3476,7 +3495,9 @@
       "resource_limited": {
         "z3": "Full-dictionary free synthesis exceeded the correctness-check deadline; no semantic conclusion."
       },
-      "patched_checks": "The corrected Choco build returns a fully validated fill."
+      "patched_checks": {
+        "summary": "The corrected Choco build returns a fully validated fill."
+      }
     },
     {
       "id": "crossword-khachbar-4",
@@ -3504,7 +3525,9 @@
       "resource_limited": {
         "z3": "Full-dictionary free synthesis exceeded the correctness-check deadline; no semantic conclusion."
       },
-      "patched_checks": "The corrected Choco build returns a fully validated fill."
+      "patched_checks": {
+        "summary": "The corrected Choco build returns a fully validated fill."
+      }
     },
     {
       "id": "crossword-british-ascii",
@@ -3547,7 +3570,8 @@
             "alloy": "This separate UNSAT scenario exceeded the correctness-check deadline."
           }
         }
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "crossword-british-ascii-witness",
@@ -3570,7 +3594,8 @@
       "resource_limited": {
         "choco": "This full-dictionary integer encoding exceeded the correctness-check deadline; no semantic conclusion.",
         "alloy": "This full-dictionary integer encoding exceeded the correctness-check deadline; no semantic conclusion."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "crossword-khachbar-1-ascii",
@@ -3592,7 +3617,8 @@
       "semantic_relation": "Integer character tables retain the same full dictionary and source grid. Entries use indices local to their word length; distinct indices within each length are equivalent to globally distinct source word indices. Every open cell is covered by an entry and its exact character code is shared by crossings. Search the full specified grid and validate any returned fill; no complete enumeration claim.",
       "resource_limited": {
         "alloy": "This full-dictionary integer encoding exceeded the correctness-check deadline; no semantic conclusion."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "crossword-khachbar-4-ascii",
@@ -3614,7 +3640,8 @@
       "semantic_relation": "Integer character tables retain the same full dictionary and source grid. Entries use indices local to their word length; distinct indices within each length are equivalent to globally distinct source word indices. Every open cell is covered by an entry and its exact character code is shared by crossings. Search the full specified grid and validate any returned fill; no complete enumeration claim.",
       "resource_limited": {
         "alloy": "This full-dictionary integer encoding exceeded the correctness-check deadline; no semantic conclusion."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "tomography-3",
@@ -3633,7 +3660,8 @@
         "https://smt.st/current_tree/equations/tomo/solve.py",
         "https://smt.st/current_tree/equations/tomo/main_EN.tex"
       ],
-      "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Synthesize a consistent image."
+      "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Synthesize a consistent image.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "tomography-4",
@@ -3652,7 +3680,8 @@
         "https://smt.st/current_tree/equations/tomo/solve.py",
         "https://smt.st/current_tree/equations/tomo/main_EN.tex"
       ],
-      "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Synthesize a consistent image."
+      "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Synthesize a consistent image.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "tomography-3-witness",
@@ -3671,7 +3700,8 @@
         "https://smt.st/current_tree/equations/tomo/solve.py",
         "https://smt.st/current_tree/equations/tomo/main_EN.tex"
       ],
-      "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Validate the published image."
+      "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Validate the published image.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "tomography-4-witness",
@@ -3690,7 +3720,8 @@
         "https://smt.st/current_tree/equations/tomo/solve.py",
         "https://smt.st/current_tree/equations/tomo/main_EN.tex"
       ],
-      "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Validate the published image."
+      "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Validate the published image.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "tomography-3-alternative",
@@ -3709,7 +3740,8 @@
         "https://smt.st/current_tree/equations/tomo/solve.py",
         "https://smt.st/current_tree/equations/tomo/main_EN.tex"
       ],
-      "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Require a difference inside the observed 10-by-10 interior."
+      "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Require a difference inside the observed 10-by-10 interior.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "tomography-4-border",
@@ -3728,7 +3760,8 @@
         "https://smt.st/current_tree/equations/tomo/solve.py",
         "https://smt.st/current_tree/equations/tomo/main_EN.tex"
       ],
-      "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Validate the published image with its ignored lower-right pixel flipped."
+      "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Validate the published image with its ignored lower-right pixel flipped.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "consecutive-arithmetic-15",
@@ -3746,7 +3779,8 @@
         "https://smt.st/current_tree/equations/cribbage/cribbage.py",
         "https://smt.st/current_tree/equations/cribbage/main_EN.tex"
       ],
-      "semantic_relation": "All positive consecutive runs summing to 15. The maximum length follows from the triangular sum of 1 through length; arithmetic bounds prevent Alloy intermediate overflow. Includes the one-term representation required by the prose. The arithmetic-series equation replaces the explicit list."
+      "semantic_relation": "All positive consecutive runs summing to 15. The maximum length follows from the triangular sum of 1 through length; arithmetic bounds prevent Alloy intermediate overflow. Includes the one-term representation required by the prose. The arithmetic-series equation replaces the explicit list.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "consecutive-set-15",
@@ -3764,7 +3798,8 @@
         "https://smt.st/current_tree/equations/cribbage/cribbage.py",
         "https://smt.st/current_tree/equations/cribbage/main_EN.tex"
       ],
-      "semantic_relation": "All positive consecutive runs summing to 15. The maximum length follows from the triangular sum of 1 through length; arithmetic bounds prevent Alloy intermediate overflow. Includes the one-term representation required by the prose. Set references ensure distinct terms; interval span equals cardinality exactly when there are no gaps."
+      "semantic_relation": "All positive consecutive runs summing to 15. The maximum length follows from the triangular sum of 1 through length; arithmetic bounds prevent Alloy intermediate overflow. Includes the one-term representation required by the prose. Set references ensure distinct terms; interval span equals cardinality exactly when there are no gaps.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "consecutive-source-15",
@@ -3782,7 +3817,8 @@
         "https://smt.st/current_tree/equations/cribbage/cribbage.py",
         "https://smt.st/current_tree/equations/cribbage/main_EN.tex"
       ],
-      "semantic_relation": "All positive consecutive runs summing to 15. The maximum length follows from the triangular sum of 1 through length; arithmetic bounds prevent Alloy intermediate overflow. Matches the source candidate lengths, which omit the one-term representation required by the prose."
+      "semantic_relation": "All positive consecutive runs summing to 15. The maximum length follows from the triangular sum of 1 through length; arithmetic bounds prevent Alloy intermediate overflow. Matches the source candidate lengths, which omit the one-term representation required by the prose.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "consecutive-arithmetic-1050",
@@ -3804,7 +3840,10 @@
       "blocked": {
         "alloy": "Released Alloy raises StackOverflowError during translation. A separate CNF traversal fix is published at https://github.com/AlloyTools/org.alloytools.alloy/pull/361; corpus checks on that patch are recorded separately."
       },
-      "patched_checks": "The separate Alloy CNF traversal patch removes the reproduced recursive traversal failure; complete arithmetic enumeration still exceeds the correctness-check deadline."
+      "patched_checks": {
+        "summary": "The separate Alloy CNF traversal patch removes the reproduced recursive traversal failure; complete arithmetic enumeration still exceeds the correctness-check deadline."
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "consecutive-set-1050",
@@ -3825,7 +3864,8 @@
       "semantic_relation": "All positive consecutive runs summing to 1050. The maximum length follows from the triangular sum of 1 through length; arithmetic bounds prevent Alloy intermediate overflow. Includes the one-term representation required by the prose. Set references ensure distinct terms; interval span equals cardinality exactly when there are no gaps.",
       "resource_limited": {
         "alloy": "The complete set encoding exhausts the heap during Alloy translation; no complete Alloy enumeration claim."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "consecutive-source-1050",
@@ -3847,7 +3887,10 @@
       "blocked": {
         "alloy": "Released Alloy raises StackOverflowError during translation. A separate CNF traversal fix is published at https://github.com/AlloyTools/org.alloytools.alloy/pull/361; corpus checks on that patch are recorded separately."
       },
-      "patched_checks": "Checks on the patched Alloy backend are pending for this source-driver variant."
+      "patched_checks": {
+        "summary": "Checks on the patched Alloy backend are pending for this source-driver variant."
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "coin-sums-counts",
@@ -3881,7 +3924,10 @@
           "resource_limited": {}
         }
       },
-      "patched_checks": "The isolated Alloy PR #361 patch passes its deep-circuit regressions and upstream full build. The full coin model still exceeds the deadline even for its first witness; no patched Alloy SAT or complete-count claim."
+      "patched_checks": {
+        "summary": "The isolated Alloy PR #361 patch passes its deep-circuit regressions and upstream full build. The full coin model still exceeds the deadline even for its first witness; no patched Alloy SAT or complete-count claim."
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "coin-sums-multiplicity",
@@ -3900,7 +3946,8 @@
         "https://smt.st/current_tree/equations/pe31/pe31.py",
         "https://smt.st/current_tree/equations/pe31/main_EN.tex"
       ],
-      "semantic_relation": "Retain all eight denominations and the 200-pence target. Individual bounds follow from nonnegative counts and positive denominations. Coin instance multiplicities project to the same denomination counts; validate a witness without claiming complete enumeration of object representations."
+      "semantic_relation": "Retain all eight denominations and the 200-pence target. Individual bounds follow from nonnegative counts and positive denominations. Coin instance multiplicities project to the same denomination counts; validate a witness without claiming complete enumeration of object representations.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-linear-real",
@@ -3920,7 +3967,8 @@
       "unsupported": {
         "choco": "Exact Real references require the Z3 backend.",
         "alloy": "Exact Real references require the Z3 backend."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-linear-scaled",
@@ -3938,7 +3986,8 @@
       "sources": [
         "https://smt.st/current_tree/basics/SMT/eq1.tex"
       ],
-      "semantic_relation": "Multiply the third equation by two and use bounded integer variables. Exact rational elimination proves that this particular real system has a unique integral solution inside the bounds; this is not a general Real-to-Int translation."
+      "semantic_relation": "Multiply the third equation by two and use bounded integer variables. Exact rational elimination proves that this particular real system has a unique integral solution inside the bounds; this is not a general Real-to-Int translation.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-ordinary-int",
@@ -3958,7 +4007,8 @@
       "unsupported": {
         "choco": "Unbounded integer semantics require Z3; the bounded comparison is a separate encoding.",
         "alloy": "Unbounded integer semantics require Z3; the bounded comparison is a separate encoding."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-ordinary-bounded",
@@ -3976,7 +4026,8 @@
       "sources": [
         "https://smt.st/current_tree/basics/SMT/eq2.tex"
       ],
-      "semantic_relation": "Add explicit bounds containing the unique solution of the unbounded system. All allowed intermediate arithmetic fits the integer scope."
+      "semantic_relation": "Add explicit bounds containing the unique solution of the unbounded system. All allowed intermediate arithmetic fits the integer scope.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-unsigned-int",
@@ -3997,7 +4048,8 @@
       "unsupported": {
         "choco": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends.",
         "alloy": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-unsigned-bits",
@@ -4022,7 +4074,9 @@
         "z3": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.",
         "alloy": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix."
       },
-      "patched_checks": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete four-word solution set and all auxiliary state validates. Alloy still exceeds the deadline; no patched Alloy completeness claim."
+      "patched_checks": {
+        "summary": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete four-word solution set and all auxiliary state validates. Alloy still exceeds the deadline; no patched Alloy completeness claim."
+      }
     },
     {
       "id": "school-signed-int",
@@ -4043,7 +4097,8 @@
       "unsupported": {
         "choco": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends.",
         "alloy": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-signed-bits",
@@ -4068,7 +4123,9 @@
         "z3": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.",
         "alloy": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix."
       },
-      "patched_checks": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete expected projection and every auxiliary bit/carry validates. The signed nonnegative and mismatched-high-bit negative scenarios also pass. This does not replace the recorded release blocker or establish an Alloy result."
+      "patched_checks": {
+        "summary": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete expected projection and every auxiliary bit/carry validates. The signed nonnegative and mismatched-high-bit negative scenarios also pass. This does not replace the recorded release blocker or establish an Alloy result."
+      }
     },
     {
       "id": "school-nonnegative-int",
@@ -4089,7 +4146,8 @@
       "unsupported": {
         "choco": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends.",
         "alloy": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-nonnegative-bits",
@@ -4114,7 +4172,9 @@
         "z3": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.",
         "alloy": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix."
       },
-      "patched_checks": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete expected projection and every auxiliary bit/carry validates. The signed nonnegative and mismatched-high-bit negative scenarios also pass. This does not replace the recorded release blocker or establish an Alloy result."
+      "patched_checks": {
+        "summary": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete expected projection and every auxiliary bit/carry validates. The signed nonnegative and mismatched-high-bit negative scenarios also pass. This does not replace the recorded release blocker or establish an Alloy result."
+      }
     },
     {
       "id": "school-klee-q0-int",
@@ -4135,7 +4195,8 @@
       "unsupported": {
         "choco": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends.",
         "alloy": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-klee-q0-bits",
@@ -4154,7 +4215,8 @@
         "https://smt.st/current_tree/equations/KLEE_eq/eq2_solver-queries.smt2",
         "https://smt.st/current_tree/equations/KLEE_eq/klee_eq2.c"
       ],
-      "semantic_relation": "Preserve the selected word projection of the independently scoped exported KLEE query. The export already fixes circle to 5; it is not the full generic C path formula. Project circle only."
+      "semantic_relation": "Preserve the selected word projection of the independently scoped exported KLEE query. The export already fixes circle to 5; it is not the full generic C path formula. Project circle only.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-klee-q1-int",
@@ -4175,7 +4237,8 @@
       "unsupported": {
         "choco": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends.",
         "alloy": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-klee-q1-bits",
@@ -4200,7 +4263,9 @@
         "z3": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.",
         "alloy": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix."
       },
-      "patched_checks": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete expected projection and every auxiliary bit/carry validates. The signed nonnegative and mismatched-high-bit negative scenarios also pass. This does not replace the recorded release blocker or establish an Alloy result."
+      "patched_checks": {
+        "summary": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete expected projection and every auxiliary bit/carry validates. The signed nonnegative and mismatched-high-bit negative scenarios also pass. This does not replace the recorded release blocker or establish an Alloy result."
+      }
     },
     {
       "id": "school-klee-q2-int",
@@ -4221,7 +4286,8 @@
       "unsupported": {
         "choco": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends.",
         "alloy": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-klee-q2-bits",
@@ -4246,7 +4312,9 @@
         "z3": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix.",
         "alloy": "Flat unions of up to 32 optional partial products trigger the release frontend's exponential Boolean alternatives. The shared unsigned model exhausts the heap on all three backends. Separate fix: https://github.com/gsdlab/chocosolver/pull/161. Inherited variants require that same fix."
       },
-      "patched_checks": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete expected projection and every auxiliary bit/carry validates. The signed nonnegative and mismatched-high-bit negative scenarios also pass. This does not replace the recorded release blocker or establish an Alloy result."
+      "patched_checks": {
+        "summary": "With the isolated union-resolution fix in PR #161, Choco and Z3 enumerate the complete expected projection and every auxiliary bit/carry validates. The signed nonnegative and mismatched-high-bit negative scenarios also pass. This does not replace the recorded release blocker or establish an Alloy result."
+      }
     },
     {
       "id": "school-unsigned-columns",
@@ -4275,7 +4343,8 @@
             "alloy": "The separate UNSAT scenario exceeded the correctness-check deadline."
           }
         }
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-signed-columns",
@@ -4297,7 +4366,8 @@
       "semantic_relation": "Preserve all 32 input bits and the three modular equations. Interpret outputs as signed two's-complement words; no claim about defined ISO C signed-overflow behavior. Optional features encode bits; products and sums carry column by column, dropping overflow beyond bit 31. Each product column owns optional subclasses of a local abstract term; cardinality counts this subtype instead of a flat union.",
       "resource_limited": {
         "alloy": "Complete enumeration exceeded the correctness-check deadline; no complete solution-set claim on this backend."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-nonnegative-columns",
@@ -4326,7 +4396,8 @@
             "alloy": "The separate UNSAT scenario exceeded the correctness-check deadline."
           }
         }
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-klee-q1-columns",
@@ -4345,7 +4416,8 @@
         "https://smt.st/current_tree/equations/KLEE_eq/eq2_solver-queries.smt2",
         "https://smt.st/current_tree/equations/KLEE_eq/klee_eq2.c"
       ],
-      "semantic_relation": "Preserve the selected word projection of the independently scoped exported KLEE query. The export already fixes circle to 5; it is not the full generic C path formula. Project square only. Each product column owns optional subclasses of a local abstract term; cardinality counts this subtype instead of a flat union."
+      "semantic_relation": "Preserve the selected word projection of the independently scoped exported KLEE query. The export already fixes circle to 5; it is not the full generic C path formula. Project square only. Each product column owns optional subclasses of a local abstract term; cardinality counts this subtype instead of a flat union.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "school-klee-q2-columns",
@@ -4367,7 +4439,8 @@
       "semantic_relation": "Preserve the selected word projection of the independently scoped exported KLEE query. The export already fixes circle to 5; it is not the full generic C path formula. Project square and triangle. Each product column owns optional subclasses of a local abstract term; cardinality counts this subtype instead of a flat union.",
       "resource_limited": {
         "alloy": "Complete enumeration exceeded the correctness-check deadline; no complete solution-set claim on this backend."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "adder-gates",
@@ -4386,7 +4459,8 @@
         "https://smt.st/current_tree/basics/SAT/adder.cnf",
         "https://smt.st/current_tree/basics/SAT/truth1.tex"
       ],
-      "semantic_relation": "Optional features implement the three XOR gates and low-bit carry. Compare the full published truth table, including overflow."
+      "semantic_relation": "Optional features implement the three XOR gates and low-bit carry. Compare the full published truth table, including overflow.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "adder-integers",
@@ -4405,7 +4479,8 @@
         "https://smt.st/current_tree/basics/SAT/adder.cnf",
         "https://smt.st/current_tree/basics/SAT/truth1.tex"
       ],
-      "semantic_relation": "Bounded integer inputs and explicit modulo four implement the same two-bit relation. Compare the full published truth table, including overflow."
+      "semantic_relation": "Bounded integer inputs and explicit modulo four implement the same two-bit relation. Compare the full published truth table, including overflow.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "adder-gates-three",
@@ -4424,7 +4499,8 @@
         "https://smt.st/current_tree/basics/SAT/adder.cnf",
         "https://smt.st/current_tree/basics/SAT/truth1.tex"
       ],
-      "semantic_relation": "Optional features implement the three XOR gates and low-bit carry. Require both output bits true, as in the native CNF problem."
+      "semantic_relation": "Optional features implement the three XOR gates and low-bit carry. Require both output bits true, as in the native CNF problem.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "adder-integers-three",
@@ -4443,7 +4519,8 @@
         "https://smt.st/current_tree/basics/SAT/adder.cnf",
         "https://smt.st/current_tree/basics/SAT/truth1.tex"
       ],
-      "semantic_relation": "Bounded integer inputs and explicit modulo four implement the same two-bit relation. Require both output bits true, as in the native CNF problem."
+      "semantic_relation": "Bounded integer inputs and explicit modulo four implement the same two-bit relation. Require both output bits true, as in the native CNF problem.",
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-presence-board1",
@@ -4467,7 +4544,8 @@
       },
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-integers-board1",
@@ -4491,7 +4569,8 @@
       },
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-network-board1",
@@ -4517,7 +4596,8 @@
       },
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-presence-board2",
@@ -4541,7 +4621,8 @@
       },
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-integers-board2",
@@ -4565,7 +4646,8 @@
       },
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-presence-board3",
@@ -4589,7 +4671,8 @@
       },
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-integers-board3",
@@ -4613,7 +4696,8 @@
       },
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-presence-board4",
@@ -4637,7 +4721,8 @@
       },
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-integers-board4",
@@ -4661,7 +4746,8 @@
       },
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-presence-fragment",
@@ -4683,7 +4769,8 @@
         "choco": "Base consistency and both values of every hidden cell agree with the independent reference; every returned layout and auxiliary signal validates.",
         "z3": "Base consistency and both values of every hidden cell agree with the independent reference; every returned layout and auxiliary signal validates.",
         "alloy": "Base consistency and both values of every hidden cell agree with the independent reference; every returned layout and auxiliary signal validates."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-integers-fragment",
@@ -4705,7 +4792,8 @@
         "choco": "Base consistency and both values of every hidden cell agree with the independent reference; every returned layout and auxiliary signal validates.",
         "z3": "Base consistency and both values of every hidden cell agree with the independent reference; every returned layout and auxiliary signal validates.",
         "alloy": "Base consistency and both values of every hidden cell agree with the independent reference; every returned layout and auxiliary signal validates."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "popcount-two-of-eight",
@@ -4727,7 +4815,8 @@
         "choco": "Complete population-count input set and source blocking semantics agree.",
         "z3": "Complete population-count input set and source blocking semantics agree.",
         "alloy": "Complete population-count input set and source blocking semantics agree."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "popcount-two-of-eight-blocked",
@@ -4749,7 +4838,8 @@
         "choco": "Complete population-count input set and source blocking semantics agree.",
         "z3": "Complete population-count input set and source blocking semantics agree.",
         "alloy": "Complete population-count input set and source blocking semantics agree."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-presence-board1-complete",
@@ -4774,7 +4864,8 @@
       "checks": {
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-integers-board1-complete",
@@ -4799,7 +4890,8 @@
       "checks": {
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-presence-board2-complete",
@@ -4824,7 +4916,8 @@
       "checks": {
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-integers-board2-complete",
@@ -4849,7 +4942,8 @@
       "checks": {
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-presence-board3-complete",
@@ -4874,7 +4968,8 @@
       "checks": {
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-integers-board3-complete",
@@ -4899,7 +4994,8 @@
       "checks": {
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-presence-board4-complete",
@@ -4924,7 +5020,8 @@
       "checks": {
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "mines-integers-board4-complete",
@@ -4949,7 +5046,8 @@
       "checks": {
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
-      }
+      },
+      "checked_baseline": "0.6.1"
     },
     {
       "id": "sorting-presence-4",

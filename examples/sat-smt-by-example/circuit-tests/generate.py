@@ -4,7 +4,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
-from reference_problems import CIRCUIT_INPUTS, CIRCUIT_OUTPUTS, CIRCUIT_GATES, circuit_coverage
+from harness.problems.reference_problems import CIRCUIT_INPUTS, CIRCUIT_OUTPUTS, CIRCUIT_GATES, circuit_coverage
 
 
 def models():

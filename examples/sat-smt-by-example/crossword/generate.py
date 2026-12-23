@@ -5,7 +5,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
-from reference_problems import crossword_slots
+from harness.problems.reference_problems import crossword_slots
 
 
 def alternatives(terms):

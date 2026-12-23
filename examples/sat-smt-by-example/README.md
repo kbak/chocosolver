@@ -1177,10 +1177,6 @@ stored interpretations against the archive. Open-WBO itself has not been run.
 The generators' WCNF headers declare one fewer clause than they emit; this is
 recorded separately from the checked clause semantics.
 
-The preceding compression example, §14.1, has its optimizer source but lacks
-the recorded coverage inputs in the public directory. It remains pending;
-regenerated coverage would be a distinct instance.
-
 **Circuit tests.** Every input and gate output is an optional feature.
 Biconditionals define the AND, OR and XOR gates directly. Independent evaluation
 of all inputs also checks that the five primary output bits encode the product
@@ -1567,7 +1563,14 @@ repository root:
 ```sh
 python3 examples/sat-smt-by-example/verify.py
 python3 -m unittest discover -s examples/sat-smt-by-example -p 'test_*.py'
+python3 examples/sat-smt-by-example/study_status.py
 ```
+
+Internal problem oracles, strict decoders, and native replay helpers live under
+`harness/problems/` and `harness/native/`, with shared helpers in
+`harness/common.py` and schema tests under `tests/`. Both `verify.py` and
+`check_native.py` record diagnostic wall-clock `elapsed_seconds` for bottleneck
+triage alongside JAR hashes (`study_status.py --verify-report ... --native-report ...`).
 
 The runner uses the checkout's packaged JAR, with Choco and Z3 by default. Use
 `--jar` to select another build, `--backends choco,z3,alloy` to include Alloy, and

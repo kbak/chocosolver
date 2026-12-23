@@ -6,7 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
-from coverage_data import COVERAGE_VARIANTS, read_coverage_archive, group_coverage, coverage_candidates, coverage_clauses
+from harness.problems.coverage_data import COVERAGE_VARIANTS, read_coverage_archive, group_coverage, coverage_candidates, coverage_clauses
 
 
 def balanced(terms, operator):

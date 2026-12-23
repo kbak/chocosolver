@@ -6196,7 +6196,7 @@
       "review_notes": "Seven-byte final-NUL radix-ten source reviewed. Printed .0f-79 reaches missing power-table entry 6. A draft declarative parser and independent sequential checker are saved, but neither has completed compiler, solver or native validation; they are deliberately unregistered in the verified encoding manifest. The first-invalid-read profile is separate from binary64 output and the driver conversion. Resume by validating the draft, not by treating it as a checked example.",
       "draft_files": [
         "strtodx/parser.cfr",
-        "strtodx.py"
+        "harness/problems/strtodx.py"
       ]
     },
     {

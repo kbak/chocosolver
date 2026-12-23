@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 import time
 
-from reference_problems import expression_shapes, expression_shape, expression_solutions, expression_value
+from harness.problems.reference_problems import expression_shapes, expression_shape, expression_solutions, expression_value
 from verify import ROOT, invoke, project_expression, require
 
 spec = importlib.util.spec_from_file_location('generate_expressions', ROOT / 'missing-operators/generate.py')

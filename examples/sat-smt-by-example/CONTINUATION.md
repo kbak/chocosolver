@@ -1,10 +1,18 @@
 # Continuing the SAT/SMT by Example study
 
 This is a checkpoint of an ongoing study, not a finished collection or a
-benchmark release. The repository branch is based on `release-0-6-2`; recorded
-solver outcomes use the released Java Clafer **0.6.1** unless an individual
-record explicitly identifies a patched build. Changing the branch base does
-not revalidate those results against newer tools.
+benchmark release. The repository branch is based on `release-0-6-2`; earlier
+recorded solver outcomes preserve `checked_baseline: "0.6.1"`, and new or
+rechecked outcomes against the `release-0-6-2` branch record their exact build
+baseline (e.g. `0.6.2-dev+627ce7be`). Never silently relabel `0.6.1` results as
+newer builds without rerunning them.
+
+Helper modules are organized under `harness/common.py`, `harness/problems/` and
+`harness/native/`, leaving top-level entry points `verify.py`,
+`verify_expressions.py`, `check_native.py`, `study_status.py` and
+`test_reference.py` (with additional modular unit tests under `tests/`). Both
+`verify.py` and `check_native.py` record diagnostic wall-clock `elapsed_seconds`
+to highlight solver-vs-native bottlenecks.
 
 Read `README.md`, `traceability.json` and `encodings.json` before extending the
 collection. Apply the `clafer-modeling` skill from

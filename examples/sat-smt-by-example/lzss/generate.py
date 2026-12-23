@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from lzss import copy_options
+from harness.problems.lzss import copy_options
 
 TARGET = b'Buffalo buffalo Buffalo'
 

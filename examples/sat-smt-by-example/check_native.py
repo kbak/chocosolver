@@ -17,31 +17,32 @@ import subprocess
 import sys
 import tempfile
 import tarfile
+import time
 import importlib.util
 import ast
 from unittest.mock import patch
-from coverage_data import coverage_candidates, coverage_clauses
-from minesweeper_native import check_smt_or_cnf, check_network, check_population_fixtures, check_brute
-from sorting_networks import evaluate_network, sorting_probes
-from floor_ceiling_native import check_floor_native
-from fixed_point import add_accepts, equation_accepts, classifier as fixed_classifier, probes as fixed_probes
-from xml_digits import ranges as xml_ranges, original_result as xml_original, accepted_inputs as xml_inputs
-from xml_smt import symbolic_flags as xml_symbolic_flags, literal_flags as xml_literal_flags
-from de_bruijn import MAGIC as DE_BRUIJN_MAGIC, windows as de_bruijn_windows, validate_word as validate_de_bruijn
-from latin_native import check as check_latin_native
-from mols_native import check as check_mols_native
-from knuth_native import check as check_knuth_native
-from transversal_native import check as check_transversal_native
-from latin_schedule_source import check as check_schedule_source
-from c_unit_native import check as check_c_unit_native
-from base64_native import check as check_base64_native
-from unix_time_native import check as check_time_native
-from calculator_native import check as check_calculator_native
-from lzss_native import check as check_lzss_native
+from harness.problems.coverage_data import coverage_candidates, coverage_clauses
+from harness.native.minesweeper_native import check_smt_or_cnf, check_network, check_population_fixtures, check_brute
+from harness.problems.sorting_networks import evaluate_network, sorting_probes
+from harness.native.floor_ceiling_native import check_floor_native
+from harness.problems.fixed_point import add_accepts, equation_accepts, classifier as fixed_classifier, probes as fixed_probes
+from harness.problems.xml_digits import ranges as xml_ranges, original_result as xml_original, accepted_inputs as xml_inputs
+from harness.problems.xml_smt import symbolic_flags as xml_symbolic_flags, literal_flags as xml_literal_flags
+from harness.problems.de_bruijn import MAGIC as DE_BRUIJN_MAGIC, windows as de_bruijn_windows, validate_word as validate_de_bruijn
+from harness.native.latin_native import check as check_latin_native
+from harness.native.mols_native import check as check_mols_native
+from harness.native.knuth_native import check as check_knuth_native
+from harness.native.transversal_native import check as check_transversal_native
+from harness.native.latin_schedule_source import check as check_schedule_source
+from harness.native.c_unit_native import check as check_c_unit_native
+from harness.native.base64_native import check as check_base64_native
+from harness.native.unix_time_native import check as check_time_native
+from harness.native.calculator_native import check as check_calculator_native
+from harness.native.lzss_native import check as check_lzss_native
 import itertools
 
 from verify import ROOT, purchases, require, subset_solutions, sudoku_solutions, validate_sudoku, validate_pour_path, validate_nonogram
-from reference_problems import (
+from harness.problems.reference_problems import (
     COMMITTEES, animal_weights, committee_schedules, menu_orders,
     queen_boards, workshop_plans, fred_verdicts, alphametic_solutions,
     assignment_solutions, assignment_cost, minimum_backup_selections,
@@ -1879,18 +1880,21 @@ def main():
     for kind in SOURCES:
         if not re.search(args.filter, kind):
             continue
+        started = time.monotonic()
         process = subprocess.run(
             [sys.executable, str(Path(__file__).resolve()), '--worker', kind,
              '--sources', str(args.sources.resolve())],
             capture_output=True, text=True, timeout=args.timeout, check=True)
-        report.append(json.loads(process.stdout))
+        row = json.loads(process.stdout)
+        row['elapsed_seconds'] = round(time.monotonic() - started, 3)
+        report.append(row)
         # Each row is an independent completed case. Preserve it if a later
         # source check is interrupted; missing cases have no reported outcome.
         args.report.parent.mkdir(parents=True, exist_ok=True)
         pending = args.report.with_suffix(args.report.suffix + '.partial')
         pending.write_text(json.dumps(report, indent=2) + '\n')
         pending.replace(args.report)
-        print(f"{kind}: {report[-1]['status']}", flush=True)
+        print(f"{kind}: {row['status']} ({row['elapsed_seconds']:.2f}s)", flush=True)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     require(bool(report), 'Filter selected no source checks')
     args.report.write_text(json.dumps(report, indent=2) + '\n')

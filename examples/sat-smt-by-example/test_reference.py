@@ -13,44 +13,44 @@ from math import comb
 from itertools import combinations, permutations, product
 from unittest.mock import patch
 from check_native import finite_dfa_language, smt_expressions, render_smt, parse_arithmetic_expression, parse_operator_profile, operator_bindings
-from coverage_data import COVERAGE_VARIANTS, coverage_candidates, coverage_clauses, group_coverage, read_coverage_archive
-from minesweeper_data import minesweeper_analysis, validate_mines, mine_witness
-from minesweeper_native import dimacs as mine_dimacs
+from harness.problems.coverage_data import COVERAGE_VARIANTS, coverage_candidates, coverage_clauses, group_coverage, read_coverage_archive
+from harness.problems.minesweeper_data import minesweeper_analysis, validate_mines, mine_witness
+from harness.native.minesweeper_native import dimacs as mine_dimacs
 from verify import check_mine_classification
 from verify import check_sorting_probes, check_sorting_consistency
-from sorting_networks import evaluate_network, project_sorting, sorting_expected, sorting_probes, network_pairs, integer_constant
-from floor_ceiling import inequality_holds, equation_holds, additivity_witness, project_floor, check_floor_case
-from floor_ceiling_native import word_floor, word_ceiling, word_divide
-from fixed_point import (equation_accepts, classifier as fixed_classifier, add_accepts,
+from harness.problems.sorting_networks import evaluate_network, project_sorting, sorting_expected, sorting_probes, network_pairs, integer_constant
+from harness.problems.floor_ceiling import inequality_holds, equation_holds, additivity_witness, project_floor, check_floor_case
+from harness.native.floor_ceiling_native import word_floor, word_ceiling, word_divide
+from harness.problems.fixed_point import (equation_accepts, classifier as fixed_classifier, add_accepts,
                          division_values, decode_division, project_fixed, check_fixed_case)
-from xml_digits import (original_result as xml_original, optimized_execution as xml_optimized,
+from harness.problems.xml_digits import (original_result as xml_original, optimized_execution as xml_optimized,
                         accepted_inputs as xml_inputs, project_xml, check_xml_case)
-from xml_smt import literal_flags, flow_differs, project_smt, check_smt_case
-from de_bruijn import (MAGIC as DE_BRUIJN_MAGIC, windows as de_bruijn_windows,
+from harness.problems.xml_smt import literal_flags, flow_differs, project_smt, check_smt_case
+from harness.problems.de_bruijn import (MAGIC as DE_BRUIJN_MAGIC, windows as de_bruijn_windows,
                       validate_word as validate_de_bruijn, decode as decode_de_bruijn,
                       check_case as check_de_bruijn)
-from latin_squares import (PRINTED as LATIN_PRINTED, squares as latin_squares, validate as validate_latin,
+from harness.problems.latin_squares import (PRINTED as LATIN_PRINTED, squares as latin_squares, validate as validate_latin,
                           decode as decode_latin, check_case as check_latin)
-from orthogonal_latin import pairs as orthogonal_pairs, validate_pair, decode as decode_pair
-from latin_mates import mates as latin_mates, canonical_mate, transform_mate, transversals
-from knuth_mates import (validate_fixture as validate_knuth_fixture, complete_mates,
+from harness.problems.orthogonal_latin import pairs as orthogonal_pairs, validate_pair, decode as decode_pair
+from harness.problems.latin_mates import mates as latin_mates, canonical_mate, transform_mate, transversals
+from harness.problems.knuth_mates import (validate_fixture as validate_knuth_fixture, complete_mates,
                          check_case as check_knuth_mates)
-from transversal_mates import selection as transversal_selection, decode as decode_cover
-from latin_schedules import (complete as complete_schedules, coverage as schedule_coverage,
+from harness.problems.transversal_mates import selection as transversal_selection, decode as decode_cover
+from harness.problems.latin_schedules import (complete as complete_schedules, coverage as schedule_coverage,
                              validate_schedule, decode as decode_schedule)
-from html_color import (PRINTED as COLOR_PRINTED, NAMES as COLOR_NAMES,
+from harness.problems.html_color import (PRINTED as COLOR_PRINTED, NAMES as COLOR_NAMES,
                         classify as classify_color, route as color_route,
                         decode as decode_color, check_case as check_color)
-from c_strcmp import expected as strcmp_expected, decode as decode_strcmp
-from base64_decoder import (ALPHABET as B64_ALPHABET, PREFIX as B64_PREFIX, accepted as base64_accepted,
+from harness.problems.c_strcmp import expected as strcmp_expected, decode as decode_strcmp
+from harness.problems.base64_decoder import (ALPHABET as B64_ALPHABET, PREFIX as B64_PREFIX, accepted as base64_accepted,
                             decode as decode_base64, check_case as check_base64)
-from base64_native import source_length as base64_source_length
-import unix_time as time_examples
-import calculator as calculator_examples
-import lzss as lzss_examples
+from harness.native.base64_native import source_length as base64_source_length
+import harness.problems.unix_time as time_examples
+import harness.problems.calculator as calculator_examples
+import harness.problems.lzss as lzss_examples
 
 from verify import ROOT, check_catalog, invoke, check_golf_cover, project, project_expression, purchases, subset_solutions, sudoku_solutions, validate_sudoku, validate_pour_path, validate_nonogram
-from reference_problems import (
+from harness.problems.reference_problems import (
     animal_weights, committee_schedules, menu_orders, queen_boards, queen_orbit, workshop_plans,
     alphametic_solutions, fred_verdicts, assignment_solutions, assignment_cost,
     maximum_cliques, minimum_backup_selections,
