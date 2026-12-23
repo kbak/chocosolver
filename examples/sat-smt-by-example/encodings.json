@@ -13290,6 +13290,927 @@
         "alloy": "Passed complete Chapter 23 Toy Solvers workload on 0.6.2-dev+627ce7be (2.90s)."
       },
       "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "proof-xor-bizarre-64",
+      "section": "subsection.4.1.1",
+      "model": "proofs/xor/bizarre-64-equiv.cfr",
+      "projection": null,
+      "workload": "proofs",
+      "proof_case": "proof-xor-bizarre-64",
+      "backends": [
+        "z3",
+        "alloy",
+        "choco"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/proofs/XOR_EN.tex",
+        "https://smt.st/current_tree/proofs/XOR_SAT/main_EN.tex",
+        "https://smt.st/current_tree/proofs/XOR_SAT/XOR_SAT.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Full 64-bit bitwise equivalence of (x+y)-((x&y)<<1) and XOR_SAT chk2 (-(x&y)<<1)+x+y against x^y over all 2^128 inputs, plus SAT counterexamples for the 32-bit 0xFFFFFFFE bug (\u00a74.1) and XOR_SAT/main_EN.tex prose sign typo (x&y)*2-(x+y) (\u00a74.2).",
+      "checks": {
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (4.71s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (71.64s)."
+      },
+      "resource_limited": {
+        "choco": "Timed out at 30s per-process limit on 0.6.2-dev+627ce7be (31.27s total)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "proof-xor-bizarre-mul8",
+      "section": "section.4.2",
+      "model": "proofs/xor/mul8-equiv.cfr",
+      "projection": null,
+      "workload": "proofs",
+      "proof_case": "proof-xor-bizarre-mul8",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/proofs/XOR_SAT/main_EN.tex",
+        "https://smt.st/current_tree/proofs/XOR_SAT/XOR_SAT.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 8-bit shift-add multiplier miter from XOR_SAT.py::chk1 proving low8((x&y)*0xFE)+x+y == x^y over all 2^16 pairs after a concrete consistency check.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.69s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.31s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (3.95s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "proof-xor-quantified",
+      "section": "subsection.4.1.2",
+      "model": "proofs/xor/quantified-4bit-valid.cfr",
+      "projection": null,
+      "workload": "proofs",
+      "proof_case": "proof-xor-quantified",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/proofs/XOR_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Direct Clafer universal-quantifier (`all a; b : Nibble`) formulation of \u00a74.1.2 proving (a+b-2*(a&b)) mod 16 = a^b for all 16x16 4-bit words (SAT) and falsifying the corrupted factor k=1 (UNSAT).",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.21s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.44s)."
+      },
+      "resource_limited": {
+        "alloy": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (76.90s total)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "proof-dietz-unsigned-64",
+      "section": "section.4.3",
+      "model": "proofs/dietz/unsigned-64-equiv.cfr",
+      "projection": null,
+      "workload": "proofs",
+      "proof_case": "proof-dietz-unsigned-64",
+      "backends": [
+        "z3",
+        "alloy",
+        "choco"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/proofs/Dietz_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Full 64-bit unsigned Dietz floor-average equivalence (x&y)+((x^y)>>u 1) == ((0::x + 0::y)>>u 1) over all 2^128 inputs, plus SAT counterexample proving the Aha! >>s output printed in Dietz_EN.tex fails unsigned 64-bit averaging.",
+      "checks": {
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.75s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (44.68s)."
+      },
+      "resource_limited": {
+        "choco": "Timed out at 30s per-process limit on 0.6.2-dev+627ce7be (31.21s total)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "proof-swap-addsub",
+      "section": "subsection.4.4.1",
+      "model": "proofs/swap/addsub-bv32-equiv.cfr",
+      "projection": null,
+      "workload": "proofs",
+      "proof_case": "proof-swap-addsub",
+      "backends": [
+        "z3",
+        "alloy",
+        "choco"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/proofs/XOR_swap_EN.tex",
+        "https://smt.st/current_tree/proofs/XOR_swap2.smt",
+        "https://smt.st/current_tree/proofs/XOR_swap3.smt",
+        "https://smt.st/current_tree/proofs/xor_swap_Z3_check.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Proves both QF_LIA (XOR_swap3.smt) and 32-bit wrapping BV (XOR_swap2.smt) ADD/SUB swap correctness, plus exposes that xor_swap_Z3_check.py's weak check (init_X^init_Y != X^Y) fails to refute a broken no-op swap.",
+      "checks": {
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (3.48s)."
+      },
+      "resource_limited": {
+        "alloy": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (61.01s total).",
+        "choco": "Timed out at 30s per-process limit on 0.6.2-dev+627ce7be (32.09s total)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "proof-simplify-z3",
+      "section": "section.4.5",
+      "model": "proofs/simplify/z3-quad-equiv.cfr",
+      "projection": null,
+      "workload": "proofs",
+      "proof_case": "proof-simplify-z3",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/proofs/simplify1.tex",
+        "https://smt.st/current_tree/proofs/simp.py",
+        "https://smt.st/current_tree/proofs/simp.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Proves semantic equivalence of all three Z3 simplify() input/output pairs in simp.py (linear sum, inequality, and quadratic conjunction); Z3 proves over unbounded Z^2 while Choco/Alloy verify bounded integer ranges.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.74s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.05s)."
+      },
+      "unsupported": {
+        "alloy": "Alloy's fixed-width signed integers wrap on unconstrained x+2*x and x*x, causing spurious order counterexamples."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "proof-simplify-hexrays",
+      "section": "section.4.6",
+      "model": "proofs/simplify/hexrays-int-equiv.cfr",
+      "projection": null,
+      "workload": "proofs",
+      "proof_case": "proof-simplify-hexrays",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/proofs/simplify2.tex",
+        "https://smt.st/current_tree/proofs/simplify.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Proves Hex-Rays condition ((x!=7 || y!=0) && (x<6 || x>7)) <=> (x!=6 && x!=7) over integers (unbounded Z^2 on Z3, bounded on Choco/Alloy).",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (0.83s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (0.99s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.36s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "proof-simplify-hexrays-real",
+      "section": "section.4.6",
+      "model": "proofs/simplify/hexrays-real-counterexample.cfr",
+      "projection": null,
+      "workload": "proofs",
+      "proof_case": "proof-simplify-hexrays-real",
+      "backends": [
+        "z3"
+      ],
+      "unsupported": {
+        "choco": "Exact real type is Z3-only.",
+        "alloy": "Exact real type is Z3-only."
+      },
+      "sources": [
+        "https://smt.st/current_tree/proofs/simplify2.tex",
+        "https://smt.st/current_tree/proofs/simplify.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Z3 exact-real counterexample proving the Hex-Rays simplification fails over R (any x in (6, 7)), explaining why Mathematica does not automatically collapse (x<6 || x>7) without an integer domain assumption.",
+      "checks": {
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (0.51s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "proof-bitrev-64",
+      "section": "section.4.7",
+      "model": "proofs/bitrev/bitrev64-involutory.cfr",
+      "projection": null,
+      "workload": "proofs",
+      "proof_case": "proof-bitrev-64",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/proofs/bitrev/main_EN.tex",
+        "https://smt.st/current_tree/proofs/bitrev/bitrev_Z3.py",
+        "https://smt.st/current_tree/proofs/bitrev/bitrev_MK85.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Full 64-bit bitwise equivalence of CADO-NFS bitrev64, Russian-doll bitrev64_unoptimized, direct bit reversal rev64, and involutory roundtrip bitrev64(bitrev64_unoptimized(x))==x over all 2^64 inputs.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.85s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.12s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (4.51s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "proof-ite-equiv",
+      "section": "section.4.9",
+      "model": "proofs/ite/ite-equiv.cfr",
+      "projection": null,
+      "workload": "proofs",
+      "proof_case": "proof-ite-equiv",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/proofs/ITE_equiv_EN.tex",
+        "https://smt.st/current_tree/proofs/ITE_equiv.smt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Complete 32-row truth-table enumeration and UNSAT counterexample proof of Kroening & Strichman Problem 2.3 nested-ITE equivalence.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.41s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.09s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.48s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "proof-branchless-abs-32",
+      "section": "section.4.10",
+      "model": "proofs/abs/abs32-equiv.cfr",
+      "projection": null,
+      "workload": "proofs",
+      "proof_case": "proof-branchless-abs-32",
+      "backends": [
+        "z3",
+        "alloy",
+        "choco"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/proofs/abs_EN.tex",
+        "https://smt.st/current_tree/proofs/abs.smt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Full 32-bit two's-complement equivalence of Henry Warren's branchless (x^y)-y (y=x>>s 31) against (x<s 0 ? -x : x) over all 2^32 inputs including INT_MIN wrap consistency.",
+      "checks": {
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.44s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (8.64s)."
+      },
+      "resource_limited": {
+        "choco": "Timed out at 30s per-process limit on 0.6.2-dev+627ce7be (34.29s total)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "proof-branchless-minmax-32",
+      "section": "section.4.11",
+      "model": "proofs/minmax/minmax32-signed-equiv.cfr",
+      "projection": null,
+      "workload": "proofs",
+      "proof_case": "proof-branchless-minmax-32",
+      "backends": [
+        "z3",
+        "alloy",
+        "choco"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/proofs/minmax_EN.tex",
+        "https://smt.st/current_tree/proofs/minmax.smt",
+        "https://smt.st/current_tree/proofs/minmax_signed.smt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Full 32-bit equivalence of branchless min/max (y^((x^y)&-(x<y)), x^((x^y)&-(x<y))) for both unsigned (minmax.smt) and signed (minmax_signed.smt) orderings over all 2^64 pairs.",
+      "checks": {
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (3.39s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (19.43s)."
+      },
+      "resource_limited": {
+        "choco": "Timed out at 30s per-process limit on 0.6.2-dev+627ce7be (31.02s total)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "proof-haszero-32",
+      "section": "section.4.12",
+      "model": "proofs/haszero/haszero32-converse-dir.cfr",
+      "projection": null,
+      "workload": "proofs",
+      "proof_case": "proof-haszero-32",
+      "backends": [
+        "z3",
+        "alloy",
+        "choco"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/proofs/nozerobytes_EN.tex",
+        "https://smt.st/current_tree/proofs/nozerobytes.smt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Full 32-bit biconditional proof of haszero(v)=((v-0x01010101)&~v&0x80808080)!=0 <=> HasZeroByte, covering both nozerobytes.smt's forward check and the omitted converse (soundness), plus a dropped-~v mutation proving the source check alone misses false positives.",
+      "checks": {
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (4.09s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (15.22s).",
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (6.82s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "proof-bvashr-32",
+      "section": "section.4.13",
+      "model": "proofs/bvashr/bvashr32-equiv.cfr",
+      "projection": null,
+      "workload": "proofs",
+      "proof_case": "proof-bvashr-32",
+      "backends": [
+        "z3",
+        "alloy",
+        "choco"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/proofs/bvashr_EN.tex",
+        "https://smt.st/current_tree/proofs/bvashr.smt",
+        "https://smt.st/current_tree/proofs/bvashr_part.c"
+      ],
+      "status": "checked",
+      "semantic_relation": "Full 32-bit equivalence of MK85's 5-stage arithmetic barrel right shifter (bvashr_part.c) against ((x+0x80000000)>>u n)-(0x80000000>>u n) over all 2^32 x 32 inputs (0<=n<=31), plus SAT counterexample proving guard n<=31 is necessary when compared to bvashr_part.c's n>=32 sign-fill.",
+      "checks": {
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.81s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (23.39s)."
+      },
+      "resource_limited": {
+        "choco": "Timed out at 30s per-process limit on 0.6.2-dev+627ce7be (32.09s total)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "maxsat-gcd-14-8",
+      "section": "subsection.14.4.1",
+      "model": "gcd-lcm/gcd-14-8-optimize.cfr",
+      "projection": null,
+      "workload": "maxsat_extra",
+      "maxsat_extra_case": "maxsat-gcd-14-8",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Alloy backend does not support optimization objectives; see maxsat-gcd-alloy."
+      },
+      "sources": [
+        "https://smt.st/current_tree/MaxSxT/GCD_LCM/GCD_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact MaxSMT/optimization encoding of x*g=14, y*g=8 maximizing g: enumerates both common divisors {1, 2}, certifies unique optimum (x=7, y=4, g=2), and proves g>2 UNSAT.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.29s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.65s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "maxsat-gcd-300",
+      "section": "subsection.14.4.1",
+      "model": "gcd-lcm/gcd-300-optimize.cfr",
+      "projection": null,
+      "workload": "maxsat_extra",
+      "maxsat_extra_case": "maxsat-gcd-300",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Alloy backend does not support optimization objectives; see maxsat-gcd-alloy."
+      },
+      "sources": [
+        "https://smt.st/current_tree/MaxSxT/GCD_LCM/GCD_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact MaxSMT/optimization encoding of x*g=300, y*g=333, z*g=900 maximizing g: enumerates both common divisors {1, 3}, certifies unique optimum (100, 111, 300, g=3), and proves g>3 UNSAT.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.30s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.58s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "maxsat-gcd-alloy",
+      "section": "subsection.14.4.1",
+      "model": "gcd-lcm/gcd-14-8-feasible.cfr",
+      "projection": null,
+      "workload": "maxsat_extra",
+      "maxsat_extra_case": "maxsat-gcd-alloy",
+      "backends": [
+        "alloy"
+      ],
+      "unsupported": {
+        "choco": "Decision-only Alloy companion; Choco checks maxsat-gcd-14-8 and maxsat-gcd-300 with objectives.",
+        "z3": "Decision-only Alloy companion; Z3 checks maxsat-gcd-14-8 and maxsat-gcd-300 with objectives."
+      },
+      "sources": [
+        "https://smt.st/current_tree/MaxSxT/GCD_LCM/GCD_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Non-optimizing Alloy companion proving complete divisor set {1, 2} and g>2 UNSAT for GCD(14,8)=2 (GCD(300,333,900) 11-bit multiplication hits Alloy's 60s bitblasting limit).",
+      "checks": {
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.63s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "maxsat-lcm-4-6",
+      "section": "subsection.14.4.2",
+      "model": "gcd-lcm/lcm-4-6-optimize.cfr",
+      "projection": null,
+      "workload": "maxsat_extra",
+      "maxsat_extra_case": "maxsat-lcm-4-6",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Alloy backend does not support optimization objectives; see maxsat-lcm-alloy."
+      },
+      "sources": [
+        "https://smt.st/current_tree/MaxSxT/GCD_LCM/LCM_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Both multiplicative (4*x=lcm, 6*y=lcm) and modulo (lcm%4=0, lcm%6=0) optimization encodings of LCM(4,6)=12: enumerates all 5 multiples <=60, certifies unique minimum (x=3, y=2, lcm=12), and proves lcm<12 UNSAT.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (1.70s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.05s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "maxsat-lcm-alloy",
+      "section": "subsection.14.4.2",
+      "model": "gcd-lcm/lcm-4-6-feasible.cfr",
+      "projection": null,
+      "workload": "maxsat_extra",
+      "maxsat_extra_case": "maxsat-lcm-alloy",
+      "backends": [
+        "alloy"
+      ],
+      "unsupported": {
+        "choco": "Decision-only Alloy companion; Choco checks maxsat-lcm-4-6 with objectives.",
+        "z3": "Decision-only Alloy companion; Z3 checks maxsat-lcm-4-6 with objectives."
+      },
+      "sources": [
+        "https://smt.st/current_tree/MaxSxT/GCD_LCM/LCM_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Non-optimizing Alloy companion enumerating all 5 positive common multiples of 4 and 6 up to 60 and proving lcm<12 UNSAT.",
+      "checks": {
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.67s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "circuit-fanout-optimize",
+      "section": "section.14.3.fanout",
+      "model": "circuit-tests/fanout-optimize.cfr",
+      "projection": null,
+      "workload": "maxsat_extra",
+      "maxsat_extra_case": "circuit-fanout-optimize",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Alloy backend does not support optimization objectives; see circuit-fanout-five."
+      },
+      "sources": [
+        "https://smt.st/current_tree/MaxSxT/fault_check/main.tex",
+        "https://smt.st/current_tree/MaxSxT/fault_check/circuit.png"
+      ],
+      "status": "checked",
+      "semantic_relation": "Full 50-wire/branch single-stuck-at fault model of Knuth TAOCP 7.2.2.2 Fig. 40 (primary inputs, sub-stems, gate outputs, and all 28 fanout branches): symbolically proves (s->q stuck at 1) is locally activated yet always masked by p=1 (undetectable), proves 4 vectors UNSAT, and certifies Knuth's exact minimum of 5 test vectors across all 99 detectable faults.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (4.80s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.92s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "circuit-fanout-five",
+      "section": "section.14.3.fanout",
+      "model": "circuit-tests/fanout-five.cfr",
+      "projection": null,
+      "workload": "maxsat_extra",
+      "maxsat_extra_case": "circuit-fanout-five",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/MaxSxT/fault_check/main.tex",
+        "https://smt.st/current_tree/MaxSxT/fault_check/circuit.png"
+      ],
+      "status": "checked",
+      "semantic_relation": "Cardinality-bounded companion for section.14.3.fanout proving (s->q=1) undetectable, #Trial=4 UNSAT, and #Trial=5 SAT across Choco, Z3, and Alloy.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (4.42s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.85s)."
+      },
+      "resource_limited": {
+        "alloy": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (62.55s total)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "eq-xkcd-bv16",
+      "section": "subsection.3.2.2",
+      "model": "menu/smt-bv16.cfr",
+      "projection": null,
+      "workload": "equations_extra",
+      "eq_extra_case": "eq-xkcd-bv16",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Intermediate 16-bit costs up to 32700 exceed Alloy's practical bitwidth (17-bit needed)."
+      },
+      "sources": [
+        "https://smt.st/current_tree/equations/xkcd287/main_EN.tex",
+        "https://smt.st/current_tree/equations/xkcd287/xkcd287.smt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Faithful uniform-bound (0 <= a..f < 16) formulation of xkcd287.smt matching its exact 2-solution enumeration {(7,0,0,0,0,0), (1,0,0,2,0,1)} with zero 16-bit wraparound.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (0.46s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (0.54s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "eq-modinv-16",
+      "section": "section.3.7",
+      "model": "modinv/modinv-16-true-inv3.cfr",
+      "projection": null,
+      "workload": "equations_extra",
+      "eq_extra_case": "eq-modinv-16",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/equations/modinv/main_EN.tex",
+        "https://smt.st/current_tree/equations/modinv/modinv.smt",
+        "https://smt.st/current_tree/equations/modinv/modinv.correct"
+      ],
+      "status": "checked",
+      "semantic_relation": "16-bit bitwise shift-add multiplier encoding of modinv.smt: proves unmasked 0x1236*m==0x0612 has 2 solutions {0x2AAB, 0xAAAB}, exposes that modinv.smt's MSB mask picks 0x2AAB where 3*0x2AAB==0x8001 != 1, proves unique true inverse 3*m==1 is 0xAAAB, and proves 10*m==1 UNSAT.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.74s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.61s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (7.28s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "eq-modinv-32",
+      "section": "section.3.7",
+      "model": "modinv/modinv-32-div3-lia.cfr",
+      "projection": null,
+      "workload": "equations_extra",
+      "eq_extra_case": "eq-modinv-32",
+      "backends": [
+        "z3"
+      ],
+      "unsupported": {
+        "choco": "32-bit unsigned modulus 2^32 exceeds Choco's 32-bit signed integer bounds.",
+        "alloy": "32-bit unsigned modulus 2^32 exceeds Alloy's fixed bitwidth."
+      },
+      "sources": [
+        "https://smt.st/current_tree/equations/modinv/main_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Unbounded LIA Z3 encoding of \u00a73.7's 32-bit Z3Py listing: proves (0x1234567*3)*m == 0x1234567 (mod 2^32) uniquely yields m=0xAAAAAAAB (because 0x1234567 is odd) and proves divisor 10 UNSAT.",
+      "checks": {
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.82s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "eq-klee-paths",
+      "section": "problem.3.8.c-programs",
+      "model": "school-equations/klee-eq1-paths.cfr",
+      "projection": null,
+      "workload": "equations_extra",
+      "eq_extra_case": "eq-klee-paths",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/equations/KLEE_eq/klee_eq1.c",
+        "https://smt.st/current_tree/equations/KLEE_eq/klee_eq2.c",
+        "https://smt.st/current_tree/equations/KLEE_eq/main_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Control-flow path-condition model of klee_eq1.c (verifying reachability of all 3 early-return paths ret1/ret2/ret3 and unique (5,2,1) reachability of assert(0)) vs klee_eq2.c (klee_assume pruning ret1..ret3) over bounded mathematical integers [-10,10]; C-to-LLVM/KLEE execution itself is not invoked.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.40s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.88s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (4.48s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "eq-knuth-114a",
+      "section": "problem.3.10.knuth-a",
+      "model": "minesweeper/knuth114a-stage3.cfr",
+      "projection": null,
+      "workload": "equations_extra",
+      "eq_extra_case": "eq-knuth-114a",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/equations/minesweeper/4_Knuth/main_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 25x30 subgrid geometry (only interior clues with full 8-neighborhood inside 1..9 x 21..30, no invented boundary) reproducing all three stages of Knuth TAOCP 7.2.2.2 Ex 114(a): 28 completions at state (gamma) forcing {(3,23)=0,(7,23)=0,(7,24)=1,(7,25)=0}, 8 completions after n[7,23]=n[7,25]=5 forcing {(4,24)=0,(5,24)=0}, and unique completion after n[4,24]=n[5,24]=2 determining all 13 gray cells.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.47s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.90s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (4.61s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "eq-spreadsheet-test1",
+      "section": "subsection.3.11.1",
+      "model": "spreadsheet/test1.cfr",
+      "projection": null,
+      "workload": "equations_extra",
+      "eq_extra_case": "eq-spreadsheet-test1",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Cell C3 = 83383 requires 18-bit signed Alloy integers."
+      },
+      "sources": [
+        "https://smt.st/current_tree/equations/spreadsheet/main_EN.tex",
+        "https://smt.st/current_tree/equations/spreadsheet/spreadsheet_Z3_1.py",
+        "https://smt.st/current_tree/equations/spreadsheet/test1",
+        "https://smt.st/current_tree/equations/spreadsheet/test1_result"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 3x4 micro-spreadsheet equation system reproducing test1_result (A3=82041, C2=1342, C3=83383) as unique solution.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (0.48s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (0.56s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "eq-spreadsheet-circular",
+      "section": "subsection.3.11.2",
+      "model": "spreadsheet/circular-diag-one.cfr",
+      "projection": null,
+      "workload": "equations_extra",
+      "eq_extra_case": "eq-spreadsheet-circular",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Signed intermediate C0*123 wraps under Alloy bitwidth."
+      },
+      "sources": [
+        "https://smt.st/current_tree/equations/spreadsheet/main_EN.tex",
+        "https://smt.st/current_tree/equations/spreadsheet/spreadsheet_Z3_2.py",
+        "https://smt.st/current_tree/equations/spreadsheet/test_circular",
+        "https://smt.st/current_tree/equations/spreadsheet/test_circular2"
+      ],
+      "status": "checked",
+      "semantic_relation": "Proves test_circular UNSAT over Z, declaratively isolates its minimal unsat core {C0, C1} via optional cell-drop relaxation (dropping 1 cell must drop C0 or C1; keeping both stays UNSAT), and validates both printed solutions of consistent cycle test_circular2 (C0=0/C1=-123 and C0=-1/C1=-124).",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.55s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.81s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "eq-spreadsheet-circular-real",
+      "section": "subsection.3.11.2",
+      "model": "spreadsheet/circular-real.cfr",
+      "projection": null,
+      "workload": "equations_extra",
+      "eq_extra_case": "eq-spreadsheet-circular-real",
+      "backends": [
+        "z3"
+      ],
+      "unsupported": {
+        "choco": "Exact real type is Z3-only.",
+        "alloy": "Exact real type is Z3-only."
+      },
+      "sources": [
+        "https://smt.st/current_tree/equations/spreadsheet/test_circular",
+        "https://smt.st/current_tree/equations/spreadsheet/main_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact-real companion showing that test_circular's integer-UNSAT cycle (C0=C1+123, C1=C0*123) has unique rational solution C0=-123/122, C1=-15129/122 over R.",
+      "checks": {
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (0.56s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "eq-spreadsheet-dag56",
+      "section": "subsection.3.11.3",
+      "model": "spreadsheet/dag-56.cfr",
+      "projection": null,
+      "workload": "equations_extra",
+      "eq_extra_case": "eq-spreadsheet-dag56",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "56-cell DAG values require >12-bit Alloy integers."
+      },
+      "sources": [
+        "https://smt.st/current_tree/equations/spreadsheet/main_EN.tex",
+        "https://smt.st/current_tree/equations/spreadsheet/math.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Deterministic 7x8 = 56-cell acyclic DAG spreadsheet stress test matching math.tex's WIDTH=7, HEIGHT=8, {+,-,*} topology with unique exact evaluation verified against a Python reference evaluator.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (0.72s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (0.64s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "eq-blackbox-4x4",
+      "section": "section.3.12.black-box",
+      "model": "tomography/black-box-4x4.cfr",
+      "projection": null,
+      "workload": "equations_extra",
+      "eq_extra_case": "eq-blackbox-4x4",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/equations/tomo/main_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact Eric Solomon Black Box ray-tracing physics (entry hit, edge reflection, 90-degree deflection, 180-degree U-turn reflection, and pass-through) reconstructing a unique 2-atom 4x4 board {(1,1),(1,3)} solely from its 16 perimeter ray observations.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (13.89s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (8.98s)."
+      },
+      "resource_limited": {
+        "alloy": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.25s total)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "eq-blackbox-8x8-temporal",
+      "section": "section.3.12.black-box",
+      "model": "tomography/black-box-8x8-deflect.cfr",
+      "projection": null,
+      "workload": "equations_extra",
+      "eq_extra_case": "eq-blackbox-8x8-temporal",
+      "backends": [
+        "z3",
+        "alloy"
+      ],
+      "backend_options": {
+        "z3": [
+          "--tl",
+          "8"
+        ],
+        "alloy": [
+          "--tl",
+          "8"
+        ]
+      },
+      "unsupported": {
+        "choco": "Temporal model requires Alloy or Z3 backend."
+      },
+      "sources": [
+        "https://smt.st/current_tree/equations/tomo/main_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Classic 8x8 4-atom Eric Solomon Black Box ray-tracing physics in temporal Clafer verifying step-by-step U-turn reflection, direct absorption (Hit), and 90-degree deflection traces.",
+      "checks": {
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (21.19s)."
+      },
+      "resource_limited": {
+        "alloy": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (101.55s total)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "eq-taocp-ex15",
+      "section": "section.3.15",
+      "model": "taocp-ex15/ex15-4bit.cfr",
+      "projection": null,
+      "workload": "equations_extra",
+      "eq_extra_case": "eq-taocp-ex15",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/equations/TAOCP_7_1_3_exercise_15/main_EN.tex",
+        "https://smt.st/current_tree/equations/TAOCP_7_1_3_exercise_15/exercise_15.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Unrolled 4-bit bitwise synthesis of all 128 constant pairs (a, b) satisfying ((x+a)^b)-a == ((x-a)^b)+a for all 16 4-bit x, plus UNSAT equivalence proof against Knuth's closed-form condition (a0 => !b1 && !b2) && (!a0 && a1 => !b2).",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (5.07s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (2.81s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (33.15s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "eq-leading32",
+      "section": "problem.3.16.leading32",
+      "model": "de-bruijn/leading32-lookup-equiv.cfr",
+      "projection": null,
+      "workload": "equations_extra",
+      "eq_extra_case": "eq-leading32",
+      "backends": [
+        "z3",
+        "alloy",
+        "choco"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/equations/de_bruijn_SMT/main_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Full 32-bit compositional proof of LZCNT(uint32_t x): proves the 5-step shift-OR saturation equals prefix-OR over all 2^32 inputs and proves ((sat*0x04BADF0D)>>26) indexes the 64-entry table v[] to exact clz(x) for all 32 non-zero saturation classes and -1 for x=0.",
+      "checks": {
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (5.87s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (116.57s).",
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (11.68s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "eq-chekhov-cloth",
+      "section": "section.3.18",
+      "model": "chekhov-cloth/cloth.cfr",
+      "projection": null,
+      "workload": "equations_extra",
+      "eq_extra_case": "eq-chekhov-cloth",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "backend_options": {
+        "alloy": [
+          "--bitwidth",
+          "11"
+        ]
+      },
+      "sources": [
+        "https://smt.st/current_tree/equations/main_EN.tex"
+      ],
+      "status": "checked",
+      "semantic_relation": "Anton Chekhov 'The Tutor' cloth-merchant exercise: blue + black = 138, 5*blue + 3*black = 540 uniquely yields blue = 63, black = 75.",
+      "checks": {
+        "choco": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (0.57s).",
+        "z3": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (0.51s).",
+        "alloy": "Passed complete Wave 1 workload on 0.6.2-dev+627ce7be (13.76s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
     }
   ]
 }

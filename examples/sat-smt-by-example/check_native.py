@@ -61,6 +61,9 @@ from harness.native.crc_native import (
 from harness.native.symbolic_native import check_symbolic_exec as check_symbolic_exec_native
 from harness.native.toy_decompiler_native import check_toy_decompiler as check_toy_decompiler_native
 from harness.native.solvers_native import check_solvers_native as check_solvers_native
+from harness.native.proofs_native import check_proofs_native as check_proofs_native
+from harness.native.maxsat_extra_native import check_maxsat_extra_native as check_maxsat_extra_native
+from harness.native.equations_extra_native import check_equations_extra_native as check_equations_extra_native
 import itertools
 
 from verify import ROOT, purchases, require, subset_solutions, sudoku_solutions, validate_sudoku, validate_pour_path, validate_nonogram
@@ -93,6 +96,9 @@ from harness.problems.reference_problems import (
 
 SOURCES = {
     'toy-solvers': 'solvers/backtrack/SAT_backtrack.py',
+    'proofs': 'proofs/XOR_swap.smt',
+    'maxsat-extra': 'MaxSxT/GCD_LCM/GCD_EN.tex',
+    'equations-extra': 'equations/modinv/modinv.smt',
     'toy-decompiler': 'toy_decompiler/files/td.py',
     'symbolic-exec': 'symbolic/exec/5_LCG/Z3_solve.py',
     'crc64-c': 'CRC/KLEE/klee_CRC64.c',
@@ -831,6 +837,12 @@ def worker(kind, path):
         return check_gray_native(path)
     if kind == 'toy-solvers':
         return check_solvers_native(path)
+    if kind == 'proofs':
+        return check_proofs_native(path)
+    if kind == 'maxsat-extra':
+        return check_maxsat_extra_native(path)
+    if kind == 'equations-extra':
+        return check_equations_extra_native(path)
     if kind == 'toy-decompiler':
         return check_toy_decompiler_native(path)
     if kind == 'symbolic-exec':

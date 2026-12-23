@@ -42,6 +42,9 @@ from harness.problems.crc import check_case as check_crc_case
 from harness.problems.symbolic import check_case as check_symbolic_case
 from harness.problems.toy_decompiler import check_case as check_toy_decompiler_case
 from harness.problems.solvers import check_case as check_solvers_case
+from harness.problems.proofs import check_case as check_proofs_case
+from harness.problems.maxsat_extra import check_case as check_maxsat_extra_case
+from harness.problems.equations_extra import check_case as check_equations_extra_case
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from harness.problems.reference_problems import (
@@ -103,6 +106,9 @@ WORKLOAD_CHECKERS = {
     'symbolic': check_symbolic_case,
     'toy-decompiler': check_toy_decompiler_case,
     'solvers': check_solvers_case,
+    'proofs': check_proofs_case,
+    'maxsat_extra': check_maxsat_extra_case,
+    'equations_extra': check_equations_extra_case,
 }
 
 

@@ -536,9 +536,10 @@
       "title": "Exporting the expression in SMT-LIB 2.x format",
       "pdf_page": 50,
       "printed_page": 48,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/equations/main.tex"
+      "source_entry": "https://smt.st/current_tree/equations/main.tex",
+      "review_notes": "Tool-export note showing Z3 sexpr() SMT-LIB output for XKCD 287; no separate problem."
     },
     {
       "id": "subsection.3.2.2",
@@ -546,9 +547,12 @@
       "title": "XKCD 287 in SMT-LIB 2.x format",
       "pdf_page": 51,
       "printed_page": 49,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/equations/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "eq-xkcd-bv16"
+      ],
+      "source_entry": "https://smt.st/current_tree/equations/main.tex",
+      "review_notes": "Faithful 0<=a..f<16 xkcd287.smt formulation enumerating both solutions on Choco & Z3."
     },
     {
       "id": "subsection.3.2.3",
@@ -556,9 +560,10 @@
       "title": "Other solutions",
       "pdf_page": 52,
       "printed_page": 50,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/equations/main.tex"
+      "source_entry": "https://smt.st/current_tree/equations/main.tex",
+      "review_notes": "External links to Prolog/StackOverflow solutions of XKCD 287; no separate problem."
     },
     {
       "id": "subsection.3.2.4",
@@ -566,9 +571,10 @@
       "title": "A real life story",
       "pdf_page": 52,
       "printed_page": 50,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/equations/main.tex"
+      "source_entry": "https://smt.st/current_tree/equations/main.tex",
+      "review_notes": "Real-life Kiev store anecdote illustrating subset-sum hardness; no solver problem."
     },
     {
       "id": "section.3.3",
@@ -634,9 +640,13 @@
       "title": "Yet another explanation of modulo inverse using SMT-solvers",
       "pdf_page": 59,
       "printed_page": 57,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/equations/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "eq-modinv-16",
+        "eq-modinv-32"
+      ],
+      "source_entry": "https://smt.st/current_tree/equations/main.tex",
+      "review_notes": "16-bit bitwise modinv passed on Choco, Z3, and Alloy (exposing modinv.smt's MSB-mask bug picking 0x2AAB where 3*0x2AAB==0x8001 != 1 instead of true inverse 0xAAAB); 32-bit LIA proved unique 0xAAAAAAAB and divisor-10 UNSAT on Z3."
     },
     {
       "id": "section.3.8",
@@ -807,9 +817,12 @@
       "title": "Z3",
       "pdf_page": 84,
       "printed_page": 82,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/equations/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "eq-spreadsheet-test1"
+      ],
+      "source_entry": "https://smt.st/current_tree/equations/main.tex",
+      "review_notes": "Exact 3x4 spreadsheet/test1 unique solution (C3=83383) verified on Choco & Z3."
     },
     {
       "id": "subsection.3.11.2",
@@ -817,9 +830,13 @@
       "title": "Unsat core",
       "pdf_page": 84,
       "printed_page": 82,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/equations/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "eq-spreadsheet-circular",
+        "eq-spreadsheet-circular-real"
+      ],
+      "source_entry": "https://smt.st/current_tree/equations/main.tex",
+      "review_notes": "Verified test_circular UNSAT over Z, declarative minimal-conflict core {C0,C1}, both printed solutions of test_circular2 on Choco & Z3, plus unique rational solution (-123/122, -15129/122) over R on Z3."
     },
     {
       "id": "subsection.3.11.3",
@@ -827,9 +844,12 @@
       "title": "Stress test",
       "pdf_page": 87,
       "printed_page": 85,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/equations/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "eq-spreadsheet-dag56"
+      ],
+      "source_entry": "https://smt.st/current_tree/equations/main.tex",
+      "review_notes": "Deterministic 7x8 = 56-cell DAG spreadsheet matching math.tex verified on Choco & Z3."
     },
     {
       "id": "subsection.3.11.4",
@@ -837,9 +857,10 @@
       "title": "The files",
       "pdf_page": 89,
       "printed_page": 87,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/equations/main.tex"
+      "source_entry": "https://smt.st/current_tree/equations/main.tex",
+      "review_notes": "Directory index pointing to spreadsheet files and Mathematica notebook; no separate problem."
     },
     {
       "id": "section.3.12",
@@ -883,9 +904,12 @@
       "title": "Exercise 15 from TAOCP ``7.1.3 Bitwise tricks and techniques''",
       "pdf_page": 97,
       "printed_page": 95,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/equations/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "eq-taocp-ex15"
+      ],
+      "source_entry": "https://smt.st/current_tree/equations/main.tex",
+      "review_notes": "TAOCP 7.1.3 Ex 15: all 128 4-bit (a,b) pairs and Knuth closed-form equivalence proved across Choco, Z3, and Alloy."
     },
     {
       "id": "section.3.16",
@@ -915,9 +939,12 @@
       "title": "Exercise",
       "pdf_page": 102,
       "printed_page": 100,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/equations/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "eq-chekhov-cloth"
+      ],
+      "source_entry": "https://smt.st/current_tree/equations/main.tex",
+      "review_notes": "Anton Chekhov 'The Tutor' cloth problem uniquely solved (blue=63, black=75) across Choco, Z3, and Alloy."
     },
     {
       "id": "chapter.4",
@@ -945,9 +972,12 @@
       "title": "In SMT-LIB form",
       "pdf_page": 106,
       "printed_page": 104,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/proofs/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "proof-xor-bizarre-64"
+      ],
+      "source_entry": "https://smt.st/current_tree/proofs/main.tex",
+      "review_notes": "Proved 64-bit (x+y)-((x&y)<<1)==x^y and XOR_SAT chk2 miter on Z3 & Alloy; also reproduced \u00a74.1's 32-bit 0xFFFFFFFE counterexample and \u00a74.2's prose sign typo."
     },
     {
       "id": "subsection.4.1.2",
@@ -955,9 +985,12 @@
       "title": "Using universal quantifier",
       "pdf_page": 106,
       "printed_page": 104,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/proofs/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "proof-xor-quantified"
+      ],
+      "source_entry": "https://smt.st/current_tree/proofs/main.tex",
+      "review_notes": "Explicit Clafer universal-quantifier (`all a; b : Nibble`) encoding passed on Choco & Z3 (Alloy timed out on 8-bit modulo)."
     },
     {
       "id": "subsection.4.1.3",
@@ -965,9 +998,10 @@
       "title": "How the expression works",
       "pdf_page": 107,
       "printed_page": 105,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/proofs/main.tex"
+      "source_entry": "https://smt.st/current_tree/proofs/main.tex",
+      "review_notes": "Prose explanation of binary addition as XOR plus shifted carry bits; no separate solver instance."
     },
     {
       "id": "section.4.2",
@@ -975,9 +1009,12 @@
       "title": "Proving bizarre XOR alternative using SAT solver",
       "pdf_page": 108,
       "printed_page": 106,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/proofs/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "proof-xor-bizarre-mul8"
+      ],
+      "source_entry": "https://smt.st/current_tree/proofs/main.tex",
+      "review_notes": "8-bit multiplier miter (XOR_SAT.py::chk1) passed on Choco, Z3, and Alloy; 64-bit chk2 miter and prose sign-typo counterexample are verified in proof-xor-bizarre-64."
     },
     {
       "id": "section.4.3",
@@ -985,9 +1022,12 @@
       "title": "Dietz's formula",
       "pdf_page": 110,
       "printed_page": 108,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/proofs/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "proof-dietz-unsigned-64"
+      ],
+      "source_entry": "https://smt.st/current_tree/proofs/main.tex",
+      "review_notes": "Full 64-bit unsigned Dietz floor-average proved on Z3 & Alloy, plus SAT counterexample exposing Aha!'s >>s arithmetic-shift discrepancy in Dietz_EN.tex."
     },
     {
       "id": "section.4.4",
@@ -1005,9 +1045,12 @@
       "title": "In SMT-LIB form",
       "pdf_page": 113,
       "printed_page": 111,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/proofs/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "proof-swap-addsub"
+      ],
+      "source_entry": "https://smt.st/current_tree/proofs/main.tex",
+      "review_notes": "Proved both QF_LIA (XOR_swap3.smt) and 32-bit BV (XOR_swap2.smt) ADD/SUB swap on Z3, plus exposed xor_swap_Z3_check.py's weak check (init_X^init_Y==X^Y). XOR_swap.smt is covered by sym-xor-swap-static and sym-xor-swap-temporal."
     },
     {
       "id": "section.4.5",
@@ -1015,9 +1058,12 @@
       "title": "Simplifying long and messy expressions using Z3",
       "pdf_page": 115,
       "printed_page": 113,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/proofs/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "proof-simplify-z3"
+      ],
+      "source_entry": "https://smt.st/current_tree/proofs/main.tex",
+      "review_notes": "All three Z3 simplify() input/output pairs from simp.py proved equivalent over unbounded Z^2 on Z3 and bounded ranges on Choco."
     },
     {
       "id": "section.4.6",
@@ -1025,9 +1071,13 @@
       "title": "Simplifying long and messy expressions using Mathematica and Z3",
       "pdf_page": 116,
       "printed_page": 114,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/proofs/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "proof-simplify-hexrays",
+        "proof-simplify-hexrays-real"
+      ],
+      "source_entry": "https://smt.st/current_tree/proofs/main.tex",
+      "review_notes": "Hex-Rays integer equivalence proved on Choco, Z3, and Alloy; real-domain companion on Z3 proves failure for 6 < x < 7, explaining Mathematica's behavior."
     },
     {
       "id": "section.4.7",
@@ -1035,9 +1085,12 @@
       "title": "Bit reverse function",
       "pdf_page": 117,
       "printed_page": 115,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/proofs/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "proof-bitrev-64"
+      ],
+      "source_entry": "https://smt.st/current_tree/proofs/main.tex",
+      "review_notes": "Full 64-bit CADO-NFS bitrev64, Russian-doll bitrev64_unoptimized, direct reversal, and involutory roundtrip proved across Choco, Z3, and Alloy."
     },
     {
       "id": "section.4.8",
@@ -1056,9 +1109,12 @@
       "title": "ITE example",
       "pdf_page": 123,
       "printed_page": 121,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/proofs/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "proof-ite-equiv"
+      ],
+      "source_entry": "https://smt.st/current_tree/proofs/main.tex",
+      "review_notes": "Kroening & Strichman Problem 2.3 ITE equivalence (all 32 rows + UNSAT) proved across Choco, Z3, and Alloy."
     },
     {
       "id": "section.4.10",
@@ -1066,9 +1122,12 @@
       "title": "Branchless abs()",
       "pdf_page": 123,
       "printed_page": 121,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/proofs/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "proof-branchless-abs-32"
+      ],
+      "source_entry": "https://smt.st/current_tree/proofs/main.tex",
+      "review_notes": "Full 32-bit branchless abs() (including INT_MIN wrap consistency) proved on Z3 & Alloy."
     },
     {
       "id": "section.4.11",
@@ -1076,9 +1135,12 @@
       "title": "Proving branchless min/max functions are correct",
       "pdf_page": 124,
       "printed_page": 122,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/proofs/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "proof-branchless-minmax-32"
+      ],
+      "source_entry": "https://smt.st/current_tree/proofs/main.tex",
+      "review_notes": "Full 32-bit unsigned and signed branchless min/max proved on Z3 & Alloy."
     },
     {
       "id": "section.4.12",
@@ -1086,9 +1148,12 @@
       "title": "Proving ``Determine if a word has a zero byte'' bit twiddling hack",
       "pdf_page": 126,
       "printed_page": 124,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/proofs/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "proof-haszero-32"
+      ],
+      "source_entry": "https://smt.st/current_tree/proofs/main.tex",
+      "review_notes": "Full 32-bit haszero(v) biconditional proved across Choco, Z3, and Alloy, covering both nozerobytes.smt's forward check and its omitted converse (soundness), plus a dropped-~v false-positive mutation."
     },
     {
       "id": "section.4.13",
@@ -1096,9 +1161,12 @@
       "title": "Arithmetical shift bit twiddling hack",
       "pdf_page": 127,
       "printed_page": 125,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/proofs/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "proof-bvashr-32"
+      ],
+      "source_entry": "https://smt.st/current_tree/proofs/main.tex",
+      "review_notes": "Full 32-bit MK85 barrel bvashr vs unsigned-shift hack proved over 0<=n<=31 on Z3 & Alloy, plus n>=32 counterexample demonstrating guard necessity."
     },
     {
       "id": "section.4.14",
@@ -2858,9 +2926,14 @@
       "title": "GCD",
       "pdf_page": 379,
       "printed_page": 377,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/MaxSxT/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "maxsat-gcd-14-8",
+        "maxsat-gcd-300",
+        "maxsat-gcd-alloy"
+      ],
+      "source_entry": "https://smt.st/current_tree/MaxSxT/main.tex",
+      "review_notes": "GCD(14,8)=2 and GCD(300,333,900)=3 proved with objectives on Choco & Z3 (plus Alloy companion for GCD(14,8)). GCD_BV2.smt (GCD[861,3969,840]=21) is additionally covered by solver-mk85-gcd-opt."
     },
     {
       "id": "subsection.14.4.2",
@@ -2868,9 +2941,13 @@
       "title": "Least Common Multiple",
       "pdf_page": 381,
       "printed_page": 379,
-      "status": "pending-review",
-      "encodings": [],
-      "source_entry": "https://smt.st/current_tree/MaxSxT/main.tex"
+      "status": "pilot-checked",
+      "encodings": [
+        "maxsat-lcm-4-6",
+        "maxsat-lcm-alloy"
+      ],
+      "source_entry": "https://smt.st/current_tree/MaxSxT/main.tex",
+      "review_notes": "LCM(4,6)=12 proved via both multiplicative and modulo objectives on Choco & Z3 plus complete enumeration/below-12 UNSAT on Alloy."
     },
     {
       "id": "section.14.5",
@@ -4388,10 +4465,13 @@
       "pdf_page": 379,
       "printed_page": 377,
       "entry_kind": "embedded-problem",
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "circuit-fanout-optimize",
+        "circuit-fanout-five"
+      ],
       "source_entry": "https://smt.st/current_tree/MaxSxT/fault_check/main.tex",
-      "review_notes": "The book cites Knuth\u2019s larger five-test result and says its own code omits fanout faults. No branch-fault encoding or primary-input-fault coverage is claimed by the gate-output variants."
+      "review_notes": "Full 50-wire/branch single-stuck-at fault model of Knuth TAOCP 7.2.2.2 Fig. 40: symbolically proves (s->q=1) undetectable (masked by p=1), #Trial=4 UNSAT, and Knuth's exact minimum of 5 tests on Choco & Z3."
     },
     {
       "id": "section.8.22.hexiom",
@@ -5180,10 +5260,13 @@
       "pdf_page": 89,
       "printed_page": 87,
       "entry_kind": "embedded-problem",
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "eq-blackbox-4x4",
+        "eq-blackbox-8x8-temporal"
+      ],
       "source_entry": "https://smt.st/current_tree/equations/tomo/main_EN.tex",
-      "review_notes": "The opening exercise concerns Black Box ray deflection and absorption. It is distinct from the implemented raster-row-sum reconstruction; no game instance or rule encoding has been checked."
+      "review_notes": "Eric Solomon Black Box exact ray-tracing physics: unique 4x4 2-atom inverse reconstruction on Choco & Z3 plus classic 8x8 4-atom temporal ray traces (U-turn, Hit, Deflection) on Z3."
     },
     {
       "id": "section.3.13.15",
@@ -5318,10 +5401,12 @@
       "title": "Reproduce the guarded and klee_assume C programs through KLEE",
       "pdf_page": 60,
       "printed_page": 58,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "eq-klee-paths"
+      ],
       "source_entry": "https://smt.st/current_tree/equations/KLEE_eq/klee_eq1.c",
-      "review_notes": "Both C programs have been inspected, but the exported-query checks do not reproduce the compiler/KLEE pipeline or establish all C execution paths. Keep this distinct from the checked query projections.",
+      "review_notes": "Verified 4-path control-flow model of klee_eq1.c (all 3 early returns + unique (5,2,1) assertFail) vs klee_eq2.c klee_assume over bounded mathematical integers across Choco, Z3, and Alloy; C-to-LLVM/KLEE execution itself is not invoked.",
       "entry_kind": "embedded-problem"
     },
     {
@@ -5429,10 +5514,12 @@
       "title": "Knuth exercise 114(a): thirteen remaining gray cells",
       "pdf_page": 79,
       "printed_page": 77,
-      "status": "pending-review",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "eq-knuth-114a"
+      ],
       "source_entry": "https://smt.st/current_tree/equations/minesweeper/4_Knuth/main_EN.tex",
-      "review_notes": "The figure and solution excerpt have been inspected. Transcribe the shown partial state and distinguish deductions from supplied clues from later revelations. Do not replace the full 25-by-30 geometry with an isolated 9-by-10 board and an invented empty boundary.",
+      "review_notes": "Faithful 25x30 subgrid geometry (interior clues only, no invented boundary) reproducing all three stages of Knuth Ex 114(a) (28 -> 8 -> 1 unique completion) across Choco, Z3, and Alloy.",
       "entry_kind": "embedded-problem"
     },
     {
@@ -5743,10 +5830,12 @@
       "title": "Introductory 32-bit leading-zero count using saturation and multiplication",
       "pdf_page": 98,
       "printed_page": 96,
-      "status": "reviewed-pending",
-      "encodings": [],
+      "status": "pilot-checked",
+      "encodings": [
+        "eq-leading32"
+      ],
       "source_entry": "https://smt.st/current_tree/equations/de_bruijn_SMT/main_EN.tex",
-      "review_notes": "The embedded C listing includes a 32-bit shift/OR saturation sequence, multiplication by 0x4badf0d and a supplied 64-element lookup table. It is distinct from the later 64-bit division lookup; no Clafer encoding or correctness claim has been made for this listing.",
+      "review_notes": "Full 32-bit LZCNT shift-OR saturation and 0x04BADF0D multiply-and-table lookup proved across Choco, Z3, and Alloy.",
       "entry_kind": "embedded-problem"
     },
     {

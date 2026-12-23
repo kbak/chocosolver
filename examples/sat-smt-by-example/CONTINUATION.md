@@ -132,6 +132,18 @@ consequences and validation outcomes.
      = 21`, MK85 32-bit barrel shifter (proving SMT `bvshl` unique `(0x02468acf, 3)`
      and prose `a>>b` UNSAT), Poor Man's MaxSMT popsicles bit steps, and
      `--tl 6` temporal `binsearch.c` verification over all 32 sorted indices.
+   - Completed Wave 1 — remaining sections of Chapters 4 (Proofs, 14 encodings),
+     14 (MaxSAT/MaxSMT, 7 encodings), and 3 (Equations, 14 encodings) on
+     `0.6.2-dev+627ce7be` (35 new encodings, 107 new `.cfr` files, 3 native
+     replays, 181/181 unit tests passing): Z3 passed 33/33 eligible workloads
+     (0.51–21.19s), Choco passed 23/29 (100% of Ch. 14 and Ch. 3 Choco workloads,
+     including 64-bit `bitrev64`, 32-bit `haszero`, 32-bit `LZCNT`, 50-wire Knuth
+     fanout minimum-5 cover, and 4×4 Black Box reconstruction), and Alloy passed
+     18/26 (including 64-bit bizarre XOR, 64-bit unsigned Dietz, 64-bit `bitrev64`,
+     32-bit `abs`/`min`/`max`/`haszero`/`bvashr`/`LZCNT`, TAOCP Ex 15 128 models,
+     and Knuth 114(a)). Chapters 3, 4, and 14 are now 100% covered across all
+     eligible items (retaining honest `awaiting-source-data` on `section.14.1`
+     and `problem.3.10.knuth-b`, and `excluded-assistant` on `section.3.17`).
 2. **Upstream Z3 fixes (PR #177 & PR #178):**
    - [PR 177](https://github.com/gsdlab/chocosolver/pull/177)
      (`kbak:fix/z3-symmetry-breaking-tiers`, commit `6965bbe7`): 4-tier global
@@ -146,13 +158,15 @@ consequences and validation outcomes.
      multiplication/division use native Z3 `Optimize` (`verif-add-overflow-mul`
      goes from `Pareto improvement limit reached` to certified optimum in 0.56s).
 3. **Next high-stress targets:**
-   - All previously unstarted technical chapters (Ch. 5, 7, 13, 15, 16, 17, 21,
-     23) now have verified Clafer encodings and native replays. Next high-value
-     targets are the remaining `pending-review` technical subsections across
-     Ch. 3 (Equations), Ch. 4 (Proofs), Ch. 6 (Regular expressions), Ch. 8
-     (Puzzles), Ch. 14 (MaxSAT/MaxSMT: GCD/LCM), and Ch. 22 (Everything else),
-     plus remaining `reviewed-pending` items and triaging prose/glossary
-     chapters (Ch. 1, 2, 24–28).
+   - Chapters 3, 4, 5, 7, 13, 14, 15, 16, 17, 21, and 23 are now covered across
+     all eligible items. Next high-value targets are Wave 2 (Chapter 22:
+     Everything Else — MUSer2, regex backreferences, Z3/SAT package manager,
+     tiling & Kangaroo cardboard toy optimization, job-shop scheduling, MK85
+     4-bit `tsort`), Wave 3 (Chapter 8: Recreational Mathematics & Puzzles),
+     Wave 4 (Chapter 6: Regular Expressions), Wave 5 (prose/basics/glossary
+     triage Ch. 1, 2, 9, 10, 12, 18, 24–28), and Wave 6 (remaining
+     `reviewed-pending`, `pilot-in-progress`, `scope-review`, and Ch. 11 Social
+     Golfer table cases).
 
 The completed recent batches include Base64 inverse decoding, UNIX calendar
 conversion and the source calculator's bounded binary language. Consult the
