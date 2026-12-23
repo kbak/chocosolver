@@ -1,12 +1,8 @@
 """Independent full-word semantics and checks for the Q8.8 examples."""
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from harness.common import named, require
 from harness.native.floor_ceiling_native import word_floor, word_ceiling, word_divide
-
-
-def require(condition, message):
-    if not condition:
-        raise ValueError(message)
 
 
 def equation_accepts(value, divisor):
@@ -59,12 +55,6 @@ def division_values(value, divisor):
     return {'inputWhole': high, 'inputFraction': low, 'divisor': divisor,
             'magnitudeWhole': mh, 'magnitudeFraction': ml,
             'quotientWhole': qh, 'quotientFraction': ql, 'remainder': remainder}, signed < 0
-
-
-def named(elements):
-    result = {item['ident']: item for item in elements}
-    require(len(result) == len(elements), 'Repeated fixed-point declaration')
-    return result
 
 
 def integer(item):

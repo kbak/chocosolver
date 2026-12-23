@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from functools import lru_cache
 import json
 from pathlib import Path
-from harness.common import STUDY_ROOT as ROOT, require
+from harness.common import STUDY_ROOT as ROOT, named, require
 
 
 @lru_cache(maxsize=1)
@@ -51,12 +51,6 @@ def optimized_execution(value):
 
 def accepted_inputs(mutant=False):
     return {value for low, high in ranges(mutant) for value in range(low, high+1)}
-
-
-def named(elements):
-    result = {item['ident']: item for item in elements}
-    require(len(result) == len(elements), 'Repeated XML declaration')
-    return result
 
 
 def plain(item):

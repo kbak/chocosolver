@@ -2,17 +2,7 @@
 from fractions import Fraction
 from math import ceil, floor
 from pathlib import Path
-
-
-def require(condition, message):
-    if not condition:
-        raise ValueError(message)
-
-
-def named(elements):
-    result = {item['ident']: item for item in elements}
-    require(len(result) == len(elements), 'Repeated floor/ceiling declaration')
-    return result
+from harness.common import named, require
 
 
 def integer(item):

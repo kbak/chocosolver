@@ -16,7 +16,12 @@ class ManifestSchemaTest(unittest.TestCase):
         for row in manifest['encodings']:
             self.assertIn(row['status'], VALID_ENCODING_STATUSES)
             if row['status'] == 'checked':
-                self.assertTrue(row.get('checked_baseline'))
+                self.assertTrue(row.get('checked_baseline'), f"{row['id']} missing checked_baseline")
+            else:
+                self.assertNotIn('checked_baseline', row, f"non-checked {row['id']} should not set checked_baseline")
+            for be, reason in (row.get('blocked') or {}).items():
+                for merged_pr in ('pull/161', 'pull/172', 'pull/176'):
+                    self.assertNotIn(merged_pr, reason, f"{row['id']}/{be} cites already-merged {merged_pr}")
             if 'patched_checks' in row:
                 self.assertIsInstance(row['patched_checks'], dict)
             if 'checks' in row:
@@ -43,16 +48,28 @@ class ManifestSchemaTest(unittest.TestCase):
     def test_all_problem_generators_parse_and_avoid_legacy_root_imports(self):
         legacy = {p.stem for p in (STUDY_ROOT / 'harness/problems').glob('*.py') if p.stem != '__init__'}
         legacy |= {p.stem for p in (STUDY_ROOT / 'harness/native').glob('*.py') if p.stem != '__init__'}
-        generators = sorted(STUDY_ROOT.glob('*/generate*.py'))
+        generators = sorted(STUDY_ROOT.glob('**/generate*.py'))
         self.assertGreaterEqual(len(generators), 25)
         for path in generators:
             tree = ast.parse(path.read_text(), filename=str(path))
             for node in ast.walk(tree):
                 if isinstance(node, ast.ImportFrom) and node.module:
                     self.assertNotIn(node.module, legacy, f'{path} uses unmigrated import {node.module}')
+                    self.assertNotEqual(node.module, 'generate', f'{path} uses colliding bare import generate')
                 elif isinstance(node, ast.Import):
                     for alias in node.names:
                         self.assertNotIn(alias.name, legacy, f'{path} uses unmigrated import {alias.name}')
+                        self.assertNotEqual(alias.name, 'generate', f'{path} uses colliding bare import generate')
+
+    def test_problem_harnesses_reuse_common_helpers(self):
+        for path in sorted((STUDY_ROOT / 'harness' / 'problems').glob('*.py')):
+            if path.stem == '__init__':
+                continue
+            tree = ast.parse(path.read_text(), filename=str(path))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.FunctionDef):
+                    self.assertNotIn(node.name, ('named', 'require'),
+                                     f'{path.name} duplicates harness.common.{node.name}')
 
     def test_study_status_summary_and_timing_anomalies(self):
         summary = summarize()

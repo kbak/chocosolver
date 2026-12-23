@@ -3,7 +3,7 @@ import itertools
 import json
 from functools import lru_cache
 from pathlib import Path
-from harness.common import STUDY_ROOT as ROOT, require
+from harness.common import STUDY_ROOT as ROOT, named, require
 
 
 @lru_cache(maxsize=None)
@@ -75,11 +75,6 @@ def project_sorting(kind, instance):
     require(pieces[:1] == ['sorting'] and pieces[1] in ('presence','integers'), 'Unknown sorting projection')
     presence, size, broken = pieces[1] == 'presence', int(pieces[2]), pieces[3:] == ['broken']
     require(len(pieces) == (4 if broken else 3), 'Invalid sorting projection')
-
-    def named(elements):
-        result = {element['ident']:element for element in elements}
-        require(len(result) == len(elements), 'Repeated sorting declaration')
-        return result
 
     def values(obj, fields):
         require('value' not in obj, 'Sorting container cannot be a reference')

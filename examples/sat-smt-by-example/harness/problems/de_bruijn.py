@@ -1,12 +1,8 @@
 """Independent integer shifts and strict decoding for the complete 64-bit source instance."""
 from pathlib import Path
+from harness.common import named, require
 
 MAGIC = 0x79C52DD0991ABF60
-
-
-def require(condition, message):
-    if not condition:
-        raise ValueError(message)
 
 
 def windows(value):
@@ -23,12 +19,6 @@ def validate_word(value):
     require(all(table[(value // (1 << i)) & 63] == i for i in range(64)),
             'The generated lookup table does not recover every single-bit position')
     return value
-
-
-def named(elements):
-    result = {e['ident']: e for e in elements}
-    require(len(result) == len(elements), 'Repeated declaration in a de Bruijn instance')
-    return result
 
 
 def decode(instance, source=True):

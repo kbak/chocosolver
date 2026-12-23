@@ -9,7 +9,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def named(elements):
+def named(elements, message='Repeated declaration'):
     result = {element['ident']: element for element in elements}
-    require(len(result) == len(elements), 'Unexpected repeated declaration')
+    require(len(result) == len(elements), message)
     return result
