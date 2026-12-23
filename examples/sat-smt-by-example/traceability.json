@@ -3670,7 +3670,7 @@
       "title": "Reversing back the state of ``Game of Life''",
       "pdf_page": 541,
       "printed_page": 539,
-      "status": "pending-review",
+      "status": "container",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/CA/main.tex"
     },
@@ -3680,7 +3680,7 @@
       "title": "Finding ``still lives''",
       "pdf_page": 547,
       "printed_page": 545,
-      "status": "pending-review",
+      "status": "container",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/CA/main.tex"
     },
@@ -3690,9 +3690,10 @@
       "title": "The source code",
       "pdf_page": 556,
       "printed_page": 554,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/CA/main.tex"
+      "source_entry": "https://smt.st/current_tree/CA/main.tex",
+      "review_notes": "Index of GoL source URLs covered under subsections 21.1.1 and 21.1.2."
     },
     {
       "id": "subsection.21.1.4",
@@ -3700,9 +3701,10 @@
       "title": "Further reading",
       "pdf_page": 556,
       "printed_page": 554,
-      "status": "pending-review",
+      "status": "reference-only",
       "encodings": [],
-      "source_entry": "https://smt.st/current_tree/CA/main.tex"
+      "source_entry": "https://smt.st/current_tree/CA/main.tex",
+      "review_notes": "External literature and wiki references without a separate modeling instance."
     },
     {
       "id": "section.21.2",
@@ -3710,7 +3712,7 @@
       "title": "One-dimensional cellular automata and Z3 SMT-solver",
       "pdf_page": 556,
       "printed_page": 554,
-      "status": "pending-review",
+      "status": "container",
       "encodings": [],
       "source_entry": "https://smt.st/current_tree/CA/main.tex"
     },
@@ -6227,6 +6229,151 @@
       ],
       "source_entry": "https://smt.st/current_tree/KLEE/klee_lzss1.c",
       "review_notes": "Independent exhaustive ring-offset/match-length dynamic programming proves minimum 15 for fully initialized, in-bounds target output. Choco first accepts a fifteen-byte consistency witness, then proves the fourteen-byte model unsatisfiable. Z3 times out; Alloy and the table alternative remain uncompleted at the checkpoint. This does not classify undefined source executions."
+    },
+    {
+      "id": "problem.21.1.1.diamond",
+      "parent": "subsection.21.1.1",
+      "entry_kind": "embedded-problem",
+      "title": "Reverse 3x3 Game of Life diamond (reverse1.py)",
+      "pdf_page": 541,
+      "printed_page": 539,
+      "status": "pilot-checked",
+      "encodings": [
+        "gol-reverse-diamond",
+        "gol-reverse-diamond-temporal"
+      ],
+      "source_entry": "https://smt.st/current_tree/CA/GoL/reverse1.py",
+      "review_notes": "All linked encodings passed across every supported backend on 0.6.2-dev+627ce7be; independent simulation oracles and native CNF/Z3 source checks agree."
+    },
+    {
+      "id": "problem.21.1.1.invader",
+      "parent": "subsection.21.1.1",
+      "entry_kind": "embedded-problem",
+      "title": "Reverse 10x13 Game of Life Space Invader (reverse2.py)",
+      "pdf_page": 546,
+      "printed_page": 544,
+      "status": "pilot-checked",
+      "encodings": [
+        "gol-reverse-invader"
+      ],
+      "source_entry": "https://smt.st/current_tree/CA/GoL/reverse2.py",
+      "review_notes": "All linked encodings passed across every supported backend on 0.6.2-dev+627ce7be; independent simulation oracles and native CNF/Z3 source checks agree."
+    },
+    {
+      "id": "problem.21.1.1.eden",
+      "parent": "subsection.21.1.1",
+      "entry_kind": "embedded-problem",
+      "title": "9x11 Steven Eker Garden of Eden UNSAT check (eden.py)",
+      "pdf_page": 547,
+      "printed_page": 545,
+      "status": "pilot-checked",
+      "encodings": [
+        "gol-eden-source",
+        "gol-eden-infinite"
+      ],
+      "source_entry": "https://smt.st/current_tree/CA/GoL/eden.py",
+      "review_notes": "All linked encodings passed across every supported backend on 0.6.2-dev+627ce7be; independent simulation oracles and native CNF/Z3 source checks agree."
+    },
+    {
+      "id": "problem.21.1.2.still-small",
+      "parent": "subsection.21.1.2",
+      "entry_kind": "embedded-problem",
+      "title": "3x3 and 4x4 Game of Life still lifes and 4x4 maximum density (SL1.py)",
+      "pdf_page": 547,
+      "printed_page": 545,
+      "status": "pilot-checked",
+      "encodings": [
+        "gol-still-3x3",
+        "gol-still-4x4",
+        "gol-still-max-4x4"
+      ],
+      "source_entry": "https://smt.st/current_tree/CA/GoL/SL1.py",
+      "review_notes": "All linked encodings passed across every supported backend on 0.6.2-dev+627ce7be; independent simulation oracles and native CNF/Z3 source checks agree."
+    },
+    {
+      "id": "problem.21.1.2.still-max-5x5",
+      "parent": "subsection.21.1.2",
+      "entry_kind": "embedded-problem",
+      "title": "5x5 maximum-density Game of Life still life (SL_MaxSAT.py)",
+      "pdf_page": 556,
+      "printed_page": 554,
+      "status": "pilot-checked",
+      "encodings": [
+        "gol-still-max-5x5"
+      ],
+      "source_entry": "https://smt.st/current_tree/CA/GoL/SL_MaxSAT.py",
+      "review_notes": "All linked encodings passed across every supported backend on 0.6.2-dev+627ce7be; independent simulation oracles and native CNF/Z3 source checks agree."
+    },
+    {
+      "id": "problem.21.1.2.still-20x20",
+      "parent": "subsection.21.1.2",
+      "entry_kind": "embedded-problem",
+      "title": "20x20 non-empty-row/column and chunk-dense still lifes (SL2.py, SL3.py)",
+      "pdf_page": 548,
+      "printed_page": 546,
+      "status": "reviewed-pending",
+      "encodings": [],
+      "source_entry": "https://smt.st/current_tree/CA/GoL/SL2.py",
+      "review_notes": "Source scripts identified (SL2.py non-empty rows/cols, SL3.py chunk density, larger commented SL_MaxSAT dimensions); Clafer models remain pending."
+    },
+    {
+      "id": "problem.21.2.rule90",
+      "parent": "section.21.2",
+      "entry_kind": "embedded-problem",
+      "title": "1D CA Rule 90 (palindromic) width-15 period-3 wrapped oscillators",
+      "pdf_page": 557,
+      "printed_page": 555,
+      "status": "pilot-checked",
+      "encodings": [
+        "ca1d-rule90-p3-static",
+        "ca1d-rule90-p3-temporal"
+      ],
+      "source_entry": "https://smt.st/current_tree/CA/1D/1D_CA.py",
+      "review_notes": "All linked encodings passed across every supported backend on 0.6.2-dev+627ce7be; independent simulation oracles and native CNF/Z3 source checks agree."
+    },
+    {
+      "id": "problem.21.2.rule30-spaceship",
+      "parent": "section.21.2",
+      "entry_kind": "embedded-problem",
+      "title": "1D CA Rule 30 width-15 shift-1 spaceships (source bit-reversed vs standard Wolfram)",
+      "pdf_page": 557,
+      "printed_page": 555,
+      "status": "pilot-checked",
+      "encodings": [
+        "ca1d-rule30-source-shift1",
+        "ca1d-rule30-wolfram-shift1"
+      ],
+      "source_entry": "https://smt.st/current_tree/CA/1D/1D_CA.py",
+      "review_notes": "All linked encodings passed across every supported backend on 0.6.2-dev+627ce7be; independent simulation oracles and native CNF/Z3 source checks agree."
+    },
+    {
+      "id": "problem.21.2.rule110-discrepancy",
+      "parent": "section.21.2",
+      "entry_kind": "embedded-problem",
+      "title": "1D CA Rule 110 width-15 period-3 oscillators (source bit-reversed Wolfram 118 vs standard Wolfram 110)",
+      "pdf_page": 557,
+      "printed_page": 555,
+      "status": "pilot-checked",
+      "encodings": [
+        "ca1d-rule110-source-p3-static",
+        "ca1d-rule110-source-p3-temporal",
+        "ca1d-rule110-wolfram-p3-static",
+        "ca1d-rule110-wolfram-p3-temporal"
+      ],
+      "source_entry": "https://smt.st/current_tree/CA/1D/1D_CA.py",
+      "review_notes": "All linked encodings passed across every supported backend on 0.6.2-dev+627ce7be; independent simulation oracles and native CNF/Z3 source checks agree."
+    },
+    {
+      "id": "problem.21.2.other-rules",
+      "parent": "section.21.2",
+      "entry_kind": "embedded-problem",
+      "title": "Other 1D CA rules, unwrapped boundaries and periods in 1D_CA.py",
+      "pdf_page": 557,
+      "printed_page": 555,
+      "status": "reviewed-pending",
+      "encodings": [],
+      "source_entry": "https://smt.st/current_tree/CA/1D/1D_CA.py",
+      "review_notes": "The source sweeps all 256 rules x 8 state counts x 3 shift modes (wrapped active, unwrapped commented). Representative palindromic, shifted, and bit-reversed discrepancy cases are modeled; remaining sweeps stay pending."
     }
   ],
   "tool_findings": [

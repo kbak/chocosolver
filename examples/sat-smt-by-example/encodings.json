@@ -10439,6 +10439,489 @@
       "resource_limited": {
         "alloy": "Exceeded 60-second check limit enumerating 308 10-bit integer models; no semantic conclusion."
       }
+    },
+    {
+      "id": "gol-reverse-diamond",
+      "section": "problem.21.1.1.diamond",
+      "model": "cellular-automata/gol-reverse-diamond.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "gol-reverse-diamond",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CA/GoL/reverse1.py",
+        "https://smt.st/current_tree/CA/GoL/GoL_SAT_utils.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 3x3 diamond target and zero-border rule from reverse1.py; complete enumeration of all 6 predecessors.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (0.95s).",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.06s).",
+        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.72s)."
+      }
+    },
+    {
+      "id": "gol-reverse-diamond-temporal",
+      "section": "problem.21.1.1.diamond",
+      "model": "cellular-automata/gol-reverse-diamond-temporal.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "gol-reverse-diamond-temporal",
+      "backends": [
+        "z3",
+        "alloy"
+      ],
+      "unsupported": {
+        "choco": "No temporal Choco backend"
+      },
+      "backend_options": {
+        "z3": [
+          "--tl",
+          "2"
+        ],
+        "alloy": [
+          "--tl",
+          "2"
+        ]
+      },
+      "sources": [
+        "https://smt.st/current_tree/CA/GoL/reverse1.py",
+        "https://smt.st/current_tree/CA/GoL/GoL_SAT_utils.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Temporal two-state GoL reversal (phase.start -> phase.goal absorbing loop at --tl 2); complete enumeration of all 6 predecessors.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "unsupported: No temporal Choco backend",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.36s).",
+        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (2.27s)."
+      }
+    },
+    {
+      "id": "gol-reverse-invader",
+      "section": "problem.21.1.1.invader",
+      "model": "cellular-automata/gol-reverse-invader.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "gol-reverse-invader",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CA/GoL/reverse2.py",
+        "https://smt.st/current_tree/CA/GoL/GoL_SAT_utils.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 10x13 Space Invader target and zero-border rule from reverse2.py; witness synthesis validated by independent forward GoL step.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.93s).",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.74s).",
+        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (13.53s)."
+      }
+    },
+    {
+      "id": "gol-eden-source",
+      "section": "problem.21.1.1.eden",
+      "model": "cellular-automata/gol-eden-source.cfr",
+      "consistency_model": "cellular-automata/gol-eden-source-consistent.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "gol-eden-source",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CA/GoL/eden.py",
+        "https://smt.st/current_tree/CA/GoL/GoL_SAT_utils.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 9x11 Steven Eker Garden of Eden with eden.py zero-border predecessor rules; proves UNSAT after checking a satisfiable 9x11 consistency target.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.89s).",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.74s).",
+        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (8.00s)."
+      }
+    },
+    {
+      "id": "gol-eden-infinite",
+      "section": "problem.21.1.1.eden",
+      "model": "cellular-automata/gol-eden-infinite.cfr",
+      "consistency_model": "cellular-automata/gol-eden-infinite-consistent.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "gol-eden-infinite",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CA/GoL/eden.py",
+        "https://smt.st/current_tree/CA/GoL/GoL_SAT_utils.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Unconstrained 11x13 (143-cell) predecessor ring for the 9x11 Garden of Eden (true infinite-grid non-existence, stronger than eden.py's zero border); proves UNSAT after consistency witness.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (4.48s).",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (3.64s).",
+        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (16.10s)."
+      }
+    },
+    {
+      "id": "gol-still-3x3",
+      "section": "problem.21.1.2.still-small",
+      "model": "cellular-automata/gol-still-3x3.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "gol-still-3x3",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CA/GoL/SL1.py",
+        "https://smt.st/current_tree/CA/GoL/SL_common.py",
+        "https://smt.st/current_tree/CA/GoL/GoL_SAT_utils.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 3x3 still lifes with zero border from SL1.py; complete enumeration of all 12 labeled boards (5 D4 orbits matching the 5 printed RLE outputs).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.07s).",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.15s).",
+        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.59s)."
+      }
+    },
+    {
+      "id": "gol-still-4x4",
+      "section": "problem.21.1.2.still-small",
+      "model": "cellular-automata/gol-still-4x4.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "gol-still-4x4",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CA/GoL/SL1.py",
+        "https://smt.st/current_tree/CA/GoL/SL_common.py",
+        "https://smt.st/current_tree/CA/GoL/GoL_SAT_utils.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 4x4 still lifes with zero border; complete enumeration of all 83 labeled boards.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (2.66s).",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.36s).",
+        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (3.41s)."
+      }
+    },
+    {
+      "id": "gol-still-max-4x4",
+      "section": "problem.21.1.2.still-small",
+      "model": "cellular-automata/gol-still-max-4x4.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "gol-still-max-4x4",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Backend has no objective optimization"
+      },
+      "sources": [
+        "https://smt.st/current_tree/CA/GoL/SL_MaxSAT.py",
+        "https://smt.st/current_tree/CA/GoL/SL_common.py",
+        "https://smt.st/current_tree/CA/GoL/GoL_SAT_utils.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "4x4 maximum-density still life (maximize #Live); complete optimum set of 3 boards with 8 live cells.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.31s).",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.26s).",
+        "alloy": "unsupported: Backend has no objective optimization"
+      }
+    },
+    {
+      "id": "gol-still-max-5x5",
+      "section": "problem.21.1.2.still-max-5x5",
+      "model": "cellular-automata/gol-still-max-5x5.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "gol-still-max-5x5",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Backend has no objective optimization"
+      },
+      "sources": [
+        "https://smt.st/current_tree/CA/GoL/SL_MaxSAT.py",
+        "https://smt.st/current_tree/CA/GoL/SL_common.py",
+        "https://smt.st/current_tree/CA/GoL/GoL_SAT_utils.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Exact 5x5 default from SL_MaxSAT.py (maximize #Live); optimal witness with 16 live cells (density 0.64) and >16 impossibility check.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.50s).",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.43s).",
+        "alloy": "unsupported: Backend has no objective optimization"
+      }
+    },
+    {
+      "id": "ca1d-rule90-p3-static",
+      "section": "problem.21.2.rule90",
+      "model": "cellular-automata/ca1d-rule90-p3-static.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "ca1d-rule90-p3-static",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CA/1D/1D_CA.py",
+        "https://smt.st/current_tree/CA/1D/selected.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "1D wrapped CA Rule 90 (palindromic: bitrev8(90)=90), width 15, STATES=4 (period 3), non-empty/non-full; complete enumeration of all 63 cyclic traces plus printed selected.txt witness.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.74s).",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.44s).",
+        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (2.73s)."
+      }
+    },
+    {
+      "id": "ca1d-rule90-p3-temporal",
+      "section": "problem.21.2.rule90",
+      "model": "cellular-automata/ca1d-rule90-p3-temporal.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "ca1d-rule90-p3-temporal",
+      "backends": [
+        "z3",
+        "alloy"
+      ],
+      "unsupported": {
+        "choco": "No temporal Choco backend"
+      },
+      "backend_options": {
+        "z3": [
+          "--tl",
+          "3"
+        ],
+        "alloy": [
+          "--tl",
+          "3"
+        ]
+      },
+      "sources": [
+        "https://smt.st/current_tree/CA/1D/1D_CA.py",
+        "https://smt.st/current_tree/CA/1D/selected.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Temporal lasso encoding (--tl 3, cyclic 3-tick counter forcing loop=0) of Rule 90 width-15 period-3 oscillators; complete enumeration of all 63 traces plus printed witness.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "unsupported: No temporal Choco backend",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.56s).",
+        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (10.55s)."
+      }
+    },
+    {
+      "id": "ca1d-rule30-source-shift1",
+      "section": "problem.21.2.rule30-spaceship",
+      "model": "cellular-automata/ca1d-rule30-source-shift1.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "ca1d-rule30-source-shift1",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CA/1D/1D_CA.py",
+        "https://smt.st/current_tree/CA/1D/selected.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Literal 1D_CA.py RULE=30 (bit-reversed Wolfram rule 120), width 15, STATES=4, WRAPPED=True, SHIFTED=1; complete enumeration of all 15 spaceships plus printed selected.txt witness.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.80s).",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.42s).",
+        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (2.77s)."
+      }
+    },
+    {
+      "id": "ca1d-rule30-wolfram-shift1",
+      "section": "problem.21.2.rule30-spaceship",
+      "model": "cellular-automata/ca1d-rule30-wolfram-shift1.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "ca1d-rule30-wolfram-shift1",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CA/1D/1D_CA.py",
+        "https://smt.st/current_tree/CA/1D/selected.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Standard Wolfram Rule 30 (without 1D_CA.py's rule bit-reversal), width 15, STATES=4, WRAPPED=True, SHIFTED=1; complete enumeration of all 5 spaceships.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (0.99s).",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (0.69s).",
+        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.39s)."
+      }
+    },
+    {
+      "id": "ca1d-rule110-source-p3-static",
+      "section": "problem.21.2.rule110-discrepancy",
+      "model": "cellular-automata/ca1d-rule110-source-p3-static.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "ca1d-rule110-source-p3-static",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CA/1D/1D_CA.py",
+        "https://smt.st/current_tree/CA/1D/selected.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Literal 1D_CA.py RULE=110 (bit-reversed Wolfram rule 118), width 15, STATES=4, WRAPPED=True, SHIFTED=0; witness synthesis and exact selected.txt fixture validation (1248 oracle traces).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.65s).",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.35s).",
+        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (2.50s)."
+      }
+    },
+    {
+      "id": "ca1d-rule110-source-p3-temporal",
+      "section": "problem.21.2.rule110-discrepancy",
+      "model": "cellular-automata/ca1d-rule110-source-p3-temporal.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "ca1d-rule110-source-p3-temporal",
+      "backends": [
+        "z3",
+        "alloy"
+      ],
+      "unsupported": {
+        "choco": "No temporal Choco backend"
+      },
+      "backend_options": {
+        "z3": [
+          "--tl",
+          "3"
+        ],
+        "alloy": [
+          "--tl",
+          "3"
+        ]
+      },
+      "sources": [
+        "https://smt.st/current_tree/CA/1D/1D_CA.py",
+        "https://smt.st/current_tree/CA/1D/selected.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Temporal lasso encoding (--tl 3) of literal 1D_CA.py RULE=110 (Wolfram 118); witness synthesis and exact selected.txt fixture validation.",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "unsupported: No temporal Choco backend",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.50s).",
+        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (2.42s)."
+      }
+    },
+    {
+      "id": "ca1d-rule110-wolfram-p3-static",
+      "section": "problem.21.2.rule110-discrepancy",
+      "model": "cellular-automata/ca1d-rule110-wolfram-p3-static.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "ca1d-rule110-wolfram-p3-static",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/CA/1D/1D_CA.py",
+        "https://smt.st/current_tree/CA/1D/selected.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Standard Wolfram Rule 110 (without 1D_CA.py's bit-reversal), width 15, STATES=4, WRAPPED=True, SHIFTED=0; proves no non-trivial period-3 wrapped oscillator exists (UNSAT).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.00s).",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (0.66s).",
+        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.84s)."
+      }
+    },
+    {
+      "id": "ca1d-rule110-wolfram-p3-temporal",
+      "section": "problem.21.2.rule110-discrepancy",
+      "model": "cellular-automata/ca1d-rule110-wolfram-p3-temporal.cfr",
+      "projection": null,
+      "workload": "cellular-automata",
+      "ca_case": "ca1d-rule110-wolfram-p3-temporal",
+      "backends": [
+        "z3",
+        "alloy"
+      ],
+      "unsupported": {
+        "choco": "No temporal Choco backend"
+      },
+      "backend_options": {
+        "z3": [
+          "--tl",
+          "3"
+        ],
+        "alloy": [
+          "--tl",
+          "3"
+        ]
+      },
+      "sources": [
+        "https://smt.st/current_tree/CA/1D/1D_CA.py",
+        "https://smt.st/current_tree/CA/1D/selected.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Temporal lasso encoding (--tl 3) of standard Wolfram Rule 110; proves no non-trivial period-3 wrapped oscillator exists (UNSAT).",
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "checks": {
+        "choco": "unsupported: No temporal Choco backend",
+        "z3": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (0.74s).",
+        "alloy": "Passed complete Chapter 21 workload and negative/consistency checks on 0.6.2-dev+627ce7be (1.79s)."
+      }
     }
   ]
 }

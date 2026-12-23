@@ -34,6 +34,7 @@ from harness.problems.unix_time import check_case as check_time_case
 from harness.problems.calculator import check_case as check_calculator_case
 from harness.problems.lzss import check_case as check_lzss_case
 from harness.problems.strtodx import check_case as check_strtodx_case
+from harness.problems.cellular_automata import check_case as check_ca_case
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from harness.problems.reference_problems import (
@@ -87,6 +88,7 @@ WORKLOAD_CHECKERS = {
     'calculator': check_calculator_case,
     'lzss': check_lzss_case,
     'strtodx': check_strtodx_case,
+    'cellular-automata': check_ca_case,
 }
 
 
@@ -1818,9 +1820,11 @@ def main():
                     if skip_backend(ident, encoding, backend):
                         continue
                     def check_workload(encoding=encoding, ident=ident, backend=backend, checker=checker):
+                        options = encoding.get('backend_options', {}).get(backend, [])
                         def run(path, label, cap, complete):
                             return invoke(args.jar, backend, path, args.timeout, cap,
-                                          log_root/f'{ident}-{backend}-{label}.log', complete=complete)
+                                          log_root/f'{ident}-{backend}-{label}.log',
+                                          extra_options=options, complete=complete)
                         checker(encoding, ROOT, temporary, run)
                     record(ident, backend, check_workload)
                     report['checks'][-1]['workload'] = workload

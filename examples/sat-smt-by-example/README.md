@@ -117,6 +117,9 @@ modeling mistakes and resource-limited trials distinct.
 | Truncated `strtodx` power table, §18.7 | [ASCII parser](strtodx/parser.cfr), [entry-6 fault](strtodx/fault-6.cfr), [entry-7 fault](strtodx/fault-7.cfr), [entry-8 fault](strtodx/fault-8.cfr), [power-table classifier](strtodx/access.cfr) | Preserve the full seven-byte NUL-terminated radix-ten driver up to the first out-of-bounds `powersOf10[0..5]` read. Compare all 14 fixtures (including `.0f-79`), synthesize faults for indices 6–8, and exhaustively classify clamped exponents `0..307`. |
 | Boolean quantifiers, §20.1, p.536 | [presence strategies](quantified-logic/presence-aee.cfr), [explicit truth domain](quantified-logic/prefix-aee.cfr) | Both encodings cover all eight universal/existential prefixes; compare with exhaustive quantifier evaluation and complete winning strategies. |
 | Boolean identities, §20.2, p.537 | [presence counterexamples](quantified-logic/counterexamples-a.cfr), [universal identity](quantified-logic/identity-a.cfr) | Optional variables test counterexamples; an explicit truth domain supports direct universal quantification. The first identity is false; the other two hold. |
+| Game of Life reversal and Garden of Eden, §21.1.1, pp.539–545 | [diamond static](cellular-automata/gol-reverse-diamond.cfr), [diamond temporal](cellular-automata/gol-reverse-diamond-temporal.cfr), [Space Invader](cellular-automata/gol-reverse-invader.cfr), [Eden source](cellular-automata/gol-eden-source.cfr), [Eden infinite](cellular-automata/gol-eden-infinite.cfr) | Optional cell features and neighbor cardinalities model B3/S23. Compare all 6 diamond predecessors (static and two-state temporal), synthesize a 10×13 Space Invader predecessor, and prove the 9×11 Steven Eker Garden of Eden UNSAT (both source zero-border and unconstrained 11×13 outer ring) after checking consistency targets. |
+| Game of Life still lifes, §21.1.2, pp.545–554 | [3×3 all](cellular-automata/gol-still-3x3.cfr), [4×4 all](cellular-automata/gol-still-4x4.cfr), [4×4 max density](cellular-automata/gol-still-max-4x4.cfr), [5×5 max density](cellular-automata/gol-still-max-5x5.cfr) | Enumerate all 12 labeled 3×3 still lifes (5 D4 orbits matching the 5 printed RLE outputs) and all 83 4×4 still lifes; optimize maximum live cells (`8` on 4×4, `16` on 5×5) and reject higher counts. |
+| 1D cellular automata, §21.2, pp.554–556 | [Rule 90 static](cellular-automata/ca1d-rule90-p3-static.cfr), [Rule 90 temporal](cellular-automata/ca1d-rule90-p3-temporal.cfr), [Rule 30 source shift-1](cellular-automata/ca1d-rule30-source-shift1.cfr), [Rule 110 source vs Wolfram](cellular-automata/ca1d-rule110-source-p3-temporal.cfr) | Static unrolled and cyclic-tick temporal lasso (`--tl 3`) encodings over 15 wrapped cells. Preserve the source bit-reversal discrepancy (`rules = rules[::-1]`, so `RULE=110` runs Wolfram 118 and `RULE=30` runs Wolfram 120) alongside standard Wolfram rules. |
 | Ménage seating, §22.3, pp.576–577 | [three couples](menage/3.cfr), [four](menage/4.cfr), [five](menage/5.cfr), [either sex first](menage/both-3.cfr) | A circular successor relation excludes spouses on both sides. Distinct references preserve every participant; an optional sex-swap feature distinguishes the book's two counting conventions. |
 | Dependency order, §22.4, pp.577–580 | [prerequisite references](dependency-order/order.cfr) | Refinements specify each task's prerequisites; distinct positions order the tasks. Compare every topological order with the native assertions and an independent search. |
 | Stable marriage, §22.6, pp.596–598 | [pair presence](stable-marriage/presence.cfr), [spouse references](stable-marriage/references.cfr) | Compare exclusive pair choices with reciprocal references and derived ranks. Both preserve the source preferences and exclude every blocking pair. |
@@ -1546,6 +1549,42 @@ For universal identities, the simpler [presence counterexample models](quantifie
 declare optional variables and constrain the identity to be false. An empty
 solution set establishes the identity; a solution supplies a counterexample.
 This reverses the SAT interpretation of the enum-based universal constraint.
+
+**Cellular automata (Chapter 21).** In Conway's Game of Life (`§21.1`), each
+cell is an optional feature (`c0 ?`, ...); neighbor counts use cardinality over
+the union of adjacent cells (`#(nbs) = 3 || (cell && #(nbs) = 2)`). For the 3×3
+diamond from [`reverse1.py`](https://smt.st/current_tree/CA/GoL/reverse1.py),
+both the [static model](cellular-automata/gol-reverse-diamond.cfr) and the
+two-state [temporal model](cellular-automata/gol-reverse-diamond-temporal.cfr)
+(`--tl 2`, `phase.start --> phase.goal`) enumerate all 6 zero-border
+predecessors on every supported backend (Choco/Z3/Alloy static; Z3/Alloy
+temporal). For the 10×13 Space Invader (`reverse2.py`), all three backends
+synthesize a validated predecessor. For Steven Eker's 9×11 Garden of Eden
+(`eden.py`), separate profiles preserve the source's zero-border finite box and
+an unconstrained 11×13 (143-cell) predecessor ring; after checking satisfiable
+consistency bases, Choco, Z3 and Alloy all prove both profiles UNSAT (1.7–16.1s
+on `0.6.2-dev+627ce7be`). For still lifes (`SL1.py`, `SL_MaxSAT.py`), all three
+backends enumerate all 12 labeled 3×3 boards (5 D4 orbits matching the five
+printed RLE files) and all 83 labeled 4×4 boards, while Choco and Z3 maximize
+`#Live` to find all 3 optimal 4×4 boards (8 cells) and an optimal 5×5 board
+(16 cells, rejecting `> 16`, in ~1.4–1.5s). Larger 20×20 `SL2.py`/`SL3.py`
+variants remain separately tracked as `reviewed-pending`.
+
+In the 1D cellular automaton script
+[`1D_CA.py`](https://smt.st/current_tree/CA/1D/1D_CA.py) (`§21.2`), building
+`rules` LSB-first and reversing (`rules = rules[::-1]`) while mapping `(1,1,1)`
+to `rules[7]` causes `RULE=r` to execute the 8-bit reversal `bitrev8(r)` of the
+standard Wolfram rule: e.g., `RULE=110` executes Wolfram 118, `RULE=30`
+executes Wolfram 120, and `RULE=128` executes Wolfram 1, while palindromic
+`RULE=90` is unchanged. Both static unrolled models and cyclic-tick temporal
+lasso models (`--tl 3`, forcing `loop = 0`) pass on every supported backend on
+`0.6.2-dev+627ce7be`: all 63 Rule 90 oscillators (static Choco/Z3/Alloy and
+temporal Z3/Alloy), all 15 source vs 5 Wolfram Rule 30 shift-1 spaceships, and
+the Rule 110 contrast where literal source `RULE=110` (Wolfram 118) matches the
+published `selected.txt` witness while standard Wolfram Rule 110 is proved
+UNSAT on both static and temporal encodings. Native checks replay the unchanged
+`GoL_SAT_utils.py`/`SL_common.py` CNF generators via Z3 (including an exhaustive
+512-row truth-table check) and invoke `1D_CA._try()` directly.
 
 **Ménage seating.** Each place assigns a man and a woman by their couple
 references; its `following` reference closes the circular table. The woman must

@@ -40,6 +40,7 @@ from harness.native.unix_time_native import check as check_time_native
 from harness.native.calculator_native import check as check_calculator_native
 from harness.native.lzss_native import check as check_lzss_native
 from harness.native.strtodx_native import check as check_strtodx_native
+from harness.native.cellular_automata_native import check_gol as check_gol_native, check_ca1d as check_ca1d_native
 import itertools
 
 from verify import ROOT, purchases, require, subset_solutions, sudoku_solutions, validate_sudoku, validate_pour_path, validate_nonogram
@@ -71,6 +72,8 @@ from harness.problems.reference_problems import (
 
 
 SOURCES = {
+    'gol': 'CA/GoL/reverse1.py',
+    'ca1d': 'CA/1D/1D_CA.py',
     'strtodx': 'KLEE/strtodx.c',
     'lzss': 'KLEE/klee_lzss1.c',
     'source-calculator': 'KLEE/calc.c',
@@ -786,6 +789,10 @@ def worker(kind, path):
         return check_lzss_native(path)
     if kind == 'strtodx':
         return check_strtodx_native(path)
+    if kind == 'gol':
+        return check_gol_native(path)
+    if kind == 'ca1d':
+        return check_ca1d_native(path)
     if kind in ('html-color', 'c-strcmp'):
         return check_c_unit_native(kind, path)
     if kind == 'latin-schedules':
