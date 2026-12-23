@@ -22,7 +22,7 @@
         "z3": "complete solution-set agreement and negative checks",
         "alloy": "complete solution-set agreement and empty-selection rejection"
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "subset-indicators",
@@ -43,7 +43,7 @@
         "z3": "complete solution-set agreement and negative checks",
         "alloy": "complete solution-set agreement and empty-selection rejection"
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "popsicles-counts",
@@ -64,7 +64,7 @@
         "z3": "complete solution-set agreement and negative checks",
         "alloy": "complete feasible solution-set agreement"
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "popsicles-optimize",
@@ -84,7 +84,7 @@
         "z3": "complete solution-set agreement and negative checks",
         "alloy": "unsupported: objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       }
@@ -108,7 +108,7 @@
         "z3": "complete solution-set agreement and negative checks",
         "alloy": "timeout: 45-second process limit; correctness unverified"
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "sudoku-symbolic",
@@ -143,7 +143,7 @@
         "https://smt.st/current_tree/equations/calc/1.py"
       ],
       "status": "checked",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "complete projected solution-set agreement and family negative checks",
         "z3": "complete projected solution-set agreement and family negative checks",
@@ -170,11 +170,14 @@
           "14"
         ]
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "complete projected solution-set agreement and family negative checks",
         "z3": "complete projected solution-set agreement and family negative checks",
         "alloy": "inconclusive: translation reached stack/time limits; no correctness conclusion"
+      },
+      "resource_limited": {
+        "alloy": "Alloy 6.2.0 raises StackOverflowError during Kodkod translation with 14-bit intermediate products; no semantic conclusion."
       }
     },
     {
@@ -192,11 +195,14 @@
       ],
       "status": "checked",
       "semantic_relation": "Exact output quantities as in 1.py; the book also has a distinct SMT formulation permitting surplus.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "complete projected solution-set agreement and family negative checks",
         "z3": "complete projected solution-set agreement and family negative checks",
         "alloy": "not-run"
+      },
+      "resource_limited": {
+        "alloy": "Alloy 6.2.0 raises StackOverflowError during Kodkod translation of the cut-pattern integer products; no semantic conclusion."
       }
     },
     {
@@ -215,7 +221,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "complete projected solution-set agreement and family negative checks",
         "z3": "complete projected solution-set agreement and family negative checks",
@@ -236,11 +242,14 @@
         "https://smt.st/current_tree/equations/animals/animals.smt"
       ],
       "status": "checked",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "complete projected solution-set agreement and family negative checks",
         "z3": "complete projected solution-set agreement and family negative checks",
         "alloy": "not-run"
+      },
+      "resource_limited": {
+        "alloy": "Alloy Kodkod translation capacity exceeded (524,292 atoms for arity-2 relations at --maxint=131072); no semantic conclusion."
       }
     },
     {
@@ -258,11 +267,14 @@
       ],
       "status": "checked",
       "semantic_relation": "Bounded refinement: all weights at most 30; not equivalent to the complete 16-bit source.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "complete projected solution-set agreement and family negative checks",
         "z3": "complete projected solution-set agreement and family negative checks",
         "alloy": "not-run"
+      },
+      "resource_limited": {
+        "alloy": "Alloy Kodkod translation capacity exceeded (524,292 atoms for arity-2 relations at --maxint=131072); no semantic conclusion."
       }
     },
     {
@@ -281,7 +293,7 @@
       ],
       "status": "checked",
       "semantic_relation": "All boards from the published CNF; rotations/reflections retained. The Python enumerator optionally suppresses symmetric boards.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "complete projected solution-set agreement and family negative checks",
         "z3": "complete projected solution-set agreement and family negative checks",
@@ -302,7 +314,7 @@
         "https://smt.st/current_tree/color/sched1.py"
       ],
       "status": "checked",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "complete projected solution-set agreement and family negative checks",
         "z3": "complete projected solution-set agreement and family negative checks",
@@ -327,7 +339,7 @@
       ],
       "status": "checked",
       "semantic_relation": "Positive exact reals, as in the source; the prose permits all nonzero reals. The witness fixes x=1, but the property does not bound either numeric value.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "Unique exact rational witness (1, 1/3).",
         "choco": "unsupported: Exact real arithmetic requires Z3",
@@ -352,7 +364,7 @@
       ],
       "status": "checked",
       "semantic_relation": "Positive exact reals, as in the source; the prose permits all nonzero reals. The witness fixes x=1, but the property does not bound either numeric value.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "Assertion holds; negated claim is UNSAT; false-claim control returns a valid counterexample. Numeric domains are unbounded positive exact reals.",
         "choco": "unsupported: Exact real arithmetic requires Z3",
@@ -373,7 +385,7 @@
         "https://smt.st/current_tree/puzzles/fred/fred.py"
       ],
       "status": "checked",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete projected solution-set agreement and family negative checks.",
         "z3": "Complete projected solution-set agreement and family negative checks.",
@@ -399,7 +411,7 @@
           "18"
         ]
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete projected solution-set agreement and family negative checks.",
         "z3": "Complete projected solution-set agreement and family negative checks.",
@@ -429,7 +441,7 @@
           "6"
         ]
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete projected solution-set agreement and family negative checks.",
         "z3": "Complete projected solution-set agreement and family negative checks.",
@@ -457,7 +469,7 @@
         ]
       },
       "semantic_relation": "Refinement requiring S and M nonzero; the book source permits leading zeroes.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete projected solution-set agreement and family negative checks.",
         "z3": "Complete projected solution-set agreement and family negative checks.",
@@ -478,7 +490,7 @@
         "https://smt.st/current_tree/MaxSxT/assign_problem/1.py"
       ],
       "status": "checked",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete projected solution-set agreement and family negative checks.",
         "z3": "Complete projected solution-set agreement and family negative checks.",
@@ -501,7 +513,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete projected solution-set agreement and family negative checks.",
         "z3": "Complete projected solution-set agreement and family negative checks.",
@@ -525,7 +537,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete projected solution-set agreement and family negative checks.",
         "z3": "Complete projected solution-set agreement and family negative checks.",
@@ -550,7 +562,7 @@
       },
       "workload": "optimal-witness",
       "semantic_relation": "All 13 source files and 11 storage candidates, with storage0 required. Check a minimum-storage witness, without claiming complete placement enumeration.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Valid optimal placement; five-storage minimum independently established; fewer-storage scenario is UNSAT. Placement enumeration is not complete.",
         "z3": "Valid optimal placement; five-storage minimum independently established; fewer-storage scenario is UNSAT. Placement enumeration is not complete.",
@@ -607,7 +619,7 @@
         "z3",
         "alloy"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
         "z3": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
@@ -629,7 +641,7 @@
         "z3",
         "alloy"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
         "z3": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
@@ -651,7 +663,7 @@
         "z3",
         "alloy"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
         "z3": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
@@ -673,7 +685,7 @@
         "z3",
         "alloy"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
         "z3": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
@@ -695,7 +707,7 @@
         "z3",
         "alloy"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
         "z3": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
@@ -717,7 +729,7 @@
         "z3",
         "alloy"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
         "z3": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
@@ -739,7 +751,7 @@
         "z3",
         "alloy"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
         "z3": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
@@ -761,7 +773,7 @@
         "z3",
         "alloy"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
         "z3": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
@@ -783,7 +795,7 @@
         "z3",
         "alloy"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
         "z3": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
@@ -805,7 +817,7 @@
         "z3",
         "alloy"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
         "z3": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
@@ -827,7 +839,7 @@
         "z3",
         "alloy"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
         "z3": "Truth agrees with independent exhaustive Boolean evaluation and the native SMT-LIB source.",
@@ -848,7 +860,7 @@
       "sources": [
         "https://smt.st/current_tree/puzzles/pour.py"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete plan-set agreement with independent breadth-first search; seven pours uniquely feasible, six pours impossible.",
         "z3": "Complete plan-set agreement with independent breadth-first search; seven pours uniquely feasible, six pours impossible.",
@@ -869,7 +881,7 @@
       "sources": [
         "https://smt.st/current_tree/puzzles/pour.py"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete plan-set agreement with independent breadth-first search; seven pours uniquely feasible, six pours impossible.",
         "z3": "Complete plan-set agreement with independent breadth-first search; seven pours uniquely feasible, six pours impossible.",
@@ -904,7 +916,7 @@
         "choco": "Temporal solving requires Z3 or Alloy."
       },
       "semantic_relation": "Shortest physical plans extended by a terminal self-loop. Completeness is checked at eight trace states, not for arbitrary-length plans.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "Complete eight-state trace agreement, terminal loop and stable identities checked; seven-state bound UNSAT.",
         "alloy": "Eight-state and seven-state checks timed out; no semantic conclusion."
@@ -1054,7 +1066,7 @@
         "https://smt.st/current_tree/FOL/TAOCP_7_1_1_exercise_56/KnuthAAA.smt"
       ],
       "semantic_relation": "Winning strategies represented by nested presence choices. Universal stages contain both values; existential choices depend only on ancestor choices.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
         "z3": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
@@ -1077,7 +1089,7 @@
         "https://smt.st/current_tree/FOL/TAOCP_7_1_1_exercise_56/KnuthAAE.smt"
       ],
       "semantic_relation": "Winning strategies represented by nested presence choices. Universal stages contain both values; existential choices depend only on ancestor choices.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
         "z3": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
@@ -1100,7 +1112,7 @@
         "https://smt.st/current_tree/FOL/TAOCP_7_1_1_exercise_56/KnuthAEA.smt"
       ],
       "semantic_relation": "Winning strategies represented by nested presence choices. Universal stages contain both values; existential choices depend only on ancestor choices.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
         "z3": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
@@ -1123,7 +1135,7 @@
         "https://smt.st/current_tree/FOL/TAOCP_7_1_1_exercise_56/KnuthAEE.smt"
       ],
       "semantic_relation": "Winning strategies represented by nested presence choices. Universal stages contain both values; existential choices depend only on ancestor choices.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
         "z3": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
@@ -1146,7 +1158,7 @@
         "https://smt.st/current_tree/FOL/TAOCP_7_1_1_exercise_56/KnuthEAA.smt"
       ],
       "semantic_relation": "Winning strategies represented by nested presence choices. Universal stages contain both values; existential choices depend only on ancestor choices.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
         "z3": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
@@ -1169,7 +1181,7 @@
         "https://smt.st/current_tree/FOL/TAOCP_7_1_1_exercise_56/KnuthEAE.smt"
       ],
       "semantic_relation": "Winning strategies represented by nested presence choices. Universal stages contain both values; existential choices depend only on ancestor choices.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
         "z3": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
@@ -1192,7 +1204,7 @@
         "https://smt.st/current_tree/FOL/TAOCP_7_1_1_exercise_56/KnuthEEA.smt"
       ],
       "semantic_relation": "Winning strategies represented by nested presence choices. Universal stages contain both values; existential choices depend only on ancestor choices.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
         "z3": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
@@ -1215,7 +1227,7 @@
         "https://smt.st/current_tree/FOL/TAOCP_7_1_1_exercise_56/KnuthEEE.smt"
       ],
       "semantic_relation": "Winning strategies represented by nested presence choices. Universal stages contain both values; existential choices depend only on ancestor choices.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
         "z3": "Complete winning-strategy agreement with independent Boolean game enumeration; source truth agrees.",
@@ -1238,7 +1250,7 @@
         "https://smt.st/current_tree/FOL/TAOCP_7_1_1_exercise_9/Knuth_a.smt"
       ],
       "semantic_relation": "Enumerates assignments falsifying the source identity. UNSAT means the universal identity is true, reversing the SAT interpretation of the quantified encoding.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete counterexample assignments agree with independent truth tables; no counterexamples for identities b and c.",
         "z3": "Complete counterexample assignments agree with independent truth tables; no counterexamples for identities b and c.",
@@ -1261,7 +1273,7 @@
         "https://smt.st/current_tree/FOL/TAOCP_7_1_1_exercise_9/Knuth_b.smt"
       ],
       "semantic_relation": "Enumerates assignments falsifying the source identity. UNSAT means the universal identity is true, reversing the SAT interpretation of the quantified encoding.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete counterexample assignments agree with independent truth tables; no counterexamples for identities b and c.",
         "z3": "Complete counterexample assignments agree with independent truth tables; no counterexamples for identities b and c.",
@@ -1284,7 +1296,7 @@
         "https://smt.st/current_tree/FOL/TAOCP_7_1_1_exercise_9/Knuth_c.smt"
       ],
       "semantic_relation": "Enumerates assignments falsifying the source identity. UNSAT means the universal identity is true, reversing the SAT interpretation of the quantified encoding.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete counterexample assignments agree with independent truth tables; no counterexamples for identities b and c.",
         "z3": "Complete counterexample assignments agree with independent truth tables; no counterexamples for identities b and c.",
@@ -1306,7 +1318,7 @@
         "https://smt.st/current_tree/puzzles/feed_the_kids/kids_Z3.py"
       ],
       "semantic_relation": "Hank likes apples, bananas, and dates. Preserve this source variant separately.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete assignment-set agreement with the corresponding source variant and independent permutations; forbidden and duplicate fruit scenarios rejected.",
         "z3": "Complete assignment-set agreement with the corresponding source variant and independent permutations; forbidden and duplicate fruit scenarios rejected.",
@@ -1328,7 +1340,7 @@
         "https://smt.st/current_tree/puzzles/feed_the_kids/kids_MK85.smt"
       ],
       "semantic_relation": "Hank likes apples, cherries, and dates. Preserve this source variant separately.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete assignment-set agreement with the corresponding source variant and independent permutations; forbidden and duplicate fruit scenarios rejected.",
         "z3": "Complete assignment-set agreement with the corresponding source variant and independent permutations; forbidden and duplicate fruit scenarios rejected.",
@@ -1350,7 +1362,7 @@
         "https://smt.st/current_tree/puzzles/nonogram/nonogram_solver.py"
       ],
       "semantic_relation": "Active 20-by-30 Wikipedia instance only. Ordered nonoverlapping integer intervals represent the source bit-vector runs without truncation.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Unique bitmap agrees with independent pattern search and complete native source enumeration; shifted full-row scenario rejected.",
         "z3": "Unique bitmap agrees with independent pattern search and complete native source enumeration; shifted full-row scenario rejected.",
@@ -1400,7 +1412,7 @@
       "sources": [
         "https://smt.st/current_tree/puzzles/1959_AHSME_Problems_19_EN.tex"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete arrangement-set agreement with independent ternary placements; decoded pan totals, membership and object masses checked.",
         "z3": "Complete arrangement-set agreement with independent ternary placements; decoded pan totals, membership and object masses checked.",
@@ -1422,7 +1434,7 @@
       "sources": [
         "https://smt.st/current_tree/puzzles/1959_AHSME_Problems_19_EN.tex"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete arrangement-set agreement with independent ternary placements; decoded pan totals, membership and object masses checked.",
         "z3": "Complete arrangement-set agreement with independent ternary placements; decoded pan totals, membership and object masses checked.",
@@ -1444,7 +1456,7 @@
       "sources": [
         "https://smt.st/current_tree/puzzles/1959_AHSME_Problems_19_EN.tex"
       ],
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete arrangement-set agreement with independent ternary placements; decoded pan totals, membership and object masses checked.",
         "z3": "Complete arrangement-set agreement with independent ternary placements; decoded pan totals, membership and object masses checked.",
@@ -1467,7 +1479,7 @@
         "https://smt.st/current_tree/puzzles/2015_AIME_II_Problems_12_EN.tex"
       ],
       "enumeration_cap": 1025,
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete agreement on all 548 strings with independent run-length enumeration and the native 10-bit source; four-A and four-B boundary scenarios rejected.",
         "z3": "Complete agreement on all 548 strings with independent run-length enumeration and the native 10-bit source; four-A and four-B boundary scenarios rejected.",
@@ -1495,7 +1507,7 @@
           "15"
         ]
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Both complete sequences agree with independent recurrence enumeration and the unbounded native source.",
         "z3": "Both complete sequences agree with independent recurrence enumeration and the unbounded native source.",
@@ -1526,7 +1538,7 @@
           "15"
         ]
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Both complete sequences agree with independent recurrence enumeration and the unbounded native source.",
         "z3": "Both complete sequences agree with independent recurrence enumeration and the unbounded native source.",
@@ -1557,7 +1569,7 @@
           "11"
         ]
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete 40-assignment agreement with the corresponding native listing and independent integer enumeration.",
         "z3": "Complete 40-assignment agreement with the corresponding native listing and independent integer enumeration.",
@@ -1588,7 +1600,7 @@
           "8"
         ]
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete 40-assignment agreement with the corresponding native listing and independent integer enumeration.",
         "z3": "Complete 40-assignment agreement with the corresponding native listing and independent integer enumeration.",
@@ -1616,7 +1628,7 @@
           "11"
         ]
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete 40-assignment agreement with the corresponding native listing and independent integer enumeration.",
         "z3": "Complete 40-assignment agreement with the corresponding native listing and independent integer enumeration.",
@@ -1670,7 +1682,7 @@
         "https://smt.st/current_tree/puzzles/1959_AHSME_Problems_19_EN.tex"
       ],
       "semantic_relation": "Synthesize four sorted weights and a balance for every target mass 1..40. Four is minimal by a counting bound; saturation implies the weights sum to 40. Check one complete coverage witness, not auxiliary trial permutations. Required masses are fixed by trial name, removing auxiliary target permutations.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Coverage-witness search timed out.",
         "z3": "Synthesized the independently unique weights; verified every one of the 40 required target balances.",
@@ -1696,7 +1708,7 @@
         "https://smt.st/current_tree/puzzles/1959_AHSME_Problems_19_EN.tex"
       ],
       "semantic_relation": "Synthesize sorted positive weights totaling 40. Requiring all 81 signed sums to be distinct forces every integer in -40..40 to occur; no per-target witness variables are needed.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete unique weight-set agreement with independent partition search; incomplete-coverage scenario rejected.",
         "z3": "Complete unique weight-set agreement with independent partition search; incomplete-coverage scenario rejected.",
@@ -1724,7 +1736,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Valid optimal placement; all minimum server selections and Pareto selections have checked feasibility witnesses, and domination scenarios are UNSAT. Complete placement enumeration is not claimed.",
         "z3": "Valid optimal placement; all minimum server selections and Pareto selections have checked feasibility witnesses, and domination scenarios are UNSAT. Complete placement enumeration is not claimed.",
@@ -1749,7 +1761,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Valid optimal placement; all minimum server selections and Pareto selections have checked feasibility witnesses, and domination scenarios are UNSAT. Complete placement enumeration is not claimed.",
         "z3": "Valid optimal placement; all minimum server selections and Pareto selections have checked feasibility witnesses, and domination scenarios are UNSAT. Complete placement enumeration is not claimed.",
@@ -1921,7 +1933,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete optimal transaction sets agree with independent bounded enumeration and native assertions; better-objective and unavailable-change scenarios are UNSAT.",
         "z3": "Complete optimal transaction sets agree with independent bounded enumeration and native assertions; better-objective and unavailable-change scenarios are UNSAT.",
@@ -1945,7 +1957,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete optimal transaction sets agree with independent bounded enumeration and native assertions; better-objective and unavailable-change scenarios are UNSAT.",
         "z3": "Complete optimal transaction sets agree with independent bounded enumeration and native assertions; better-objective and unavailable-change scenarios are UNSAT.",
@@ -1978,7 +1990,7 @@
       "resource_limited": {
         "z3": "Z3 optimizer returned UNKNOWN: canceled; smaller scenario was UNSAT. No optimum witness established."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "test-suite-source-lines-and-entries-hierarchy",
@@ -2078,7 +2090,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete canonical optimal partitions agree with independent triple-partition search; better-score scenarios are UNSAT. Literal-source partitions also agree with unchanged native weighted clauses."
       },
@@ -2106,7 +2118,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete canonical optimal partitions agree with independent triple-partition search; better-score scenarios are UNSAT. Literal-source partitions also agree with unchanged native weighted clauses."
       },
@@ -2134,7 +2146,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete canonical optimal partitions agree with independent triple-partition search; better-score scenarios are UNSAT. Literal-source partitions also agree with unchanged native weighted clauses."
       },
@@ -2166,7 +2178,7 @@
           "42000"
         ]
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete feasible and optimal dimension sets agree with independent enumeration and native bit-vector assertions; better-surface and zero-radius scenarios are UNSAT.",
         "z3": "Complete feasible and optimal dimension sets agree with independent enumeration and native bit-vector assertions; better-surface and zero-radius scenarios are UNSAT."
@@ -2193,7 +2205,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete feasible and optimal dimension sets agree with independent enumeration and native bit-vector assertions; better-surface and zero-radius scenarios are UNSAT.",
         "z3": "Complete feasible and optimal dimension sets agree with independent enumeration and native bit-vector assertions; better-surface and zero-radius scenarios are UNSAT.",
@@ -2224,7 +2236,7 @@
           "42000"
         ]
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete feasible and optimal dimension sets agree with independent enumeration and native bit-vector assertions; better-surface and zero-radius scenarios are UNSAT.",
         "z3": "Complete feasible and optimal dimension sets agree with independent enumeration and native bit-vector assertions; better-surface and zero-radius scenarios are UNSAT."
@@ -2251,7 +2263,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete feasible and optimal dimension sets agree with independent enumeration and native bit-vector assertions; better-surface and zero-radius scenarios are UNSAT.",
         "z3": "Complete feasible and optimal dimension sets agree with independent enumeration and native bit-vector assertions; better-surface and zero-radius scenarios are UNSAT.",
@@ -2274,7 +2286,7 @@
         "https://smt.st/current_tree/puzzles/MC/mc.smt2"
       ],
       "semantic_relation": "Presence denotes each sentence being true. Biconditionals preserve all six source equations; one over the union of the preceding features means exactly one. No separate exactly-one-answer assumption is imposed.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete presence assignments agree with exhaustive truth-table evaluation and both native Python and SMT-LIB sources; excluding E is UNSAT.",
         "z3": "Complete presence assignments agree with exhaustive truth-table evaluation and both native Python and SMT-LIB sources; excluding E is UNSAT.",
@@ -2296,7 +2308,7 @@
         "https://smt.st/current_tree/puzzles/keypad_EN.tex"
       ],
       "semantic_relation": "Preserves the source non-strict coordinate inequalities, including line and point degeneracies. Four clockwise rotations are checked independently. Divisibility by 11 holds for all four; the prose claim about all three divisors is false and the native proof tests a weaker property.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "Complete rectangles and all four rotations agree with independent enumeration and native source; divisibility by 11 verified for the entire source domain, including the strict refinement."
       },
@@ -2320,7 +2332,7 @@
         "https://smt.st/current_tree/puzzles/keypad_EN.tex"
       ],
       "semantic_relation": "Refines the source to positive-width, positive-height rectangles. Four clockwise rotations are checked independently. Divisibility by 11 holds for all four; the prose claim about all three divisors is false and the native proof tests a weaker property.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "Complete rectangles and all four rotations agree with independent enumeration and native source; divisibility by 11 verified for the entire source domain, including the strict refinement."
       },
@@ -2344,7 +2356,7 @@
         "https://smt.st/current_tree/puzzles/keypad_EN.tex"
       ],
       "semantic_relation": "Equivalent source geometry with only coordinates and single digits stored as integer references. The four rotated numbers are derived during projection and used as expressions in divisibility scenarios, avoiding a global reference domain large enough to store four-digit values.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete projected rotations agree with the source and independent enumeration; any rotation not divisible by 11 is UNSAT.",
         "z3": "Complete projected rotations agree with the source and independent enumeration; any rotation not divisible by 11 is UNSAT.",
@@ -2381,7 +2393,7 @@
         "https://smt.st/current_tree/puzzles/missing_op/main.tex"
       ],
       "semantic_relation": "All ordered full binary trees over leaves 1..9, with an independent +, - or * at each internal node. Nodes are identified by their unique split between consecutive leaves. Target 0. The native generator aliases some operator variables; it is an incomplete search of this intended domain.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "A complete expression-tree witness was independently decoded and evaluated. Cyclic-child and wrong-leaf scenarios are UNSAT. Complete zero-target enumeration is not claimed for this symbolic-tree model."
       },
@@ -2488,7 +2500,7 @@
       "unsupported": {
         "alloy": "The full arithmetic range needs an integer universe beyond Alloy relational translation capacity."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete operator assignments for the recorded representative shape agree with independent enumeration. Full-family coverage is tracked separately in family.",
         "z3": "Complete operator assignments for the recorded representative shape agree with independent enumeration. Full-family coverage is tracked separately in family."
@@ -2523,7 +2535,7 @@
       "unsupported": {
         "alloy": "The full arithmetic range needs an integer universe beyond Alloy relational translation capacity."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete operator assignments for the recorded representative shape agree with independent enumeration. Full-family coverage is tracked separately in family.",
         "z3": "Complete operator assignments for the recorded representative shape agree with independent enumeration. Full-family coverage is tracked separately in family."
@@ -2558,7 +2570,7 @@
       "unsupported": {
         "alloy": "The full arithmetic range needs an integer universe beyond Alloy relational translation capacity."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete operator assignments for the recorded representative shape agree with independent enumeration. Full-family coverage is tracked separately in family.",
         "z3": "Complete operator assignments for the recorded representative shape agree with independent enumeration. Full-family coverage is tracked separately in family."
@@ -2594,7 +2606,7 @@
       "unsupported": {
         "alloy": "The full arithmetic range needs an integer universe beyond Alloy relational translation capacity."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete operator assignments for the recorded representative shape agree with independent enumeration. Full-family coverage is tracked separately in family.",
         "z3": "Complete operator assignments for the recorded representative shape agree with independent enumeration. Full-family coverage is tracked separately in family."
@@ -2615,7 +2627,7 @@
         "https://smt.st/current_tree/MaxSxT/assembler/main.tex"
       ],
       "semantic_relation": "Preserve the source positive-distance formulas, threshold <=128, and forced shortest form.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The complete size-vector set agrees with independent enumeration and the original native assertions. The unique layout uses 16 jump bytes; a smaller total is UNSAT.",
         "z3": "The complete size-vector set agrees with independent enumeration and the original native assertions. The unique layout uses 16 jump bytes; a smaller total is UNSAT.",
@@ -2639,7 +2651,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The complete size-vector set agrees with independent enumeration and the original native assertions. The unique layout uses 16 jump bytes; a smaller total is UNSAT.",
         "z3": "The complete size-vector set agrees with independent enumeration and the original native assertions. The unique layout uses 16 jump bytes; a smaller total is UNSAT."
@@ -2661,7 +2673,7 @@
         "https://intel.github.io/SDM/instruction/JMP.html"
       ],
       "semantic_relation": "Use signed displacement from the next instruction, short range -128..127, and allow a long form even when a short form fits.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete feasible or optimal size vectors agree with independent address reconstruction. The unique optimum uses 16 jump bytes; a smaller total is UNSAT.",
         "z3": "Complete feasible or optimal size vectors agree with independent address reconstruction. The unique optimum uses 16 jump bytes; a smaller total is UNSAT.",
@@ -2693,7 +2705,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete feasible or optimal size vectors agree with independent address reconstruction. The unique optimum uses 16 jump bytes; a smaller total is UNSAT.",
         "z3": "Complete feasible or optimal size vectors agree with independent address reconstruction. The unique optimum uses 16 jump bytes; a smaller total is UNSAT."
@@ -2715,7 +2727,7 @@
         "https://intel.github.io/SDM/instruction/JMP.html"
       ],
       "semantic_relation": "Verification scenario for the relative-jump library: test the four displacements immediately inside and outside the signed 8-bit limits.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Both signed short-jump endpoints are accepted; the immediately adjacent out-of-range displacements are UNSAT.",
         "z3": "Both signed short-jump endpoints are accepted; the immediately adjacent out-of-range displacements are UNSAT.",
@@ -2738,7 +2750,7 @@
         "https://smt.st/current_tree/color/reg_alloc/solver.py"
       ],
       "semantic_relation": "Preserve all native live sets and argument precolors; register availability is the source palette prefix. Validate every assignment and project the palette size. Witness checks do not enumerate allocations. Unused native v0/v17 are existentially omitted.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The nine-register palette is UNSAT, agreeing with a ten-vertex live clique."
       },
@@ -2763,7 +2775,7 @@
         "https://smt.st/current_tree/color/reg_alloc/solver.py"
       ],
       "semantic_relation": "Preserve all native live sets and argument precolors; register availability is the source palette prefix. Validate every assignment and project the palette size. Witness checks do not enumerate allocations. Unused native v0/v17 are existentially omitted.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "An independently validated allocation preserves every live set and argument register. The palette size agrees with the native source and the clique lower bound; complete allocation enumeration is not claimed.",
         "z3": "An independently validated allocation preserves every live set and argument register. The palette size agrees with the native source and the clique lower bound; complete allocation enumeration is not claimed."
@@ -2788,7 +2800,7 @@
         "https://smt.st/current_tree/color/reg_alloc/solver.py"
       ],
       "semantic_relation": "Preserve all native live sets and argument precolors; register availability is the source palette prefix. Validate every assignment and project the palette size. Witness checks do not enumerate allocations. Unused native v0/v17 are existentially omitted.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "An independently validated allocation preserves every live set and argument register. The palette size agrees with the native source and the clique lower bound; complete allocation enumeration is not claimed.",
         "z3": "An independently validated allocation preserves every live set and argument register. The palette size agrees with the native source and the clique lower bound; complete allocation enumeration is not claimed."
@@ -2813,7 +2825,7 @@
         "https://smt.st/current_tree/color/reg_alloc/solver.py"
       ],
       "semantic_relation": "Preserve all native live sets and argument precolors; register availability is the source palette prefix. Validate every assignment and project the palette size. Witness checks do not enumerate allocations. Unused native v0/v17 are existentially omitted.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "An independently validated allocation preserves every live set and argument register. The palette size agrees with the native source and the clique lower bound; complete allocation enumeration is not claimed.",
         "z3": "An independently validated allocation preserves every live set and argument register. The palette size agrees with the native source and the clique lower bound; complete allocation enumeration is not claimed."
@@ -2853,7 +2865,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "An independently validated allocation preserves every live set and argument register. The palette size agrees with the native source and the clique lower bound; complete allocation enumeration is not claimed.",
         "z3": "An independently validated allocation preserves every live set and argument register. The palette size agrees with the native source and the clique lower bound; complete allocation enumeration is not claimed."
@@ -2875,7 +2887,7 @@
         "https://smt.st/current_tree/color/sched2.py"
       ],
       "semantic_relation": "Four interchangeable group objects each contain four distinct person references. Their union covers all sixteen people; no group contains both endpoints of a conflict. Validate every partition and ignore auxiliary group identities. Feasibility witnesses only; complete partition enumeration is not claimed.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A full partition witness agrees with the independent checker; an incompatible pair in one group is UNSAT. Complete partition enumeration is not claimed. Repeated membership across groups is also UNSAT.",
         "z3": "A full partition witness agrees with the independent checker; an incompatible pair in one group is UNSAT. Complete partition enumeration is not claimed.",
@@ -2907,7 +2919,7 @@
         "https://smt.st/current_tree/MaxSxT/fault_check/main.tex"
       ],
       "semantic_relation": "Preserve the native requirement that each of fifteen gate outputs takes both values across the selected tests. Decode all input and gate features, and compare complete minimum test sets.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete minimum-suite enumeration agrees with independent subset search; every returned input and gate signal is validated. Fewer tests and omission of the unique q-activating input are UNSAT. The unchanged native program agrees on all gate truth tables and all minimum suites.",
         "z3": "Complete minimum-suite enumeration agrees with independent subset search; every returned input and gate signal is validated. Fewer tests and omission of the unique q-activating input are UNSAT. The unchanged native program agrees on all gate truth tables and all minimum suites."
@@ -2947,7 +2959,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete minimum-suite enumeration agrees with independent subset search; every returned input and gate signal is validated. Fewer tests and omission of the unique q-activating input are UNSAT. The unchanged native program agrees on all gate truth tables and all minimum suites.",
         "z3": "Complete minimum-suite enumeration agrees with independent subset search; every returned input and gate signal is validated. Fewer tests and omission of the unique q-activating input are UNSAT. The unchanged native program agrees on all gate truth tables and all minimum suites."
@@ -2970,7 +2982,7 @@
         "https://smt.st/current_tree/MaxSxT/fault_check/main.tex"
       ],
       "semantic_relation": "Separate coverage variant: every single stuck-at-0/1 gate-output fault must change a primary output z1..z5. The fault fixes all branches of that node. Primary-input and individual fanout-branch faults are outside this fault set. Decode all input and gate features, and compare complete minimum test sets.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete minimum-suite enumeration agrees with independent subset search; every returned input and gate signal is validated. Fewer tests and omission of the unique q-activating input are UNSAT. Single gate-output fault coverage is independently checked by scalar and bit-parallel simulation.",
         "z3": "Complete minimum-suite enumeration agrees with independent subset search; every returned input and gate signal is validated. Fewer tests and omission of the unique q-activating input are UNSAT. Single gate-output fault coverage is independently checked by scalar and bit-parallel simulation."
@@ -3010,7 +3022,7 @@
       "unsupported": {
         "alloy": "Backend has no objective optimization"
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete minimum-suite enumeration agrees with independent subset search; every returned input and gate signal is validated. Fewer tests and omission of the unique q-activating input are UNSAT. Single gate-output fault coverage is independently checked by scalar and bit-parallel simulation.",
         "z3": "Complete minimum-suite enumeration agrees with independent subset search; every returned input and gate signal is validated. Fewer tests and omission of the unique q-activating input are UNSAT. Single gate-output fault coverage is independently checked by scalar and bit-parallel simulation."
@@ -3031,7 +3043,7 @@
         "https://smt.st/current_tree/MaxSxT/fault_check/1.py"
       ],
       "semantic_relation": "Exactly 2 interchangeable trial objects choose their input features freely; every gate output must take both values. This encodes the source coverage condition without materializing the full input universe. Decode all gate values and quotient only trial identities.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "No two-trial suite exists.",
         "z3": "No two-trial suite exists.",
@@ -3053,7 +3065,7 @@
         "https://smt.st/current_tree/MaxSxT/fault_check/1.py"
       ],
       "semantic_relation": "Exactly 3 interchangeable trial objects choose their input features freely; every gate output must take both values. This encodes the source coverage condition without materializing the full input universe. Decode all gate values and quotient only trial identities.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete decoded suite enumeration agrees with the four independently established minima and the native source, ignoring interchangeable trial identities.",
         "z3": "Complete decoded suite enumeration agrees with the four independently established minima and the native source, ignoring interchangeable trial identities.",
@@ -3089,7 +3101,7 @@
           }
         }
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "marriage-presence",
@@ -3108,7 +3120,7 @@
         "https://smt.st/current_tree/other/stable_marriage/stable_fixed.py"
       ],
       "semantic_relation": "Preserve all ten named men, ten named women, and complete strict preference orders. Require a perfect matching with no blocking pair; compare the complete matching set. Each man chooses one pair feature; one choice per woman enforces a bijection, and presence constraints exclude blocking pairs.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "dependency-order",
@@ -3126,7 +3138,7 @@
         "https://smt.st/current_tree/other/tsort/tsort_Z3.py"
       ],
       "semantic_relation": "Preserve all eight labeled vertices and nine directed precedences. Tasks own prerequisite references and distinct positions 0..7; complete projected order enumeration is compared with independent available-vertex recursion.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "golf-2-2-3",
@@ -3145,7 +3157,7 @@
         "https://smt.st/current_tree/SGP/gen.py"
       ],
       "semantic_relation": "2 groups of 2 over 3 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Compare complete canonical schedules.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "golf-2-2-3-free",
@@ -3168,7 +3180,7 @@
         "alloy": "golf-partition-cover"
       },
       "verification_note": "Alloy raw instance enumeration reaches the cap because multiple representations share a weekly partition. Instead, witness every independently enumerated canonical schedule and require UNSAT after excluding all of them. Week labels remain significant; only seat and group labels are ignored. Combining every exclusion into one disjunction exhausts the 0.6.1 frontend heap; the existing union-alternative fix (https://github.com/gsdlab/chocosolver/pull/161) handles that unchanged formula. Separate logically conjunctive exclusions pass with the released tool.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "golf-2-2-4",
@@ -3187,7 +3199,7 @@
         "https://smt.st/current_tree/SGP/gen.py"
       ],
       "semantic_relation": "2 groups of 2 over 4 weeks; every golfer plays once per week and each pair meets at most once. Preserve the native ascending seat, group-leader and first-group-second-player symmetry rules. Compare complete canonical schedules. This is a derived impossibility scenario beyond the three-week partner bound, not an additional book instance.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "golf-5-4-5",
@@ -3210,7 +3222,7 @@
         "z3": "The free schedule search exceeded the correctness-check deadline; no semantic conclusion.",
         "alloy": "The free schedule search exceeded the correctness-check deadline; no semantic conclusion."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "golf-5-4-5-witness",
@@ -3232,7 +3244,7 @@
       "resource_limited": {
         "alloy": "The supplied-schedule validation exceeded the correctness-check deadline; no semantic conclusion."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "golf-7-3-9",
@@ -3280,7 +3292,7 @@
         "z3": "The supplied-schedule validation exceeded the correctness-check deadline; no semantic conclusion.",
         "alloy": "The supplied-schedule validation exceeded the correctness-check deadline; no semantic conclusion."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "menage-2",
@@ -3299,7 +3311,7 @@
         "https://smt.st/current_tree/other/menage/main.tex"
       ],
       "semantic_relation": "2 labeled couples in labeled seats around a table, alternating sexes and excluding both adjacent spouses including the closing edge. Rotations and reflections remain distinct. The first seat is occupied by a man, matching the native source. Only the COUPLES parameter varies. The two-couple impossibility is an additional boundary scenario, not a printed enumeration.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "menage-3",
@@ -3318,7 +3330,7 @@
         "https://smt.st/current_tree/other/menage/main.tex"
       ],
       "semantic_relation": "3 labeled couples in labeled seats around a table, alternating sexes and excluding both adjacent spouses including the closing edge. Rotations and reflections remain distinct. The first seat is occupied by a man, matching the native source. Only the COUPLES parameter varies.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "menage-4",
@@ -3337,7 +3349,7 @@
         "https://smt.st/current_tree/other/menage/main.tex"
       ],
       "semantic_relation": "4 labeled couples in labeled seats around a table, alternating sexes and excluding both adjacent spouses including the closing edge. Rotations and reflections remain distinct. The first seat is occupied by a man, matching the native source. Only the COUPLES parameter varies.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "menage-5",
@@ -3356,7 +3368,7 @@
         "https://smt.st/current_tree/other/menage/main.tex"
       ],
       "semantic_relation": "5 labeled couples in labeled seats around a table, alternating sexes and excluding both adjacent spouses including the closing edge. Rotations and reflections remain distinct. The first seat is occupied by a man, matching the native source. Only the COUPLES parameter varies.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "menage-3-both",
@@ -3375,7 +3387,7 @@
         "https://smt.st/current_tree/other/menage/main.tex"
       ],
       "semantic_relation": "3 labeled couples in labeled seats around a table, alternating sexes and excluding both adjacent spouses including the closing edge. Rotations and reflections remain distinct. An optional feature swaps the sexes of both rows, permitting either sex first and recovering the book's doubled counting convention.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "crossword-british",
@@ -3561,7 +3573,7 @@
           }
         }
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "crossword-british-ascii-witness",
@@ -3585,7 +3597,7 @@
         "choco": "This full-dictionary integer encoding exceeded the correctness-check deadline; no semantic conclusion.",
         "alloy": "This full-dictionary integer encoding exceeded the correctness-check deadline; no semantic conclusion."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "crossword-khachbar-1-ascii",
@@ -3608,7 +3620,7 @@
       "resource_limited": {
         "alloy": "This full-dictionary integer encoding exceeded the correctness-check deadline; no semantic conclusion."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "crossword-khachbar-4-ascii",
@@ -3631,7 +3643,7 @@
       "resource_limited": {
         "alloy": "This full-dictionary integer encoding exceeded the correctness-check deadline; no semantic conclusion."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "tomography-3",
@@ -3651,7 +3663,7 @@
         "https://smt.st/current_tree/equations/tomo/main_EN.tex"
       ],
       "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Synthesize a consistent image.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "tomography-4",
@@ -3671,7 +3683,7 @@
         "https://smt.st/current_tree/equations/tomo/main_EN.tex"
       ],
       "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Synthesize a consistent image.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "tomography-3-witness",
@@ -3691,7 +3703,7 @@
         "https://smt.st/current_tree/equations/tomo/main_EN.tex"
       ],
       "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Validate the published image.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "tomography-4-witness",
@@ -3711,7 +3723,7 @@
         "https://smt.st/current_tree/equations/tomo/main_EN.tex"
       ],
       "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Validate the published image.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "tomography-3-alternative",
@@ -3731,7 +3743,7 @@
         "https://smt.st/current_tree/equations/tomo/main_EN.tex"
       ],
       "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Require a difference inside the observed 10-by-10 interior.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "tomography-4-border",
@@ -3751,7 +3763,7 @@
         "https://smt.st/current_tree/equations/tomo/main_EN.tex"
       ],
       "semantic_relation": "Optional pixel presence corresponds to the source Boolean integer cells. Cardinalities count the pixels remaining in each rotated detector row after overwrite, upper clipping and Python negative-index handling. Preserve all original choices, including the 21 ignored last-row/last-column pixels. Validate the published image with its ignored lower-right pixel flipped.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "consecutive-arithmetic-15",
@@ -3770,7 +3782,7 @@
         "https://smt.st/current_tree/equations/cribbage/main_EN.tex"
       ],
       "semantic_relation": "All positive consecutive runs summing to 15. The maximum length follows from the triangular sum of 1 through length; arithmetic bounds prevent Alloy intermediate overflow. Includes the one-term representation required by the prose. The arithmetic-series equation replaces the explicit list.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "consecutive-set-15",
@@ -3789,7 +3801,7 @@
         "https://smt.st/current_tree/equations/cribbage/main_EN.tex"
       ],
       "semantic_relation": "All positive consecutive runs summing to 15. The maximum length follows from the triangular sum of 1 through length; arithmetic bounds prevent Alloy intermediate overflow. Includes the one-term representation required by the prose. Set references ensure distinct terms; interval span equals cardinality exactly when there are no gaps.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "consecutive-source-15",
@@ -3808,7 +3820,7 @@
         "https://smt.st/current_tree/equations/cribbage/main_EN.tex"
       ],
       "semantic_relation": "All positive consecutive runs summing to 15. The maximum length follows from the triangular sum of 1 through length; arithmetic bounds prevent Alloy intermediate overflow. Matches the source candidate lengths, which omit the one-term representation required by the prose.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "consecutive-arithmetic-1050",
@@ -3833,7 +3845,7 @@
       "patched_checks": {
         "summary": "The separate Alloy CNF traversal patch removes the reproduced recursive traversal failure; complete arithmetic enumeration still exceeds the correctness-check deadline."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "consecutive-set-1050",
@@ -3855,7 +3867,7 @@
       "resource_limited": {
         "alloy": "The complete set encoding exhausts the heap during Alloy translation; no complete Alloy enumeration claim."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "consecutive-source-1050",
@@ -3880,7 +3892,7 @@
       "patched_checks": {
         "summary": "Checks on the patched Alloy backend are pending for this source-driver variant."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "coin-sums-counts",
@@ -3917,7 +3929,7 @@
       "patched_checks": {
         "summary": "The isolated Alloy PR #361 patch passes its deep-circuit regressions and upstream full build. The full coin model still exceeds the deadline even for its first witness; no patched Alloy SAT or complete-count claim."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "coin-sums-multiplicity",
@@ -3937,7 +3949,7 @@
         "https://smt.st/current_tree/equations/pe31/main_EN.tex"
       ],
       "semantic_relation": "Retain all eight denominations and the 200-pence target. Individual bounds follow from nonnegative counts and positive denominations. Coin instance multiplicities project to the same denomination counts; validate a witness without claiming complete enumeration of object representations.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-linear-real",
@@ -3958,7 +3970,7 @@
         "choco": "Exact Real references require the Z3 backend.",
         "alloy": "Exact Real references require the Z3 backend."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-linear-scaled",
@@ -3977,7 +3989,7 @@
         "https://smt.st/current_tree/basics/SMT/eq1.tex"
       ],
       "semantic_relation": "Multiply the third equation by two and use bounded integer variables. Exact rational elimination proves that this particular real system has a unique integral solution inside the bounds; this is not a general Real-to-Int translation.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-ordinary-int",
@@ -3998,7 +4010,7 @@
         "choco": "Unbounded integer semantics require Z3; the bounded comparison is a separate encoding.",
         "alloy": "Unbounded integer semantics require Z3; the bounded comparison is a separate encoding."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-ordinary-bounded",
@@ -4017,7 +4029,7 @@
         "https://smt.st/current_tree/basics/SMT/eq2.tex"
       ],
       "semantic_relation": "Add explicit bounds containing the unique solution of the unbounded system. All allowed intermediate arithmetic fits the integer scope.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-unsigned-int",
@@ -4039,7 +4051,7 @@
         "choco": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends.",
         "alloy": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-unsigned-bits",
@@ -4090,7 +4102,7 @@
         "choco": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends.",
         "alloy": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-signed-bits",
@@ -4141,7 +4153,7 @@
         "choco": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends.",
         "alloy": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-nonnegative-bits",
@@ -4192,7 +4204,7 @@
         "choco": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends.",
         "alloy": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-klee-q0-bits",
@@ -4212,7 +4224,7 @@
         "https://smt.st/current_tree/equations/KLEE_eq/klee_eq2.c"
       ],
       "semantic_relation": "Preserve the selected word projection of the independently scoped exported KLEE query. The export already fixes circle to 5; it is not the full generic C path formula. Project circle only.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-klee-q1-int",
@@ -4234,7 +4246,7 @@
         "choco": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends.",
         "alloy": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-klee-q1-bits",
@@ -4285,7 +4297,7 @@
         "choco": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends.",
         "alloy": "This direct encoding needs the full 32-bit value domain and the integer constant 2^32. Use the separate optional-bit encoding on bounded backends."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-klee-q2-bits",
@@ -4344,7 +4356,7 @@
           }
         }
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-signed-columns",
@@ -4367,7 +4379,7 @@
       "resource_limited": {
         "alloy": "Complete enumeration exceeded the correctness-check deadline; no complete solution-set claim on this backend."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-nonnegative-columns",
@@ -4397,7 +4409,7 @@
           }
         }
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-klee-q1-columns",
@@ -4417,7 +4429,7 @@
         "https://smt.st/current_tree/equations/KLEE_eq/klee_eq2.c"
       ],
       "semantic_relation": "Preserve the selected word projection of the independently scoped exported KLEE query. The export already fixes circle to 5; it is not the full generic C path formula. Project square only. Each product column owns optional subclasses of a local abstract term; cardinality counts this subtype instead of a flat union.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "school-klee-q2-columns",
@@ -4440,7 +4452,7 @@
       "resource_limited": {
         "alloy": "Complete enumeration exceeded the correctness-check deadline; no complete solution-set claim on this backend."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "adder-gates",
@@ -4460,7 +4472,7 @@
         "https://smt.st/current_tree/basics/SAT/truth1.tex"
       ],
       "semantic_relation": "Optional features implement the three XOR gates and low-bit carry. Compare the full published truth table, including overflow.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "adder-integers",
@@ -4480,7 +4492,7 @@
         "https://smt.st/current_tree/basics/SAT/truth1.tex"
       ],
       "semantic_relation": "Bounded integer inputs and explicit modulo four implement the same two-bit relation. Compare the full published truth table, including overflow.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "adder-gates-three",
@@ -4500,7 +4512,7 @@
         "https://smt.st/current_tree/basics/SAT/truth1.tex"
       ],
       "semantic_relation": "Optional features implement the three XOR gates and low-bit carry. Require both output bits true, as in the native CNF problem.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "adder-integers-three",
@@ -4520,7 +4532,7 @@
         "https://smt.st/current_tree/basics/SAT/truth1.tex"
       ],
       "semantic_relation": "Bounded integer inputs and explicit modulo four implement the same two-bit relation. Require both output bits true, as in the native CNF problem.",
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-presence-board1",
@@ -4545,7 +4557,7 @@
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-integers-board1",
@@ -4570,7 +4582,7 @@
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-network-board1",
@@ -4597,7 +4609,7 @@
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-presence-board2",
@@ -4622,7 +4634,7 @@
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-integers-board2",
@@ -4647,7 +4659,7 @@
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-presence-board3",
@@ -4672,7 +4684,7 @@
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-integers-board3",
@@ -4697,7 +4709,7 @@
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-presence-board4",
@@ -4722,7 +4734,7 @@
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-integers-board4",
@@ -4747,7 +4759,7 @@
       "resource_limited": {
         "alloy": "The base solve or a required cell probe exceeded the correctness-check deadline. No complete classification is claimed for this backend."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-presence-fragment",
@@ -4770,7 +4782,7 @@
         "z3": "Base consistency and both values of every hidden cell agree with the independent reference; every returned layout and auxiliary signal validates.",
         "alloy": "Base consistency and both values of every hidden cell agree with the independent reference; every returned layout and auxiliary signal validates."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-integers-fragment",
@@ -4793,7 +4805,7 @@
         "z3": "Base consistency and both values of every hidden cell agree with the independent reference; every returned layout and auxiliary signal validates.",
         "alloy": "Base consistency and both values of every hidden cell agree with the independent reference; every returned layout and auxiliary signal validates."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "popcount-two-of-eight",
@@ -4816,7 +4828,7 @@
         "z3": "Complete population-count input set and source blocking semantics agree.",
         "alloy": "Complete population-count input set and source blocking semantics agree."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "popcount-two-of-eight-blocked",
@@ -4839,7 +4851,7 @@
         "z3": "Complete population-count input set and source blocking semantics agree.",
         "alloy": "Complete population-count input set and source blocking semantics agree."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-presence-board1-complete",
@@ -4865,7 +4877,7 @@
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-integers-board1-complete",
@@ -4891,7 +4903,7 @@
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-presence-board2-complete",
@@ -4917,7 +4929,7 @@
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-integers-board2-complete",
@@ -4943,7 +4955,7 @@
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-presence-board3-complete",
@@ -4969,7 +4981,7 @@
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-integers-board3-complete",
@@ -4995,7 +5007,7 @@
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-presence-board4-complete",
@@ -5021,7 +5033,7 @@
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mines-integers-board4-complete",
@@ -5047,7 +5059,7 @@
         "choco": "Complete mine-layout agreement with the independent component product.",
         "z3": "Complete mine-layout agreement with the independent component product."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "sorting-presence-4",
@@ -5064,7 +5076,7 @@
       ],
       "status": "checked",
       "enumeration_cap": 17,
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete input/output enumeration agrees with independent sorting: 16 Boolean inputs.",
         "z3": "Complete input/output enumeration agrees with independent sorting: 16 Boolean inputs.",
@@ -5087,7 +5099,7 @@
       "status": "checked",
       "enumeration_cap": 2,
       "consistency_model": "sorting-networks/presence-4.cfr",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A valid base execution exists; the complete unsorted-output query is UNSAT within the stated domain.",
         "z3": "A valid base execution exists; the complete unsorted-output query is UNSAT within the stated domain.",
@@ -5109,7 +5121,7 @@
       ],
       "status": "checked",
       "enumeration_cap": 626,
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete input/output enumeration agrees with independent sorting: 625 inputs in [-2,2].",
         "z3": "Complete input/output enumeration agrees with independent sorting: 625 inputs in [-2,2].",
@@ -5132,7 +5144,7 @@
       "status": "checked",
       "enumeration_cap": 2,
       "consistency_model": "sorting-networks/bounded-4.cfr",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A valid base execution exists; the complete unsorted-output query is UNSAT within the stated domain.",
         "z3": "A valid base execution exists; the complete unsorted-output query is UNSAT within the stated domain.",
@@ -5156,7 +5168,7 @@
         "choco": "The original query ranges over unbounded integers; bounded comparison models are separate.",
         "alloy": "The original query ranges over unbounded integers; bounded comparison models are separate."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "Every fixed-input probe has one execution with independently checked gates, output wiring and multiset preservation; this check alone is not a universal proof."
       }
@@ -5179,7 +5191,7 @@
         "alloy": "Unbounded-integer proof query."
       },
       "consistency_model": "sorting-networks/integers-4.cfr",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "A valid base execution exists; the complete unsorted-output query is UNSAT within the stated domain."
       }
@@ -5203,7 +5215,7 @@
       "resource_limited": {
         "alloy": "The check exceeded its 60-second process limit; no semantic conclusion."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Every fixed-input probe has one execution with independently checked gates, output wiring and multiset preservation; this check alone is not a universal proof.",
         "z3": "Every fixed-input probe has one execution with independently checked gates, output wiring and multiset preservation; this check alone is not a universal proof.",
@@ -5230,7 +5242,7 @@
         "alloy": "The fixed-input base checks exceeded 60 seconds; the complete proof remains unestablished on Alloy.",
         "choco": "The full Boolean counterexample query exceeded 60 seconds; fixed-input execution checks pass."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The full Boolean counterexample query exceeded 60 seconds; fixed-input execution checks pass.",
         "z3": "A valid base execution exists; the complete unsorted-output query is UNSAT within the stated domain.",
@@ -5253,7 +5265,7 @@
       "status": "checked",
       "workload": "sorting-probes",
       "probe_domain": "bounded",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Every fixed-input probe has one execution with independently checked gates, output wiring and multiset preservation; this check alone is not a universal proof.",
         "z3": "Every fixed-input probe has one execution with independently checked gates, output wiring and multiset preservation; this check alone is not a universal proof.",
@@ -5279,7 +5291,6 @@
       "status": "inconclusive",
       "enumeration_cap": 2,
       "consistency_model": "sorting-networks/bounded-32.cfr",
-      "checked_baseline": "0.6.1",
       "checks": {
         "choco": "The check exceeded its 60-second process limit; no semantic conclusion.",
         "z3": "The check exceeded its 60-second process limit; no semantic conclusion.",
@@ -5308,7 +5319,7 @@
         "choco": "The original query ranges over unbounded integers; bounded comparison models are separate.",
         "alloy": "The original query ranges over unbounded integers; bounded comparison models are separate."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "Every fixed-input probe has one execution with independently checked gates, output wiring and multiset preservation; this check alone is not a universal proof."
       }
@@ -5331,7 +5342,6 @@
         "alloy": "Unbounded-integer proof query."
       },
       "consistency_model": "sorting-networks/integers-32.cfr",
-      "checked_baseline": "0.6.1",
       "checks": {
         "z3": "The check exceeded its 60-second process limit; no semantic conclusion."
       },
@@ -5355,7 +5365,7 @@
       "status": "checked",
       "enumeration_cap": 17,
       "variant": "Diagnostic mutation: omit the final comparator; enumerate its unsorted outputs. This is not a supplied alternative network.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete diagnostic counterexamples agree with independent enumeration: 2 Boolean inputs.",
         "z3": "Complete diagnostic counterexamples agree with independent enumeration: 2 Boolean inputs.",
@@ -5378,7 +5388,7 @@
       "status": "checked",
       "enumeration_cap": 626,
       "variant": "Diagnostic mutation: omit the final comparator; enumerate its unsorted outputs. This is not a supplied alternative network.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete diagnostic counterexamples agree with independent enumeration: 140 inputs in [-2,2].",
         "z3": "Complete diagnostic counterexamples agree with independent enumeration: 140 inputs in [-2,2].",
@@ -5401,7 +5411,7 @@
       "status": "checked",
       "workload": "witness",
       "variant": "Diagnostic mutation: omit the final comparator and fix a known binary counterexample. The original complete network is checked separately.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The fixed diagnostic mutation has the expected unsorted output; every gate and the multiset were independently checked.",
         "z3": "The fixed diagnostic mutation has the expected unsorted output; every gate and the multiset were independently checked.",
@@ -5428,7 +5438,7 @@
       "workload": "sorting-probes",
       "probe_domain": "boolean",
       "variant": "Declare outputs separately in each comparator rather than inheriting a shared Comparator declaration; retain the exact wiring and operations.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Every fixed-input probe has one execution with independently checked gates, output wiring and multiset preservation; this check alone is not a universal proof.",
         "z3": "Every fixed-input probe has one execution with independently checked gates, output wiring and multiset preservation; this check alone is not a universal proof.",
@@ -5452,7 +5462,7 @@
       "enumeration_cap": 2,
       "consistency_model": "sorting-networks/presence-32-local.cfr",
       "variant": "Declare outputs separately in each comparator rather than inheriting a shared Comparator declaration; retain the exact wiring and operations.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A valid base execution exists; the complete unsorted-output query is UNSAT within the stated domain.",
         "z3": "A valid base execution exists; the complete unsorted-output query is UNSAT within the stated domain.",
@@ -5479,7 +5489,7 @@
       "workload": "sorting-probes",
       "probe_domain": "bounded",
       "variant": "Declare outputs separately in each comparator rather than inheriting a shared Comparator declaration; retain the exact wiring and operations.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Every fixed-input probe has one execution with independently checked gates, output wiring and multiset preservation; this check alone is not a universal proof.",
         "z3": "Every fixed-input probe has one execution with independently checked gates, output wiring and multiset preservation; this check alone is not a universal proof.",
@@ -5503,7 +5513,6 @@
       "enumeration_cap": 2,
       "consistency_model": "sorting-networks/bounded-32-local.cfr",
       "variant": "Declare outputs separately in each comparator rather than inheriting a shared Comparator declaration; retain the exact wiring and operations.",
-      "checked_baseline": "0.6.1",
       "checks": {
         "choco": "The check exceeded its 60-second process limit; no semantic conclusion.",
         "z3": "The check exceeded its 60-second process limit; no semantic conclusion.",
@@ -5533,7 +5542,7 @@
         "alloy": "The original query ranges over unbounded integers; bounded comparison models are separate."
       },
       "variant": "Declare outputs separately in each comparator rather than inheriting a shared Comparator declaration; retain the exact wiring and operations.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "Every fixed-input probe has one execution with independently checked gates, output wiring and multiset preservation; this check alone is not a universal proof."
       }
@@ -5557,7 +5566,6 @@
       },
       "consistency_model": "sorting-networks/integers-32-local.cfr",
       "variant": "Declare outputs separately in each comparator rather than inheriting a shared Comparator declaration; retain the exact wiring and operations.",
-      "checked_baseline": "0.6.1",
       "checks": {
         "z3": "The check exceeded its 60-second process limit; no semantic conclusion."
       },
@@ -5584,7 +5592,7 @@
         "alloy": "This profile uses exact reals and unbounded integers."
       },
       "semantic_relation": "The printed mathematical statement over exact reals and unbounded integers. The original program instead uses modular Q8.8 bit vectors; its results are recorded separately.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "An exact-real witness exists. The published witness, negative-input witness and accepted/rejected fractional boundaries agree with independent rational arithmetic and a separate native exact-real reference."
       }
@@ -5609,7 +5617,7 @@
         "alloy": "This profile uses exact reals and unbounded integers."
       },
       "semantic_relation": "The printed mathematical statement over exact reals and unbounded integers. The original program instead uses modular Q8.8 bit vectors; its results are recorded separately.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "Exact witnesses and interval boundary probes pass. The complete equivalence with the union of intervals [k*m,k*m+1], m integer, is established by an UNSAT counterexample query after checking base consistency; the native exact-real reference agrees."
       }
@@ -5634,7 +5642,7 @@
         "alloy": "This profile uses exact reals and unbounded integers."
       },
       "semantic_relation": "The printed mathematical statement over exact reals and unbounded integers. The original program instead uses modular Q8.8 bit vectors; its results are recorded separately.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "Exact witnesses and interval boundary probes pass. The complete equivalence with the union of intervals [k*m,k*m+1], m integer, is established by an UNSAT counterexample query after checking base consistency; the native exact-real reference agrees."
       }
@@ -5659,7 +5667,7 @@
         "alloy": "This profile uses exact reals and unbounded integers."
       },
       "semantic_relation": "The printed mathematical statement over exact reals and unbounded integers. The original program instead uses modular Q8.8 bit vectors; its results are recorded separately.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "The unbounded exact-real counterexample query is UNSAT after checking base consistency. Negative, positive and large-value probes agree with independent rational arithmetic and the native reference."
       }
@@ -5684,7 +5692,7 @@
         "alloy": "This profile uses exact reals and unbounded integers."
       },
       "semantic_relation": "The printed mathematical statement over exact reals and unbounded integers. The original program instead uses modular Q8.8 bit vectors; its results are recorded separately.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "The unbounded exact-real counterexample query is UNSAT after checking base consistency. Negative, positive and large-value probes agree with independent rational arithmetic and the native reference."
       }
@@ -5709,7 +5717,7 @@
         "alloy": "This profile uses exact reals and unbounded integers."
       },
       "semantic_relation": "The printed mathematical statement over exact reals and unbounded integers. The original program instead uses modular Q8.8 bit vectors; its results are recorded separately.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "The unbounded exact-real counterexample query is UNSAT after checking base consistency. Negative, positive and large-value probes agree with independent rational arithmetic and the native reference."
       }
@@ -5734,7 +5742,7 @@
         "alloy": "This profile uses exact reals and unbounded integers."
       },
       "semantic_relation": "The printed mathematical statement over exact reals and unbounded integers. The original program instead uses modular Q8.8 bit vectors; its results are recorded separately.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "The printed equivalence is false. A rational counterexample and fixed negative, positive and large-value probes agree with exact arithmetic and the native reference; base consistency is established."
       }
@@ -5759,7 +5767,6 @@
         "alloy": "This profile uses exact reals and unbounded integers."
       },
       "semantic_relation": "The printed mathematical statement over exact reals and unbounded integers. The original program instead uses modular Q8.8 bit vectors; its results are recorded separately.",
-      "checked_baseline": "0.6.1",
       "checks": {
         "z3": "The unbounded half-step counterexample query exceeded its 60-second process limit; no Clafer proof conclusion. Separate execution checks pass, and the native exact-real reference proves both parity cases."
       },
@@ -5787,7 +5794,6 @@
         "alloy": "This profile uses exact reals and unbounded integers."
       },
       "semantic_relation": "The printed mathematical statement over exact reals and unbounded integers. The original program instead uses modular Q8.8 bit vectors; its results are recorded separately.",
-      "checked_baseline": "0.6.1",
       "checks": {
         "z3": "The unbounded half-step counterexample query exceeded its 60-second process limit; no Clafer proof conclusion. Separate execution checks pass, and the native exact-real reference proves both parity cases."
       },
@@ -5815,7 +5821,7 @@
       "resource_limited": {
         "alloy": "The original signed 16-bit range exceeds Alloy translation capacity for these integer references; no semantic conclusion on Alloy."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Original signed 16-bit base guards are UNSAT independently of any property. This is an inconsistent-assumption result, not a theorem proof.",
         "z3": "Original signed 16-bit base guards are UNSAT independently of any property. This is an inconsistent-assumption result, not a theorem proof.",
@@ -5842,7 +5848,7 @@
       "resource_limited": {
         "alloy": "The original signed 16-bit range exceeds Alloy translation capacity for these integer references; no semantic conclusion on Alloy."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Original signed 16-bit base guards are UNSAT independently of any property. This is an inconsistent-assumption result, not a theorem proof.",
         "z3": "Original signed 16-bit base guards are UNSAT independently of any property. This is an inconsistent-assumption result, not a theorem proof.",
@@ -5871,7 +5877,6 @@
       "semantic_relation": "The printed mathematical statement over exact reals and unbounded integers. The original program instead uses modular Q8.8 bit vectors; its results are recorded separately.",
       "parity": true,
       "variant": "Add the unique decomposition n=2*quotient+parity, using optional-feature presence for odd integers. The integer domain remains unbounded.",
-      "checked_baseline": "0.6.1",
       "checks": {
         "z3": "The even-integer counterexample query exceeded its 60-second process limit; the odd case was not reached. Separate execution checks pass, and the native exact-real reference proves both parity cases."
       },
@@ -5901,7 +5906,6 @@
       "semantic_relation": "The printed mathematical statement over exact reals and unbounded integers. The original program instead uses modular Q8.8 bit vectors; its results are recorded separately.",
       "parity": true,
       "variant": "Add the unique decomposition n=2*quotient+parity, using optional-feature presence for odd integers. The integer domain remains unbounded.",
-      "checked_baseline": "0.6.1",
       "checks": {
         "z3": "The even-integer counterexample query exceeded its 60-second process limit; the odd case was not reached. Separate execution checks pass, and the native exact-real reference proves both parity cases."
       },
@@ -5930,7 +5934,7 @@
       },
       "semantic_relation": "Execution checks of the exact-real half-step model at fixed negative, positive and large integer inputs. This is separate from its no-counterexample proof queries.",
       "execution_only": true,
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "Every fixed negative, positive and large integer input has exactly one execution; all real values, floors, ceilings and optional parity fields agree with exact rational arithmetic. No universal proof claimed by this workload."
       }
@@ -5958,7 +5962,7 @@
       "parity": true,
       "variant": "Add the unique decomposition n=2*quotient+parity, using optional-feature presence for odd integers. The integer domain remains unbounded.",
       "execution_only": true,
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "Every fixed negative, positive and large integer input has exactly one execution; all real values, floors, ceilings and optional parity fields agree with exact rational arithmetic. No universal proof claimed by this workload."
       }
@@ -5982,7 +5986,7 @@
       "profile": "source",
       "consistency_model": "fixed-point/add-base.cfr",
       "semantic_relation": "Full original 16-bit Q8.8 input domain, represented by two bytes; wraparound and signed division are explicit. Compact classifiers are derived alternatives and equivalence queries check the original relation against them.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Base and query witnesses, including fixed wraparound, signed-boundary and fractional inputs, agree with independent full-word arithmetic. Every byte, sign, quotient, remainder and carry present in an instance is validated.",
         "z3": "Base and query witnesses, including fixed wraparound, signed-boundary and fractional inputs, agree with independent full-word arithmetic. Every byte, sign, quotient, remainder and carry present in an instance is validated.",
@@ -6011,7 +6015,7 @@
       "profile": "compact",
       "consistency_model": "fixed-point/add-base.cfr",
       "semantic_relation": "Full original 16-bit Q8.8 input domain, represented by two bytes; wraparound and signed division are explicit. Compact classifiers are derived alternatives and equivalence queries check the original relation against them.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A valid witness and accepted/rejected boundary probes agree with full-word arithmetic. The classifier is independently checked over the complete word domain and proved equivalent to the original native relation.",
         "z3": "A valid witness and accepted/rejected boundary probes agree with full-word arithmetic. The classifier is independently checked over the complete word domain and proved equivalent to the original native relation.",
@@ -6037,7 +6041,7 @@
       "profile": "equivalence",
       "consistency_model": "fixed-point/add-base.cfr",
       "semantic_relation": "Full original 16-bit Q8.8 input domain, represented by two bytes; wraparound and signed division are explicit. Compact classifiers are derived alternatives and equivalence queries check the original relation against them.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The check exceeded its 60-second process limit; this backend did not establish the requested result.",
         "z3": "The full-domain source/classifier mismatch query is UNSAT after validating a base execution. The corresponding original native bit-vector query independently proves the same characterization.",
@@ -6067,7 +6071,7 @@
       "profile": "source",
       "consistency_model": "fixed-point/equation-2-base.cfr",
       "semantic_relation": "Full original 16-bit Q8.8 input domain, represented by two bytes; wraparound and signed division are explicit. Compact classifiers are derived alternatives and equivalence queries check the original relation against them.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Base and query witnesses, including fixed wraparound, signed-boundary and fractional inputs, agree with independent full-word arithmetic. Every byte, sign, quotient, remainder and carry present in an instance is validated.",
         "z3": "Base and query witnesses, including fixed wraparound, signed-boundary and fractional inputs, agree with independent full-word arithmetic. Every byte, sign, quotient, remainder and carry present in an instance is validated.",
@@ -6096,7 +6100,7 @@
       "profile": "compact",
       "consistency_model": "fixed-point/equation-2-base.cfr",
       "semantic_relation": "Full original 16-bit Q8.8 input domain, represented by two bytes; wraparound and signed division are explicit. Compact classifiers are derived alternatives and equivalence queries check the original relation against them.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A valid witness and accepted/rejected boundary probes agree with full-word arithmetic. The classifier is independently checked over the complete word domain and proved equivalent to the original native relation.",
         "z3": "A valid witness and accepted/rejected boundary probes agree with full-word arithmetic. The classifier is independently checked over the complete word domain and proved equivalent to the original native relation.",
@@ -6122,7 +6126,7 @@
       "profile": "equivalence",
       "consistency_model": "fixed-point/equation-2-base.cfr",
       "semantic_relation": "Full original 16-bit Q8.8 input domain, represented by two bytes; wraparound and signed division are explicit. Compact classifiers are derived alternatives and equivalence queries check the original relation against them.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The full-domain source/classifier mismatch query is UNSAT after validating a base execution. The corresponding original native bit-vector query independently proves the same characterization.",
         "z3": "The full-domain source/classifier mismatch query is UNSAT after validating a base execution. The corresponding original native bit-vector query independently proves the same characterization.",
@@ -6151,7 +6155,7 @@
       "profile": "source",
       "consistency_model": "fixed-point/equation-3-base.cfr",
       "semantic_relation": "Full original 16-bit Q8.8 input domain, represented by two bytes; wraparound and signed division are explicit. Compact classifiers are derived alternatives and equivalence queries check the original relation against them.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Base and query witnesses, including fixed wraparound, signed-boundary and fractional inputs, agree with independent full-word arithmetic. Every byte, sign, quotient, remainder and carry present in an instance is validated.",
         "z3": "Base and query witnesses, including fixed wraparound, signed-boundary and fractional inputs, agree with independent full-word arithmetic. Every byte, sign, quotient, remainder and carry present in an instance is validated.",
@@ -6180,7 +6184,7 @@
       "profile": "compact",
       "consistency_model": "fixed-point/equation-3-base.cfr",
       "semantic_relation": "Full original 16-bit Q8.8 input domain, represented by two bytes; wraparound and signed division are explicit. Compact classifiers are derived alternatives and equivalence queries check the original relation against them.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A valid witness and accepted/rejected boundary probes agree with full-word arithmetic. The classifier is independently checked over the complete word domain and proved equivalent to the original native relation.",
         "z3": "A valid witness and accepted/rejected boundary probes agree with full-word arithmetic. The classifier is independently checked over the complete word domain and proved equivalent to the original native relation.",
@@ -6206,7 +6210,7 @@
       "profile": "equivalence",
       "consistency_model": "fixed-point/equation-3-base.cfr",
       "semantic_relation": "Full original 16-bit Q8.8 input domain, represented by two bytes; wraparound and signed division are explicit. Compact classifiers are derived alternatives and equivalence queries check the original relation against them.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The full-domain source/classifier mismatch query is UNSAT after validating a base execution. The corresponding original native bit-vector query independently proves the same characterization.",
         "z3": "The full-domain source/classifier mismatch query is UNSAT after validating a base execution. The corresponding original native bit-vector query independently proves the same characterization.",
@@ -6234,7 +6238,7 @@
       "xml_case": "execution",
       "consistency_model": "xml-digits/c-base.cfr",
       "semantic_relation": "Full 32-bit unsigned input represented by four bytes. Presence denotes function results and actual early-return reachability. This profile follows the C programs; native SMT point flags are modeled in a separate literal-source profile.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Every fixed boundary input, including unsigned values above 65535 and the maximum 32-bit value, has one execution. All condition, reachability, early-return and result features agree with the independent procedural interpreter.",
         "z3": "Every fixed boundary input, including unsigned values above 65535 and the maximum 32-bit value, has one execution. All condition, reachability, early-return and result features agree with the independent procedural interpreter.",
@@ -6259,7 +6263,7 @@
       "xml_case": "digits",
       "consistency_model": "xml-digits/c-base.cfr",
       "semantic_relation": "Full 32-bit unsigned input represented by four bytes. Presence denotes function results and actual early-return reachability. This profile follows the C programs; native SMT point flags are modeled in a separate literal-source profile.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The complete accepted-input set is exactly the 149 values in the supplied ranges; every intermediate execution feature is independently validated.",
         "z3": "The complete accepted-input set is exactly the 149 values in the supplied ranges; every intermediate execution feature is independently validated.",
@@ -6284,7 +6288,7 @@
       "xml_case": "equivalence",
       "consistency_model": "xml-digits/c-base.cfr",
       "semantic_relation": "Full 32-bit unsigned input represented by four bytes. Presence denotes function results and actual early-return reachability. This profile follows the C programs; native SMT point flags are modeled in a separate literal-source profile.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The original/optimized result-mismatch query is UNSAT over the full unsigned 32-bit input domain, after validating a base execution.",
         "z3": "The original/optimized result-mismatch query is UNSAT over the full unsigned 32-bit input domain, after validating a base execution.",
@@ -6309,7 +6313,7 @@
       "xml_case": "mutation",
       "consistency_model": "xml-digits/c-base.cfr",
       "semantic_relation": "Full 32-bit unsigned input represented by four bytes. Presence denotes function results and actual early-return reachability. This profile follows the C programs; native SMT point flags are modeled in a separate literal-source profile.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The complete mismatch set is exactly 0x09E6..0x09EF, including the published witness 2534. All byte and execution fields agree with independent interpretation and the compiled native C mutation.",
         "z3": "The complete mismatch set is exactly 0x09E6..0x09EF, including the published witness 2534. All byte and execution fields agree with independent interpretation and the compiled native C mutation.",
@@ -6334,7 +6338,7 @@
       "xml_smt_case": "execution",
       "consistency_model": "xml-digits/smt-base.cfr",
       "semantic_relation": "Complete original 16-bit input domain with every source Boolean point equation retained, including continuation after an early false return. Comparisons with actual C reachability are explicitly separate queries.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Every fixed boundary input has one execution, with all literal source point and condition flags validated independently.",
         "z3": "Every fixed boundary input has one execution, with all literal source point and condition flags validated independently.",
@@ -6359,7 +6363,7 @@
       "xml_smt_case": "digits",
       "consistency_model": "xml-digits/smt-base.cfr",
       "semantic_relation": "Complete original 16-bit input domain with every source Boolean point equation retained, including continuation after an early false return. Comparisons with actual C reachability are explicitly separate queries.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete accepted-input enumeration agrees on the 149 source values, with all source flags checked.",
         "z3": "Complete accepted-input enumeration agrees on the 149 source values, with all source flags checked.",
@@ -6384,7 +6388,7 @@
       "xml_smt_case": "equivalence",
       "consistency_model": "xml-digits/smt-base.cfr",
       "semantic_relation": "Complete original 16-bit input domain with every source Boolean point equation retained, including continuation after an early false return. Comparisons with actual C reachability are explicitly separate queries.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The source output-mismatch query is UNSAT over the full 16-bit domain after a validated base execution.",
         "z3": "The source output-mismatch query is UNSAT over the full 16-bit domain after a validated base execution."
@@ -6411,7 +6415,7 @@
       "xml_smt_case": "mutation-execution",
       "consistency_model": "xml-digits/smt-mutation-base.cfr",
       "semantic_relation": "Complete original 16-bit input domain with every source Boolean point equation retained, including continuation after an early false return. Comparisons with actual C reachability are explicitly separate queries.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Every fixed boundary input has one execution of the supplied SMT mutation, with every literal source point and condition flag validated independently.",
         "z3": "Every fixed boundary input has one execution of the supplied SMT mutation, with every literal source point and condition flag validated independently.",
@@ -6436,7 +6440,7 @@
       "xml_smt_case": "mutation",
       "consistency_model": "xml-digits/smt-mutation-base.cfr",
       "semantic_relation": "Complete original 16-bit input domain with every source Boolean point equation retained, including continuation after an early false return. Comparisons with actual C reachability are explicitly separate queries.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete input-counterexample enumeration returns only 3792 (0x0ED0), with every source flag checked.",
         "z3": "Complete input-counterexample enumeration returns only 3792 (0x0ED0), with every source flag checked.",
@@ -6462,7 +6466,7 @@
       "xml_smt_case": "correspondence",
       "consistency_model": "xml-digits/smt-c-base.cfr",
       "semantic_relation": "Complete original 16-bit input domain with every source Boolean point equation retained, including continuation after an early false return. Comparisons with actual C reachability are explicitly separate queries.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The C/SMT output-mismatch query is UNSAT over all 16-bit inputs after a validated combined base execution.",
         "z3": "The C/SMT output-mismatch query is UNSAT over all 16-bit inputs after a validated combined base execution."
@@ -6490,7 +6494,7 @@
       "xml_smt_case": "flow-witness",
       "consistency_model": "xml-digits/smt-c-base.cfr",
       "semantic_relation": "Complete original 16-bit input domain with every source Boolean point equation retained, including continuation after an early false return. Comparisons with actual C reachability are explicitly separate queries.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "At input zero, the unique combined instance reproduces the source continuation past an early false return while the final outputs agree.",
         "z3": "At input zero, the unique combined instance reproduces the source continuation past an early false return while the final outputs agree.",
@@ -6516,7 +6520,7 @@
       "xml_smt_case": "flow-characterization",
       "consistency_model": "xml-digits/smt-c-base.cfr",
       "semantic_relation": "Complete original 16-bit input domain with every source Boolean point equation retained, including continuation after an early false return. Comparisons with actual C reachability are explicitly separate queries.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The full-domain mismatch query is UNSAT: point flags differ from actual C flow exactly when the input is below 3872 and not accepted. Independent full-domain interpretation counts 3733 such inputs.",
         "z3": "The full-domain mismatch query is UNSAT: point flags differ from actual C flow exactly when the input is below 3872 and not accepted. Independent full-domain interpretation counts 3733 such inputs."
@@ -6546,7 +6550,7 @@
       "checks": {
         "choco": "A freely synthesized full 64-bit word passes independent window, chain and bit-position lookup checks; zero and high-sign-bit inputs are rejected. This is not complete enumeration."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "z3": "The complete correctness workload did not finish within the limit; no proof or complete-enumeration conclusion.",
         "alloy": "The complete correctness workload did not finish within the limit; no proof or complete-enumeration conclusion."
@@ -6573,7 +6577,7 @@
       "checks": {
         "choco": "A freely synthesized full 64-bit word passes independent window, chain and bit-position lookup checks; zero and high-sign-bit inputs are rejected. This is not complete enumeration."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "z3": "The complete correctness workload did not finish within the limit; no proof or complete-enumeration conclusion.",
         "alloy": "The complete correctness workload did not finish within the limit; no proof or complete-enumeration conclusion."
@@ -6600,7 +6604,7 @@
       "checks": {
         "choco": "The printed complete 64-bit word has exactly one decoded instance; every successor and window is independently validated."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "z3": "The complete correctness workload did not finish within the limit; no proof or complete-enumeration conclusion.",
         "alloy": "The complete correctness workload did not finish within the limit; no proof or complete-enumeration conclusion."
@@ -6627,7 +6631,7 @@
       "checks": {
         "choco": "The printed complete 64-bit word has exactly one decoded instance; every successor and window is independently validated."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "z3": "The complete correctness workload did not finish within the limit; no proof or complete-enumeration conclusion.",
         "alloy": "The complete correctness workload did not finish within the limit; no proof or complete-enumeration conclusion."
@@ -6681,7 +6685,7 @@
       "latin_case": "complete",
       "reduced": false,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete agreement on all 12 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected.",
         "z3": "Complete agreement on all 12 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected.",
@@ -6709,7 +6713,7 @@
       "latin_case": "complete",
       "reduced": false,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete agreement on all 576 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected.",
         "z3": "Complete agreement on all 576 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected."
@@ -6742,7 +6746,7 @@
       "latin_case": "complete",
       "reduced": true,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete agreement on all 4 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected.",
         "z3": "Complete agreement on all 4 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected."
@@ -6775,7 +6779,7 @@
       "latin_case": "printed-witness",
       "reduced": false,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The complete decoded solution set contains exactly the printed order-six square, with every cell validated; a duplicate symbol in a row is rejected.",
         "z3": "The complete decoded solution set contains exactly the printed order-six square, with every cell validated; a duplicate symbol in a row is rejected."
@@ -6805,7 +6809,7 @@
       "latin_case": "synthesis",
       "reduced": false,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "A full order-eight synthesis witness has valid rows, columns and the explicitly selected normalization; a duplicate row symbol is rejected. No complete enumeration is claimed."
       },
@@ -6835,7 +6839,7 @@
       "latin_case": "synthesis",
       "reduced": true,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "z3": "A full order-eight synthesis witness has valid rows, columns and the explicitly selected normalization; a duplicate row symbol is rejected. No complete enumeration is claimed."
       },
@@ -6865,7 +6869,7 @@
       "latin_case": "complete",
       "reduced": false,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete agreement on all 12 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected.",
         "z3": "Complete agreement on all 12 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected.",
@@ -6893,7 +6897,7 @@
       "latin_case": "complete",
       "reduced": false,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete agreement on all 576 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected.",
         "z3": "Complete agreement on all 576 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected."
@@ -6926,7 +6930,7 @@
       "latin_case": "complete",
       "reduced": true,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete agreement on all 4 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected.",
         "z3": "Complete agreement on all 4 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected."
@@ -6959,7 +6963,7 @@
       "latin_case": "printed-witness",
       "reduced": false,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The complete decoded solution set contains exactly the printed order-six square, with every cell validated; a duplicate symbol in a row is rejected.",
         "z3": "The complete decoded solution set contains exactly the printed order-six square, with every cell validated; a duplicate symbol in a row is rejected."
@@ -6989,7 +6993,7 @@
       "latin_case": "synthesis",
       "reduced": false,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A full order-eight synthesis witness has valid rows, columns and the explicitly selected normalization; a duplicate row symbol is rejected. No complete enumeration is claimed.",
         "z3": "A full order-eight synthesis witness has valid rows, columns and the explicitly selected normalization; a duplicate row symbol is rejected. No complete enumeration is claimed."
@@ -7019,7 +7023,7 @@
       "latin_case": "synthesis",
       "reduced": true,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A full order-eight synthesis witness has valid rows, columns and the explicitly selected normalization; a duplicate row symbol is rejected. No complete enumeration is claimed.",
         "z3": "A full order-eight synthesis witness has valid rows, columns and the explicitly selected normalization; a duplicate row symbol is rejected. No complete enumeration is claimed."
@@ -7049,7 +7053,7 @@
       "latin_case": "complete",
       "reduced": false,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default. Each column declares its own symbol features instead of inheriting them from one Cell type; the decoded problem is unchanged.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete agreement on all 12 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected.",
         "z3": "Complete agreement on all 12 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected.",
@@ -7077,7 +7081,7 @@
       "latin_case": "complete",
       "reduced": false,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default. Each column declares its own symbol features instead of inheriting them from one Cell type; the decoded problem is unchanged.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete agreement on all 576 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected.",
         "z3": "Complete agreement on all 576 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected.",
@@ -7105,7 +7109,7 @@
       "latin_case": "complete",
       "reduced": true,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default. Each column declares its own symbol features instead of inheriting them from one Cell type; the decoded problem is unchanged.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete agreement on all 4 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected.",
         "z3": "Complete agreement on all 4 decoded squares with independent permutation search and original-source CNF; a duplicate symbol in a row is rejected.",
@@ -7133,7 +7137,7 @@
       "latin_case": "printed-witness",
       "reduced": false,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default. Each column declares its own symbol features instead of inheriting them from one Cell type; the decoded problem is unchanged.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "The complete decoded solution set contains exactly the printed order-six square, with every cell validated; a duplicate symbol in a row is rejected.",
         "z3": "The complete decoded solution set contains exactly the printed order-six square, with every cell validated; a duplicate symbol in a row is rejected.",
@@ -7161,7 +7165,7 @@
       "latin_case": "synthesis",
       "reduced": false,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default. Each column declares its own symbol features instead of inheriting them from one Cell type; the decoded problem is unchanged.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A full order-eight synthesis witness has valid rows, columns and the explicitly selected normalization; a duplicate row symbol is rejected. No complete enumeration is claimed.",
         "z3": "A full order-eight synthesis witness has valid rows, columns and the explicitly selected normalization; a duplicate row symbol is rejected. No complete enumeration is claimed.",
@@ -7189,7 +7193,7 @@
       "latin_case": "synthesis",
       "reduced": true,
       "semantic_relation": "Row and column labels are fixed, symbols are 0..order-1, and reduction is applied only to explicitly reduced variants. Small-instance complete checks are separate from the printed order-six witness and the full order-eight source default. Each column declares its own symbol features instead of inheriting them from one Cell type; the decoded problem is unchanged.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A full order-eight synthesis witness has valid rows, columns and the explicitly selected normalization; a duplicate row symbol is rejected. No complete enumeration is claimed.",
         "z3": "A full order-eight synthesis witness has valid rows, columns and the explicitly selected normalization; a duplicate row symbol is rejected. No complete enumeration is claimed."
@@ -7227,7 +7231,7 @@
         "choco": "Complete projected pair set agrees with independent enumeration; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected.",
         "z3": "Complete projected pair set agrees with independent enumeration; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
       }
@@ -7258,7 +7262,7 @@
         "choco": "Complete projected pair set agrees with independent enumeration; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected.",
         "z3": "Complete projected pair set agrees with independent enumeration; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
       }
@@ -7346,7 +7350,7 @@
         "choco": "Exact published pair is reproduced; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected.",
         "z3": "Exact published pair is reproduced; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
       }
@@ -7406,7 +7410,7 @@
         "choco": "Exact published pair is reproduced; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected.",
         "z3": "Exact published pair is reproduced; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
       }
@@ -7466,7 +7470,7 @@
         "choco": "Exact published pair is reproduced; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected.",
         "z3": "Exact published pair is reproduced; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
       }
@@ -7526,7 +7530,7 @@
         "choco": "Exact published pair is reproduced; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected.",
         "z3": "Exact published pair is reproduced; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
       }
@@ -7558,7 +7562,7 @@
         "z3": "Complete projected pair set agrees with independent enumeration; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected.",
         "alloy": "Complete projected pair set agrees with independent enumeration; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mols-references-3-normalized",
@@ -7587,7 +7591,7 @@
         "z3": "Complete projected pair set agrees with independent enumeration; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected.",
         "alloy": "Complete projected pair set agrees with independent enumeration; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mols-references-8",
@@ -7641,10 +7645,8 @@
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained.",
       "resource_limited": {
         "choco": "The correctness workload did not finish within the limit; no complete workload conclusion.",
-        "z3": "The correctness workload did not finish within the limit; no complete workload conclusion."
-      },
-      "blocked": {
-        "alloy": "Release frontend long-union alternative explosion; existing fix https://github.com/gsdlab/chocosolver/pull/161. No conclusive release result."
+        "z3": "The correctness workload did not finish within the limit; no complete workload conclusion.",
+        "alloy": "Compiles cleanly on 0.6.2-dev+d474a09e (PR #161 merged) and exceeds the 60-second solver limit; no semantic conclusion."
       }
     },
     {
@@ -7768,10 +7770,8 @@
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained.",
       "resource_limited": {
         "choco": "The correctness workload did not finish within the limit; no complete workload conclusion.",
-        "z3": "The correctness workload did not finish within the limit; no complete workload conclusion."
-      },
-      "blocked": {
-        "alloy": "Release frontend long-union alternative explosion; existing fix https://github.com/gsdlab/chocosolver/pull/161. No conclusive release result."
+        "z3": "The correctness workload did not finish within the limit; no complete workload conclusion.",
+        "alloy": "Compiles cleanly on 0.6.2-dev+d474a09e (PR #161 merged) and exceeds the 60-second solver limit; no semantic conclusion."
       }
     },
     {
@@ -7825,11 +7825,10 @@
       "normalized": true,
       "consistency_model": "orthogonal-latin/references-10-normalized.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained.",
-      "resource_limited": {},
-      "blocked": {
-        "choco": "Release frontend long-union alternative explosion; existing fix https://github.com/gsdlab/chocosolver/pull/161. No conclusive release result.",
-        "z3": "Release frontend long-union alternative explosion; existing fix https://github.com/gsdlab/chocosolver/pull/161. No conclusive release result.",
-        "alloy": "Release frontend long-union alternative explosion; existing fix https://github.com/gsdlab/chocosolver/pull/161. No conclusive release result."
+      "resource_limited": {
+        "choco": "Compiles cleanly on 0.6.2-dev+d474a09e (PR #161 merged) and exceeds the 60-second solver limit; no semantic conclusion.",
+        "z3": "Compiles cleanly on 0.6.2-dev+d474a09e (PR #161 merged) and exceeds the 60-second solver limit; no semantic conclusion.",
+        "alloy": "Compiles cleanly on 0.6.2-dev+d474a09e (PR #161 merged) and exceeds the 60-second solver limit; no semantic conclusion."
       }
     },
     {
@@ -8161,7 +8160,7 @@
       "resource_limited": {
         "alloy": "The complete correctness workload did not finish within the limit; no complete workload conclusion."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "knuth-mates-e-normalized",
@@ -8223,7 +8222,7 @@
       "resource_limited": {
         "alloy": "The complete correctness workload did not finish within the limit; no complete workload conclusion."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mols-references-type-3",
@@ -8252,7 +8251,7 @@
         "z3": "Complete projected pair set agrees with independent enumeration; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected.",
         "alloy": "Complete projected pair set agrees with independent enumeration; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mols-references-type-3-normalized",
@@ -8281,7 +8280,7 @@
         "z3": "Complete projected pair set agrees with independent enumeration; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected.",
         "alloy": "Complete projected pair set agrees with independent enumeration; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "mols-references-type-8",
@@ -8366,7 +8365,7 @@
         "choco": "Exact published pair is reproduced; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected.",
         "z3": "Exact published pair is reproduced; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
       }
@@ -8398,7 +8397,7 @@
         "choco": "Exact published pair is reproduced; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected.",
         "z3": "Exact published pair is reproduced; every cell, auxiliary value and reference target is validated, and identical cyclic squares are rejected."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
       }
@@ -8430,7 +8429,7 @@
         "choco": "Every supplied mate is fixed and individually reproduced in the chosen coordinates; consistency and repeated-pair rejection pass. No unrestricted completeness claim.",
         "z3": "Every supplied mate is fixed and individually reproduced in the chosen coordinates; consistency and repeated-pair rejection pass. No unrestricted completeness claim."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
       }
@@ -8462,7 +8461,7 @@
         "choco": "Every supplied mate is fixed and individually reproduced in the chosen coordinates; consistency and repeated-pair rejection pass. No unrestricted completeness claim.",
         "z3": "Every supplied mate is fixed and individually reproduced in the chosen coordinates; consistency and repeated-pair rejection pass. No unrestricted completeness claim."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
       }
@@ -8494,7 +8493,7 @@
         "choco": "Every supplied mate is fixed and individually reproduced in the chosen coordinates; consistency and repeated-pair rejection pass. No unrestricted completeness claim.",
         "z3": "Every supplied mate is fixed and individually reproduced in the chosen coordinates; consistency and repeated-pair rejection pass. No unrestricted completeness claim."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
       }
@@ -8526,7 +8525,7 @@
         "choco": "Every supplied mate is fixed and individually reproduced in the chosen coordinates; consistency and repeated-pair rejection pass. No unrestricted completeness claim.",
         "z3": "Every supplied mate is fixed and individually reproduced in the chosen coordinates; consistency and repeated-pair rejection pass. No unrestricted completeness claim."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "alloy": "The correctness workload did not finish within the limit; no complete workload conclusion."
       }
@@ -8721,7 +8720,7 @@
       "normalized": true,
       "consistency_model": "orthogonal-latin/arithmetic-11-normalized.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Exact full published pair reproduced and independently validated; identical cyclic Latin squares rejected.",
         "z3": "Exact full published pair reproduced and independently validated; identical cyclic Latin squares rejected."
@@ -8752,7 +8751,7 @@
       "normalized": true,
       "consistency_model": "orthogonal-latin/references-type-11-normalized.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained. Uses Cell.dref for the set of every cell target, equivalent to the explicit union of all coordinates.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Exact full published pair reproduced and independently validated; identical cyclic Latin squares rejected.",
         "z3": "Exact full published pair reproduced and independently validated; identical cyclic Latin squares rejected."
@@ -8783,7 +8782,7 @@
       "normalized": true,
       "consistency_model": "orthogonal-latin/arithmetic-12-normalized.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Exact full published pair reproduced and independently validated; identical cyclic Latin squares rejected.",
         "z3": "Exact full published pair reproduced and independently validated; identical cyclic Latin squares rejected."
@@ -8814,7 +8813,7 @@
       "normalized": true,
       "consistency_model": "orthogonal-latin/references-type-12-normalized.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained. Uses Cell.dref for the set of every cell target, equivalent to the explicit union of all coordinates.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Exact full published pair reproduced and independently validated; identical cyclic Latin squares rejected.",
         "z3": "Exact full published pair reproduced and independently validated; identical cyclic Latin squares rejected."
@@ -8845,7 +8844,7 @@
       "normalized": true,
       "consistency_model": "orthogonal-latin/arithmetic-13-normalized.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Exact full published pair reproduced and independently validated; identical cyclic Latin squares rejected.",
         "z3": "Exact full published pair reproduced and independently validated; identical cyclic Latin squares rejected."
@@ -8876,7 +8875,7 @@
       "normalized": true,
       "consistency_model": "orthogonal-latin/references-type-13-normalized.cfr",
       "semantic_relation": "Two complete Latin squares over 0..order-1 with every ordered symbol pair exactly once. Source normalization reduces the first square and fixes only the mate's first column. Both row and column labels are retained. Uses Cell.dref for the set of every cell target, equivalent to the explicit union of all coordinates.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Exact full published pair reproduced and independently validated; identical cyclic Latin squares rejected.",
         "z3": "Exact full published pair reproduced and independently validated; identical cyclic Latin squares rejected."
@@ -8909,7 +8908,7 @@
         "z3": "Complete normalized schedules agree with the independent oracle; pairwise coverage holds and repeated pairs are rejected.",
         "alloy": "Complete normalized schedules agree with the independent oracle; pairwise coverage holds and repeated pairs are rejected."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "latin-schedule-1-witness",
@@ -8935,7 +8934,7 @@
         "z3": "Exact published schedule is reproduced, independently validated and compared with parsed source tables; invalid repetition is rejected.",
         "alloy": "Exact published schedule is reproduced, independently validated and compared with parsed source tables; invalid repetition is rejected."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "latin-schedule-2-complete",
@@ -8961,7 +8960,7 @@
         "z3": "Complete normalized schedules agree with the independent oracle; pairwise coverage holds and repeated pairs are rejected.",
         "alloy": "Complete normalized schedules agree with the independent oracle; pairwise coverage holds and repeated pairs are rejected."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "latin-schedule-2-witness",
@@ -8987,7 +8986,7 @@
         "z3": "Exact published schedule is reproduced, independently validated and compared with parsed source tables; invalid repetition is rejected.",
         "alloy": "Exact published schedule is reproduced, independently validated and compared with parsed source tables; invalid repetition is rejected."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "latin-schedule-3-complete",
@@ -9013,7 +9012,7 @@
         "z3": "Complete normalized schedules agree with the independent oracle; pairwise coverage holds and repeated pairs are rejected.",
         "alloy": "Complete normalized schedules agree with the independent oracle; pairwise coverage holds and repeated pairs are rejected."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "latin-schedule-3-witness",
@@ -9039,7 +9038,7 @@
         "z3": "Exact published schedule is reproduced, independently validated and compared with parsed source tables; invalid repetition is rejected.",
         "alloy": "Exact published schedule is reproduced, independently validated and compared with parsed source tables; invalid repetition is rejected."
       },
-      "checked_baseline": "0.6.1"
+      "checked_baseline": "0.6.2-dev+d474a09e"
     },
     {
       "id": "html-color-nibbles-witnesses",
@@ -9060,7 +9059,7 @@
       "color_encoding": "nibbles",
       "color_case": "witnesses",
       "semantic_relation": "All three channels range over all 256 byte values. Optional presence records repeated nibbles; an exclusive group chooses one of four recognized names, abbreviated hex or full hex, in source priority. Equivalence is a full-domain return-value mismatch query after a satisfiable consistency check.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "All eight published RGB inputs reproduced exactly, with independently checked byte decomposition, optional flags, representation and return code; named-color priority probe rejected.",
         "z3": "All eight published RGB inputs reproduced exactly, with independently checked byte decomposition, optional flags, representation and return code; named-color priority probe rejected.",
@@ -9086,7 +9085,7 @@
       "color_encoding": "nibbles",
       "color_case": "routes",
       "semantic_relation": "All three channels range over all 256 byte values. Optional presence records repeated nibbles; an exclusive group chooses one of four recognized names, abbreviated hex or full hex, in source priority. Equivalence is a full-domain return-value mismatch query after a satisfiable consistency check.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A validated witness reaches each of the eight semantic classifier routes; named-color priority probe rejected. This does not rerun KLEE path enumeration.",
         "z3": "A validated witness reaches each of the eight semantic classifier routes; named-color priority probe rejected. This does not rerun KLEE path enumeration.",
@@ -9112,7 +9111,7 @@
       "color_encoding": "nibbles",
       "color_case": "equivalence",
       "semantic_relation": "All three channels range over all 256 byte values. Optional presence records repeated nibbles; an exclusive group chooses one of four recognized names, abbreviated hex or full hex, in source priority. Equivalence is a full-domain return-value mismatch query after a satisfiable consistency check.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A valid source input establishes consistency; the return-value mismatch query is UNSAT over all unsigned-byte triples. The reference formula is exhaustively checked against compiled original C. Named-color priority probe rejected.",
         "z3": "A valid source input establishes consistency; the return-value mismatch query is UNSAT over all unsigned-byte triples. The reference formula is exhaustively checked against compiled original C. Named-color priority probe rejected."
@@ -9140,7 +9139,7 @@
       "color_encoding": "divisibility",
       "color_case": "witnesses",
       "semantic_relation": "All three channels range over all 256 byte values. Optional presence records repeated nibbles; an exclusive group chooses one of four recognized names, abbreviated hex or full hex, in source priority. Equivalence is a full-domain return-value mismatch query after a satisfiable consistency check.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "All eight published RGB inputs reproduced exactly, with independently checked byte decomposition, optional flags, representation and return code; named-color priority probe rejected.",
         "z3": "All eight published RGB inputs reproduced exactly, with independently checked byte decomposition, optional flags, representation and return code; named-color priority probe rejected.",
@@ -9166,7 +9165,7 @@
       "color_encoding": "divisibility",
       "color_case": "routes",
       "semantic_relation": "All three channels range over all 256 byte values. Optional presence records repeated nibbles; an exclusive group chooses one of four recognized names, abbreviated hex or full hex, in source priority. Equivalence is a full-domain return-value mismatch query after a satisfiable consistency check.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A validated witness reaches each of the eight semantic classifier routes; named-color priority probe rejected. This does not rerun KLEE path enumeration.",
         "z3": "A validated witness reaches each of the eight semantic classifier routes; named-color priority probe rejected. This does not rerun KLEE path enumeration.",
@@ -9192,7 +9191,7 @@
       "color_encoding": "divisibility",
       "color_case": "equivalence",
       "semantic_relation": "All three channels range over all 256 byte values. Optional presence records repeated nibbles; an exclusive group chooses one of four recognized names, abbreviated hex or full hex, in source priority. Equivalence is a full-domain return-value mismatch query after a satisfiable consistency check.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A valid source input establishes consistency; the return-value mismatch query is UNSAT over all unsigned-byte triples. The reference formula is exhaustively checked against compiled original C. Named-color priority probe rejected.",
         "z3": "A valid source input establishes consistency; the return-value mismatch query is UNSAT over all unsigned-byte triples. The reference formula is exhaustively checked against compiled original C. Named-color priority probe rejected."
@@ -9218,7 +9217,7 @@
       "status": "checked",
       "workload": "c-strcmp",
       "semantic_relation": "Exactly the original two-byte driver buffers: one lowercase letter and NUL. Retain the unsigned-byte subtraction and normalize its sign to the custom function return value. All 676 input pairs are compared; no general unbounded string coverage is claimed.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete set of all 676 source-driver input pairs and exact custom return values agrees with independent byte-string comparison and compiled original C; wrong-sign probe rejected.",
         "z3": "Complete set of all 676 source-driver input pairs and exact custom return values agrees with independent byte-string comparison and compiled original C; wrong-sign probe rejected.",
@@ -9244,7 +9243,7 @@
       "suffix_encoding": "named",
       "base64_case": "synthesis",
       "semantic_relation": "All 32 input bytes are retained. Returned length 16 implies 22 alphabet symbols; quotient/remainder equations preserve the original unsigned-byte casts and output bytes 0..15. First nonalphabet byte and eight unread suffix bytes remain free, final byte is NUL. Prefix diagnostics explicitly fix the stop and unread suffix to zero and enumerate projected prefixes with blocking; they do not exhaust the full source family.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A complete 32-byte source input validates independently; wrong-output and missing-final-NUL scenarios are unsatisfiable.",
         "z3": "A complete 32-byte source input validates independently; wrong-output and missing-final-NUL scenarios are unsatisfiable.",
@@ -9273,7 +9272,7 @@
       "suffix_encoding": "named",
       "base64_case": "witnesses",
       "semantic_relation": "All 32 input bytes are retained. Returned length 16 implies 22 alphabet symbols; quotient/remainder equations preserve the original unsigned-byte casts and output bytes 0..15. First nonalphabet byte and eight unread suffix bytes remain free, final byte is NUL. Prefix diagnostics explicitly fix the stop and unread suffix to zero and enumerate projected prefixes with blocking; they do not exhaust the full source family.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "All three full-input fixtures validate independently; wrong-output and missing-final-NUL scenarios are unsatisfiable.",
         "z3": "All three full-input fixtures validate independently; wrong-output and missing-final-NUL scenarios are unsatisfiable.",
@@ -9302,7 +9301,7 @@
       "suffix_encoding": "named",
       "base64_case": "prefixes",
       "semantic_relation": "All 32 input bytes are retained. Returned length 16 implies 22 alphabet symbols; quotient/remainder equations preserve the original unsigned-byte casts and output bytes 0..15. First nonalphabet byte and eight unread suffix bytes remain free, final byte is NUL. Prefix diagnostics explicitly fix the stop and unread suffix to zero and enumerate projected prefixes with blocking; they do not exhaust the full source family.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "All sixteen projected prefixes exhaust with independent validation; stop and unread suffix are explicitly zero in this diagnostic. Wrong-output and missing-final-NUL scenarios are unsatisfiable.",
         "z3": "All sixteen projected prefixes exhaust with independent validation; stop and unread suffix are explicitly zero in this diagnostic. Wrong-output and missing-final-NUL scenarios are unsatisfiable.",
@@ -9331,7 +9330,7 @@
       "suffix_encoding": "indexed",
       "base64_case": "synthesis",
       "semantic_relation": "All 32 input bytes are retained. Returned length 16 implies 22 alphabet symbols; quotient/remainder equations preserve the original unsigned-byte casts and output bytes 0..15. First nonalphabet byte and eight unread suffix bytes remain free, final byte is NUL. Prefix diagnostics explicitly fix the stop and unread suffix to zero and enumerate projected prefixes with blocking; they do not exhaust the full source family.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A complete 32-byte source input validates independently; wrong-output and missing-final-NUL scenarios are unsatisfiable.",
         "z3": "A complete 32-byte source input validates independently; wrong-output and missing-final-NUL scenarios are unsatisfiable.",
@@ -9360,7 +9359,7 @@
       "suffix_encoding": "indexed",
       "base64_case": "witnesses",
       "semantic_relation": "All 32 input bytes are retained. Returned length 16 implies 22 alphabet symbols; quotient/remainder equations preserve the original unsigned-byte casts and output bytes 0..15. First nonalphabet byte and eight unread suffix bytes remain free, final byte is NUL. Prefix diagnostics explicitly fix the stop and unread suffix to zero and enumerate projected prefixes with blocking; they do not exhaust the full source family.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "All three full-input fixtures validate independently; wrong-output and missing-final-NUL scenarios are unsatisfiable.",
         "z3": "All three full-input fixtures validate independently; wrong-output and missing-final-NUL scenarios are unsatisfiable.",
@@ -9389,7 +9388,7 @@
       "suffix_encoding": "indexed",
       "base64_case": "prefixes",
       "semantic_relation": "All 32 input bytes are retained. Returned length 16 implies 22 alphabet symbols; quotient/remainder equations preserve the original unsigned-byte casts and output bytes 0..15. First nonalphabet byte and eight unread suffix bytes remain free, final byte is NUL. Prefix diagnostics explicitly fix the stop and unread suffix to zero and enumerate projected prefixes with blocking; they do not exhaust the full source family.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "All sixteen projected prefixes exhaust with independent validation; stop and unread suffix are explicitly zero in this diagnostic. Wrong-output and missing-final-NUL scenarios are unsatisfiable.",
         "z3": "All sixteen projected prefixes exhaust with independent validation; stop and unread suffix are explicitly zero in this diagnostic. Wrong-output and missing-final-NUL scenarios are unsatisfiable.",
@@ -9417,7 +9416,7 @@
       "workload": "base64-decoder",
       "base64_case": "capacity",
       "semantic_relation": "Exact projected write-capacity classification for every alphabet-prefix length0..31 permitted by input[31]=NUL. The unchanged decoder writes floor(3*n/4)+1 bytes including its NUL. Compare with the driver capacity17; this does not rerun KLEE or execute overflowing accesses.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "All 32 prefix-length classes exhaust and match the original function write footprint, including its terminating NUL; lengths 23 through 31 exceed the source capacity.",
         "z3": "All 32 prefix-length classes exhaust and match the original function write footprint, including its terminating NUL; lengths 23 through 31 exceed the source capacity.",
@@ -9446,7 +9445,7 @@
       "resource_limited": {
         "alloy": "The full-range ordinal model exceeds Alloy translation capacity at its required integer scope (131164 universe atoms); this is a representation limit, not an unsatisfiability result."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete projected invalid-day set is exactly epoch day 11322 (2000-12-31); clock is fixed to midnight only in this projection. Upper uint32 boundary is enforced.",
         "z3": "Complete projected invalid-day set is exactly epoch day 11322 (2000-12-31); clock is fixed to midnight only in this projection. Upper uint32 boundary is enforced.",
@@ -9475,7 +9474,7 @@
       "resource_limited": {
         "alloy": "The full-range ordinal model exceeds Alloy translation capacity at its required integer scope (131164 universe atoms); this is a representation limit, not an unsatisfiability result."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "All printed and boundary timestamps reproduce the independently checked faulty date or explicit first invalid table read; each fixed timestamp exhausts uniquely and the upper uint32 boundary is enforced.",
         "z3": "All printed and boundary timestamps reproduce the independently checked faulty date or explicit first invalid table read; each fixed timestamp exhausts uniquely and the upper uint32 boundary is enforced.",
@@ -9504,7 +9503,7 @@
       "resource_limited": {
         "alloy": "The full-range ordinal model exceeds Alloy translation capacity at its required integer scope (131164 universe atoms); this is a representation limit, not an unsatisfiability result."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "All printed and boundary timestamps reproduce the independent Gregorian calendar; each fixed timestamp exhausts uniquely and the upper uint32 boundary is enforced.",
         "z3": "All printed and boundary timestamps reproduce the independent Gregorian calendar; each fixed timestamp exhausts uniquely and the upper uint32 boundary is enforced.",
@@ -9533,7 +9532,7 @@
       "resource_limited": {
         "alloy": "The full-range ordinal model exceeds Alloy translation capacity at its required integer scope (131164 universe atoms); this is a representation limit, not an unsatisfiability result."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A valid full-range consistency instance is checked before proving that no timestamp reaches the first invalid month read. Upper uint32 boundary is enforced.",
         "z3": "A valid full-range consistency instance is checked before proving that no timestamp reaches the first invalid month read. Upper uint32 boundary is enforced.",
@@ -9562,7 +9561,7 @@
       "resource_limited": {
         "alloy": "The full-range ordinal model exceeds Alloy translation capacity at its required integer scope (131164 universe atoms); this is a representation limit, not an unsatisfiability result."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Synthesis and printed/end-of-day witnesses pass; no timestamp outside epoch day 19045 is accepted. All clock values remain free by the model and source correspondence, not exhaustive solver enumeration.",
         "z3": "Synthesis and printed/end-of-day witnesses pass; no timestamp outside epoch day 19045 is accepted. All clock values remain free by the model and source correspondence, not exhaustive solver enumeration.",
@@ -9591,7 +9590,7 @@
       "resource_limited": {
         "alloy": "The full-range ordinal model exceeds Alloy translation capacity at its required integer scope (131164 universe atoms); this is a representation limit, not an unsatisfiability result."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete enumeration has the unique timestamp 1645568542, including the exact printed witness and rejection of other days and the upper-bound violation.",
         "z3": "Complete enumeration has the unique timestamp 1645568542, including the exact printed witness and rejection of other days and the upper-bound violation.",
@@ -9617,7 +9616,7 @@
       "time_case": "bug-days",
       "semantic_relation": "Full uint32 timestamp domain represented bijectively by a base-365 epoch day and hour/minute/second. Gregorian leap days are carried into the day block; actual year is represented by its offset from 1900. All intermediate integers fit the smaller scope. Both source variants retain their distinct leap test. InvalidMonth stops before the first invalid table read.",
       "time_representation": "split",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete projected invalid-day set is exactly epoch day 11322 (2000-12-31); clock is fixed to midnight only in this projection. Upper uint32 boundary is enforced.",
         "z3": "Complete projected invalid-day set is exactly epoch day 11322 (2000-12-31); clock is fixed to midnight only in this projection. Upper uint32 boundary is enforced.",
@@ -9646,7 +9645,7 @@
       "time_case": "bug-witnesses",
       "semantic_relation": "Full uint32 timestamp domain represented bijectively by a base-365 epoch day and hour/minute/second. Gregorian leap days are carried into the day block; actual year is represented by its offset from 1900. All intermediate integers fit the smaller scope. Both source variants retain their distinct leap test. InvalidMonth stops before the first invalid table read.",
       "time_representation": "split",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "All printed and boundary timestamps reproduce the independently checked faulty date or explicit first invalid table read; each fixed timestamp exhausts uniquely and the upper uint32 boundary is enforced.",
         "z3": "All printed and boundary timestamps reproduce the independently checked faulty date or explicit first invalid table read; each fixed timestamp exhausts uniquely and the upper uint32 boundary is enforced.",
@@ -9675,7 +9674,7 @@
       "time_case": "fixed-witnesses",
       "semantic_relation": "Full uint32 timestamp domain represented bijectively by a base-365 epoch day and hour/minute/second. Gregorian leap days are carried into the day block; actual year is represented by its offset from 1900. All intermediate integers fit the smaller scope. Both source variants retain their distinct leap test. InvalidMonth stops before the first invalid table read.",
       "time_representation": "split",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "All printed and boundary timestamps reproduce the independent Gregorian calendar; each fixed timestamp exhausts uniquely and the upper uint32 boundary is enforced.",
         "z3": "All printed and boundary timestamps reproduce the independent Gregorian calendar; each fixed timestamp exhausts uniquely and the upper uint32 boundary is enforced.",
@@ -9704,7 +9703,7 @@
       "time_case": "fixed-safety",
       "semantic_relation": "Full uint32 timestamp domain represented bijectively by a base-365 epoch day and hour/minute/second. Gregorian leap days are carried into the day block; actual year is represented by its offset from 1900. All intermediate integers fit the smaller scope. Both source variants retain their distinct leap test. InvalidMonth stops before the first invalid table read.",
       "time_representation": "split",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "A valid full-range consistency instance is checked before proving that no timestamp reaches the first invalid month read. Upper uint32 boundary is enforced.",
         "z3": "A valid full-range consistency instance is checked before proving that no timestamp reaches the first invalid month read. Upper uint32 boundary is enforced.",
@@ -9733,7 +9732,7 @@
       "time_case": "day",
       "semantic_relation": "Full uint32 timestamp domain represented bijectively by a base-365 epoch day and hour/minute/second. Gregorian leap days are carried into the day block; actual year is represented by its offset from 1900. All intermediate integers fit the smaller scope. Both source variants retain their distinct leap test. InvalidMonth stops before the first invalid table read.",
       "time_representation": "split",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Synthesis and printed/end-of-day witnesses pass; no timestamp outside epoch day 19045 is accepted. All clock values remain free by the model and source correspondence, not exhaustive solver enumeration.",
         "z3": "Synthesis and printed/end-of-day witnesses pass; no timestamp outside epoch day 19045 is accepted. All clock values remain free by the model and source correspondence, not exhaustive solver enumeration.",
@@ -9762,7 +9761,7 @@
       "time_case": "instant",
       "semantic_relation": "Full uint32 timestamp domain represented bijectively by a base-365 epoch day and hour/minute/second. Gregorian leap days are carried into the day block; actual year is represented by its offset from 1900. All intermediate integers fit the smaller scope. Both source variants retain their distinct leap test. InvalidMonth stops before the first invalid table read.",
       "time_representation": "split",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete enumeration has the unique timestamp 1645568542, including the exact printed witness and rejection of other days and the upper-bound violation.",
         "z3": "Complete enumeration has the unique timestamp 1645568542, including the exact printed witness and rejection of other days and the upper-bound violation.",
@@ -9789,7 +9788,7 @@
       "status": "checked",
       "workload": "calculator",
       "semantic_relation": "The binary model covers exactly digit/operator/digit/NUL with the five implemented arithmetic operators, a proper sublanguage of the four-byte driver. Error outcomes stop before undefined division/remainder. The three-content-byte budget forces every defined execution reaching these errors into a single-digit left operand, the operator, and zero.",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete set of all 500 binary expressions agrees with independent integer evaluation and instrumented original C; error-as-value mutation is rejected.",
         "z3": "Complete set of all 500 binary expressions agrees with independent integer evaluation and instrumented original C; error-as-value mutation is rejected.",
@@ -9814,7 +9813,7 @@
       "workload": "calculator",
       "semantic_relation": "The binary model covers exactly digit/operator/digit/NUL with the five implemented arithmetic operators, a proper sublanguage of the four-byte driver. Error outcomes stop before undefined division/remainder. The three-content-byte budget forces every defined execution reaching these errors into a single-digit left operand, the operator, and zero.",
       "calculator_operator": "/",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete ten-input fault family and exact printed witness agree with the independent oracle and instrumented original C; a nonzero divisor is rejected.",
         "z3": "Complete ten-input fault family and exact printed witness agree with the independent oracle and instrumented original C; a nonzero divisor is rejected.",
@@ -9839,7 +9838,7 @@
       "workload": "calculator",
       "semantic_relation": "The binary model covers exactly digit/operator/digit/NUL with the five implemented arithmetic operators, a proper sublanguage of the four-byte driver. Error outcomes stop before undefined division/remainder. The three-content-byte budget forces every defined execution reaching these errors into a single-digit left operand, the operator, and zero.",
       "calculator_operator": "%",
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "checks": {
         "choco": "Complete ten-input fault family and exact printed witness agree with the independent oracle and instrumented original C; a nonzero divisor is rejected.",
         "z3": "Complete ten-input fault family and exact printed witness agree with the independent oracle and instrumented original C; a nonzero divisor is rejected.",
@@ -9872,7 +9871,7 @@
         "z3": "Inconclusive within the query limit.",
         "alloy": "Inconclusive within the query limit."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "z3": "The 60-second per-query limit expired; no complete result for this workload.",
         "alloy": "The 60-second per-query limit expired; no complete result for this workload."
@@ -9904,7 +9903,7 @@
         "z3": "Inconclusive within the query limit.",
         "alloy": "Inconclusive within the query limit."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "z3": "The 60-second per-query limit expired; no complete result for this workload.",
         "alloy": "The 60-second per-query limit expired; no complete result for this workload."
@@ -9936,7 +9935,7 @@
         "z3": "Inconclusive within the query limit.",
         "alloy": "Inconclusive within the query limit."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "z3": "The 60-second per-query limit expired; no complete result for this workload.",
         "alloy": "The 60-second per-query limit expired; no complete result for this workload."
@@ -9968,7 +9967,7 @@
         "z3": "Inconclusive within the query limit.",
         "alloy": "Inconclusive within the query limit."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "z3": "The 60-second per-query limit expired; no complete result for this workload.",
         "alloy": "The 60-second per-query limit expired; no complete result for this workload."
@@ -10000,7 +9999,7 @@
         "z3": "Inconclusive within the query limit.",
         "alloy": "Inconclusive within the query limit."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "z3": "The 60-second per-query limit expired; no complete result for this workload.",
         "alloy": "The 60-second per-query limit expired; no complete result for this workload."
@@ -10032,7 +10031,7 @@
         "z3": "Inconclusive within the query limit.",
         "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "z3": "The 60-second per-query limit expired; no complete result for this workload.",
         "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
@@ -10062,7 +10061,7 @@
         "z3": "Inconclusive within the query limit.",
         "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "z3": "The 60-second per-query limit expired; no complete result for this workload.",
         "alloy": "Inconclusive within the 60-second query limit on 0.6.2-dev+627ce7be; no semantic conclusion."
@@ -10095,7 +10094,7 @@
         "z3": "Inconclusive within the query limit.",
         "alloy": "Inconclusive within the query limit."
       },
-      "checked_baseline": "0.6.1",
+      "checked_baseline": "0.6.2-dev+d474a09e",
       "resource_limited": {
         "z3": "The 60-second per-query limit expired; no complete result for this workload.",
         "alloy": "The 60-second per-query limit expired; no complete result for this workload."
@@ -12324,8 +12323,7 @@
         "z3": "Timed out at 60s on full free 16-hex preimage search (native CBMC+Z3 required 510s / 8m30s per CBMC_crc64_find_3.txt)."
       },
       "semantic_relation": "Full free 16-hex-character CRC-64-ECMA == 0 preimage search matching CBMC_crc64_find_3.c; kept honestly inconclusive under the 60s timeout rather than conflating with witness validation.",
-      "checks": {},
-      "checked_baseline": "0.6.2-dev+627ce7be"
+      "checks": {}
     },
     {
       "id": "crc-cracker-16-tied",
@@ -15192,7 +15190,6 @@
       "status": "inconclusive",
       "semantic_relation": "Full 10x10 9-pair PCB router optimization maximizing #EmptyCell matching numberlink_WBO.py MaxSAT mode (optimal empty >= 21).",
       "checks": {},
-      "checked_baseline": "0.6.2-dev+627ce7be",
       "resource_limited": {
         "z3": "Z3 optimization returned inconclusive (UNKNOWN: canceled) at both 10s default (11.25s) and --timeout 55000 (57s) on 0.6.2-dev+627ce7be, matching native Z3Py Optimize timeout on the 10x10 PCB grid.",
         "choco": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (60.11s total)."
