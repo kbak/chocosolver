@@ -1,11 +1,12 @@
 # Continuing the SAT/SMT by Example study
 
-This is a checkpoint of an ongoing study, not a finished collection or a
-benchmark release. The repository branch is based on `release-0-6-2`; earlier
-recorded solver outcomes preserve `checked_baseline: "0.6.1"`, and new or
-rechecked outcomes against the `release-0-6-2` branch record their exact build
-baseline (e.g. `0.6.2-dev+627ce7be`). Never silently relabel `0.6.1` results as
-newer builds without rerunning them.
+This is a checkpoint of the completed 28-chapter *SAT/SMT by Example* study on
+`release-0-6-2`. All `627` checked encodings now carry verified `0.6.2-dev`
+baselines (**323** on `0.6.2-dev+d474a09e` — including all 311 refreshed legacy
+`0.6.1` encodings with zero regressions — and **304** on `0.6.2-dev+627ce7be`).
+Never silently relabel baselines without rerunning them. See
+[`FINDINGS.md`](FINDINGS.md) for the full 3-way study, bottleneck profiling,
+upstream fixes, roadmap, and curated ~25-model showcase list.
 
 Helper modules are organized under `harness/common.py`, `harness/problems/` and
 `harness/native/`, leaving top-level entry points `verify.py`,
@@ -292,7 +293,45 @@ consequences and validation outcomes.
        exact cyclic/Kirkman starters and witness-validated in Clafer Choco.
      - Triaged the 4 pure-link/commentary sections (`18.10`, `19.1.1`, `19.2.5`,
        `19.2.6`) honestly to `reference-only` (`0 not-modeled` remaining).
-2. **Upstream solver fixes (PR #177, PR #178 & PR #180):**
+   - Completed 5-Phase Quality, Refresh, Idiomatic Refactoring, Bottleneck
+     Profiling & Synthesis pass (`0.6.2-dev+d474a09e`):
+     - **Phase 1 (`d9a3583f`)**: Refreshed all 311 legacy `0.6.1` encodings
+       against `release-0-6-2@d474a09e` (696 passing backend runs, 0
+       regressions; PR #176 verified live on `keypad-compact-not-divisible-by-eleven`
+       in `0.501s`; PR #161 stale blocks on `mols-references-{7,9,10}-normalized`
+       moved to honest `resource_limited`; 10 stale `checked_baseline` entries
+       removed from `inconclusive` rows).
+     - **Phase 2 (`0abd6113`)**: Deduplicated `named()`/`require()` across 5
+       harness problem modules into `harness.common` and hardened
+       `tests/test_manifest_schema.py` (non-checked baseline guard, merged-PR
+       block guard, bare `import generate` guard, helper deduplication guard).
+     - **Phase 3 (`8e0b9d0d`)**: Added 10 registered side-by-side idiomatic vs.
+       solver-tuned encodings (`jobshop-3x3-idiomatic`, `jobshop-10x10-idiomatic`,
+       `tiling-domino-4x4-matching`, `tiling-domino-4x4-one`,
+       `vm-packing-hosted-minimum`, `backup-hosted-optimize`,
+       `golf-5-4-5-idiomatic`, `golf-5-4-5-inverse`,
+       `pkg-z3-pure-feature-model`, `adder-modular-gates`) + in-place
+       encapsulation polish of `package-manager/fm-base.cfr`, verified 24/24
+       via `verify.py` (`harness/problems/idiomatic_study.py`,
+       `tests/test_phase3_idiomatic.py`, 227/227 unit tests passing).
+     - **Phase 4**: Measured a controlled 10-family 3-way table (LOC, `-n 0`
+       Z3 compile/encode cost, Choco/Z3/Alloy/native solve times), profiled
+       Z3/Choco bottlenecks in `z3/` and `solver/`, and opened upstream
+       [PR #181](https://github.com/gsdlab/chocosolver/pull/181) adding sound
+       first-appearance sibling-slot ordering to `TemporalEncoding`
+       (`crc16-abstract-lane -n 2`: `>60s` timeout → `3.50s`; full 6-module
+       `mvn verify` + 9/9 temporal study corpus green).
+     - **Phase 5 (`097f8015`)**: Published comprehensive synthesis report in
+       [`FINDINGS.md`](FINDINGS.md) including the 3-way matrix, backend
+       capability comparison, 6 upstream PRs, 14 book/source discrepancies,
+       4-tier Clafer improvement roadmap, and curated ~25-model showcase list.
+2. **Upstream solver fixes (PR #177, PR #178, PR #180 & PR #181):**
+   - [PR 181](https://github.com/gsdlab/chocosolver/pull/181)
+     (`kbak:fix/z3-temporal-sibling-slot-ordering`, commit `fa832a56`): adds
+     sound search-only first-appearance sibling-slot ordering to Z3
+     `TemporalEncoding` (`crc16-abstract-lane -n 2` `>60s` → `3.50s`,
+     `temporal-abstract-8bit` `>25s` → `0.75s`). Full 6-module `mvn verify`
+     and 9/9 Z3 temporal study benchmarks passed.
    - [PR 177](https://github.com/gsdlab/chocosolver/pull/177)
      (`kbak:fix/z3-symmetry-breaking-tiers`, commit `6965bbe7`): 4-tier global
      lex vector keeping Z3 primitive symmetry breaking active under >16 incoming
@@ -317,9 +356,10 @@ consequences and validation outcomes.
      been audited and modeled across all feasible items: **0 `pending-review`**,
      **0 `scope-review`**, **0 `not-modeled`**, **318 `pilot-checked`**,
      **110 `reference-only`**, **92 `container`**, **2 `awaiting-source-data`**,
-     **11 `reviewed-pending`**, and **5 `pilot-in-progress`** (682 encodings:
-     617 `checked`, 64 `inconclusive`, 1 `blocked-implementation` fixed in
-     PR #178).
+     **11 `reviewed-pending`**, and **5 `pilot-in-progress`** (**692** encodings:
+     **627** `checked` [323 on `0.6.2-dev+d474a09e`, 304 on `0.6.2-dev+627ce7be`,
+     0 legacy `0.6.1`], **64** `inconclusive`, **1** `blocked-implementation`
+     fixed in PR #178; **227/227** unit tests passing).
    - Every remaining `reviewed-pending` (4 Ch. 11 Social Golfer cases: 2
      Tarry-UNSAT `6-6-4`/`6-6-7` + 2 open `8-4-10`/`9-4-11`; and 7 large-scale
      Ch. 12 MOLS / DRAT-certificate cases) and `pilot-in-progress` (5 Ch. 12
