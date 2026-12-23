@@ -189,6 +189,19 @@ consequences and validation outcomes.
      parser verification against `libfsm` `config.c` (stages 1–3 bugs + stage 4
      equivalence UNSAT), and §6.2.18 CSV DFA (all 128 words up to length 5).
      §§6.2.19–6.2.20 marked `reference-only`. Chapter 6 is now 100% covered.
+   - Completed Wave 5 — Chapters 1, 2, 9.1.1, 10.1.1, 12.2.4, 18.10, and 24–28
+     (4 new encodings, 13 new `.cfr` files + native Z3 replay, `0.6.2-dev+627ce7be`):
+     100% pass on Z3 (4/4, 1.03–4.92s) and Choco (4/4, 1.13–14.02s), with Alloy
+     tracked honestly as `resource_limited` on 45-country cardinality bounds and
+     order-7/8 3-MOLS. Covers §9.1.1 Europe 45-country MaxSMT (exact max = 22 red,
+     min = 3 red + decision bounds), §10.1.1 `popsicles.smt` zero-extended 16-bit
+     optimization + modular wraparound contrast, and §12.2.4 3-MOLS (order-3
+     UNSAT, order-4 complete 2 normalized triples, order-5 synthesis, and
+     published `3-MOLS7.txt`/`3-MOLS8.txt` witness validation). Audited all 47
+     prose/basics/glossary/bibliography entries in Chapters 1, 2, and 24–28
+     against the April 21, 2026 PDF (`reference-only`) and marked `section.18.10`
+     (`challenges.re/74/` crackme) as `not-modeled` (`excluded-assistant`). Zero
+     non-Golfer `pending-review` sections remain.
 2. **Upstream solver fixes (PR #177, PR #178 & PR #180):**
    - [PR 177](https://github.com/gsdlab/chocosolver/pull/177)
      (`kbak:fix/z3-symmetry-breaking-tiers`, commit `6965bbe7`): 4-tier global
@@ -210,11 +223,11 @@ consequences and validation outcomes.
      violating `q0.column <= q7.column` to all 12 exact $D_4$ fundamental
      solutions in 0.91s on Choco).
 3. **Next high-stress targets:**
-   - Chapters 3, 4, 5, 6, 7, 8, 13, 14, 15, 16, 17, 21, 22, and 23 are now covered
-     across all eligible items. Next targets are Wave 5 (prose/basics/glossary &
-     single-remaining items in Ch. 1, 2, 9, 10, 12, 18, 24–28), and Wave 6
-     (remaining `reviewed-pending`, Chapter 11 Social Golfer cases, and Chapter 19
-     `scope-review`).
+   - Chapters 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 21, 22, 23, and
+     24–28 are now covered across all `pending-review` items. Next target is
+     Wave 6: remaining `reviewed-pending` items (`5.3.3`, `15.2.4`, `21.1.2`,
+     `21.2`, Ch. 12, Ch. 18), Chapter 11 Social Golfer table cases, and Chapter
+     19 `scope-review`.
      18, 24–28), and Wave 6 (remaining `reviewed-pending`, `pilot-in-progress`,
      `scope-review`, and Ch. 11 Social Golfer table cases).
 

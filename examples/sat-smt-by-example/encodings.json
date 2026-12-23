@@ -15627,6 +15627,114 @@
         "alloy": "Passed complete Wave 4 (Chapter 6) workload on 0.6.2-dev+627ce7be (1.73s)."
       },
       "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "map-europe-red-opt",
+      "section": "subsection.9.1.1",
+      "model": "map-coloring/europe-max-red.cfr",
+      "projection": null,
+      "workload": "wave5_extra",
+      "wave5_case": "map-europe-red-opt",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Alloy backend does not support maximize/minimize objectives; see map-europe-red-bounds."
+      },
+      "sources": [
+        "https://smt.st/current_tree/color/map/2_max_red.py",
+        "https://smt.st/current_tree/color/map/2_min_red.py",
+        "https://smt.st/current_tree/color/map/2_max_red_stat.txt",
+        "https://smt.st/current_tree/color/map/2_min_red_stat.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "45-country Europe 4-coloring optimizing #RedMark: certifies exact maximum = 22 red countries and exact minimum = 3 red countries matching 2_max_red.py and 2_min_red.py.",
+      "checks": {
+        "choco": "Passed complete Wave 5 workload on 0.6.2-dev+627ce7be (2.90s).",
+        "z3": "Passed complete Wave 5 workload on 0.6.2-dev+627ce7be (1.68s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "map-europe-red-bounds",
+      "section": "subsection.9.1.1",
+      "model": "map-coloring/europe-red-ge22.cfr",
+      "projection": null,
+      "workload": "wave5_extra",
+      "wave5_case": "map-europe-red-bounds",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/color/map/2_max_red.py",
+        "https://smt.st/current_tree/color/map/2_min_red.py"
+      ],
+      "status": "checked",
+      "semantic_relation": "Decision-certificate proof of Europe map red-country extrema: #Red >= 22 SAT, #Red >= 23 UNSAT, #Red <= 3 SAT, #Red <= 2 UNSAT.",
+      "checks": {
+        "choco": "Passed complete Wave 5 workload on 0.6.2-dev+627ce7be (4.58s).",
+        "z3": "Passed complete Wave 5 workload on 0.6.2-dev+627ce7be (3.14s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "alloy": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (86.50s total)."
+      }
+    },
+    {
+      "id": "popsicles-smtlib-bv16",
+      "section": "subsection.10.1.1",
+      "model": "popsicles/smtlib-bv16.cfr",
+      "projection": null,
+      "workload": "wave5_extra",
+      "wave5_case": "popsicles-smtlib-bv16",
+      "backends": [
+        "choco",
+        "z3"
+      ],
+      "unsupported": {
+        "alloy": "Alloy backend does not support maximize objectives and 16-bit unsigned wraparound exceeds Alloy's default bitwidth."
+      },
+      "sources": [
+        "https://smt.st/current_tree/knapsack/1/popsicles.smt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Zero-extended 16-bit SMT-LIB 2.x popsicles optimization certifying unique optimum (box1=0, box3=1, box5=2, pop_total=13), paired with a 16-bit non-extended modular wraparound witness explaining why popsicles.smt zero-extends to 32 bits.",
+      "checks": {
+        "choco": "Passed complete Wave 5 workload on 0.6.2-dev+627ce7be (1.13s).",
+        "z3": "Passed complete Wave 5 workload on 0.6.2-dev+627ce7be (1.07s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be"
+    },
+    {
+      "id": "mols3-small-and-book",
+      "section": "subsection.12.2.4",
+      "model": "orthogonal-latin/mols3-4.cfr",
+      "projection": null,
+      "workload": "wave5_extra",
+      "wave5_case": "mols3-small-and-book",
+      "backends": [
+        "choco",
+        "z3",
+        "alloy"
+      ],
+      "sources": [
+        "https://smt.st/current_tree/latin/MOLS_naive/MOLS3_par.py",
+        "https://smt.st/current_tree/latin/MOLS_naive/3-MOLS7.txt",
+        "https://smt.st/current_tree/latin/MOLS_naive/3-MOLS8.txt"
+      ],
+      "status": "checked",
+      "semantic_relation": "Normalized 3-MOLS matching MOLS3_par.py --normalize: proves 3-MOLS(3) UNSAT, exhaustively enumerates both normalized 3-MOLS(4) triples, synthesizes 3-MOLS(5), and validates the book's published 3-MOLS7.txt and 3-MOLS8.txt triples.",
+      "checks": {
+        "choco": "Passed complete Wave 5 workload on 0.6.2-dev+627ce7be (14.02s).",
+        "z3": "Passed complete Wave 5 workload on 0.6.2-dev+627ce7be (4.92s)."
+      },
+      "checked_baseline": "0.6.2-dev+627ce7be",
+      "resource_limited": {
+        "alloy": "Timed out at 60s per-process limit on 0.6.2-dev+627ce7be (64.89s total)."
+      }
     }
   ]
 }
