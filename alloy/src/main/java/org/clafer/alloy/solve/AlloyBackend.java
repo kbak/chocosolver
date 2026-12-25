@@ -702,9 +702,14 @@ public final class AlloyBackend implements Backend {
                     : "The model has no assertion on line " + line + ".");
             return 0;
         }
+        boolean vacuous = dynamic && !session.hasInstance();
+        if (vacuous) {
+            io.out().println("Warning: Model has no trace within the scopes and maximum trace length (tl="
+                    + maxTraceLength + "); assertions hold vacuously. Increase --tl or the scopes, or check the model for contradictions.");
+        }
         int failed = 0;
         for (int i = 0; i < assertions.size(); i++) {
-            Optional<String> xml = session.check(assertions.get(i)[0]);
+            Optional<String> xml = vacuous ? Optional.empty() : session.check(assertions.get(i)[0]);
             if (xml.isEmpty()) {
                 io.out().println("No counterexample: " + infos.get(i));
             } else {
