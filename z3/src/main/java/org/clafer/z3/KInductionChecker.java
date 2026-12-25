@@ -3,6 +3,7 @@ package org.clafer.z3;
 import com.microsoft.z3.*;
 import java.math.BigInteger;
 import java.util.*;
+import java.util.function.Consumer;
 import org.clafer.frontend.*;
 import org.clafer.ig.*;
 import org.clafer.z3.CandidateInvariantSynthesizer.LemmaTemplate;
@@ -125,6 +126,12 @@ final class KInductionChecker {
      * and Z3 Spacer CHC escalation.
      */
     List<InductionResult> checkAssertions(List<Ir.Assertion> assertions, int maxDepth, int maxSuffixLength) {
+        return checkAssertions(assertions, maxDepth, maxSuffixLength, null);
+    }
+
+    /** Reports proved/certified outcomes promptly, then any feasibility refinements and final outcomes. */
+    List<InductionResult> checkAssertions(List<Ir.Assertion> assertions, int maxDepth, int maxSuffixLength,
+            Consumer<InductionResult> listener) {
         if (maxDepth < 1) throw new IllegalArgumentException("k-induction maxDepth must be at least 1");
         if (maxSuffixLength < 0) throw new IllegalArgumentException("maxSuffixLength must be nonnegative");
         if (assertions.isEmpty()) return List.of();
@@ -141,6 +148,15 @@ final class KInductionChecker {
         String budgetError = null;
         FeasibilityResult modelFeasibility = FeasibilityResult.unknown(0,
                 "model trace existence was not established");
+        InductionResult[] reported = new InductionResult[n];
+        Runnable progress = () -> {
+            if (listener == null) return;
+            FeasibilityResult feasibility = inferFeasibilityFromPhases(defResults, truthResults);
+            if (feasibility == null) feasibility = FeasibilityResult.unknown(0,
+                    "model trace existence was not established");
+            reportResults(assembleResults(assertions, defResults, truthResults, defUnsupported,
+                    truthUnsupported, l2sInconclusiveNote, null, feasibility), reported, listener, false);
+        };
 
         try (var budget = EncodingBudget.start(options.encodingTimeoutMillis())) {
             try {
@@ -161,6 +177,7 @@ final class KInductionChecker {
                     String msg = "unsupported construct for k-induction: " + u.getMessage();
                     for (Ir.Assertion a : assertions)
                         out.add(new InductionResult(a, InductionStatus.INCONCLUSIVE, 0, null, List.of(), msg));
+                    reportResults(out, reported, listener, true);
                     return List.copyOf(out);
                 }
 
@@ -173,7 +190,7 @@ final class KInductionChecker {
                 List<Integer> activeDef = new ArrayList<>();
                 for (int i = 0; i < n; i++) if (defUnsupported[i] == null) activeDef.add(i);
                 runPhase(assertions, activeDef, true, defEdge, provedDefined, provedTruth,
-                        houdiniCache, maxDepth, maxSuffixLength, defResults);
+                        houdiniCache, maxDepth, maxSuffixLength, defResults, progress);
 
                 // Stage A l2s escalation: handle definedness for assertions outside deterministic safety
                 // duality or unconfirmed/inconclusive definedness under models with dropped fairness.
@@ -199,6 +216,7 @@ final class KInductionChecker {
                                     lr.certifiedTrace(), List.of(), lr.detail());
                             defUnsupported[i] = null;
                         }
+                        progress.run();
                     }
                 }
 
@@ -211,7 +229,7 @@ final class KInductionChecker {
                     }
                 }
                 runPhase(assertions, activeTruth, false, truthEdge, provedDefined, provedTruth,
-                        houdiniCache, maxDepth, maxSuffixLength, truthResults);
+                        houdiniCache, maxDepth, maxSuffixLength, truthResults, progress);
 
                 // Stage B l2s escalation: full LTL / liveness assertions (F, U, G F, F G, -->>)
                 // and fairness-dependent safety properties when the model contains dropped Büchi fairness.
@@ -242,6 +260,7 @@ final class KInductionChecker {
                             }
                             case INCONCLUSIVE -> l2sInconclusiveNote[i] = lr.detail();
                         }
+                        progress.run();
                     }
                 }
 
@@ -273,6 +292,34 @@ final class KInductionChecker {
             FeasibilityResult existing = inferFeasibilityFromPhases(defResults, truthResults);
             if (existing != null) modelFeasibility = existing;
         }
+        List<InductionResult> results = assembleResults(assertions, defResults, truthResults,
+                defUnsupported, truthUnsupported, l2sInconclusiveNote, budgetError, modelFeasibility);
+        reportResults(results, reported, listener, true);
+        return results;
+    }
+
+    private static void reportResults(List<InductionResult> results, InductionResult[] reported,
+            Consumer<InductionResult> listener, boolean complete) {
+        if (listener == null) return;
+        for (int i = 0; i < results.size(); i++) {
+            InductionResult result = results.get(i);
+            // Unconfirmed failures and inconclusive phases may still be resolved by l2s.
+            boolean decided = switch (result.status()) {
+                case PROVED, VACUOUS, COUNTEREXAMPLE, UNDEFINED -> true;
+                default -> false;
+            };
+            if ((complete || decided) && !result.equals(reported[i])) {
+                reported[i] = result;
+                listener.accept(result);
+            }
+        }
+    }
+
+    private static List<InductionResult> assembleResults(List<Ir.Assertion> assertions,
+            PhaseResult[] defResults, PhaseResult[] truthResults, String[] defUnsupported,
+            String[] truthUnsupported, String[] l2sInconclusiveNote, String budgetError,
+            FeasibilityResult modelFeasibility) {
+        int n = assertions.size();
         boolean modelVacuous = modelFeasibility.status() == ModelFeasibility.NO_RUN;
         boolean modelTraceEstablished = modelFeasibility.status() == ModelFeasibility.HAS_RUN;
 
@@ -464,7 +511,8 @@ final class KInductionChecker {
             HoudiniCache houdiniCache,
             int maxDepth,
             int maxSuffixLength,
-            PhaseResult[] outResults) {
+            PhaseResult[] outResults,
+            Runnable onProgress) {
         if (activeIndices.isEmpty()) return;
 
         List<Integer> pending = new ArrayList<>(activeIndices);
@@ -493,6 +541,7 @@ final class KInductionChecker {
                             }
                             for (int p : pending) outResults[p] = baseOutcome;
                             pending.clear();
+                            onProgress.run();
                             return;
                         }
                     }
@@ -500,6 +549,7 @@ final class KInductionChecker {
                     outResults[idx] = new PhaseResult(PhaseOutcome.INCONCLUSIVE, k, null, List.of(), inc.getMessage());
                     it.remove();
                 }
+                onProgress.run();
             }
 
             if (k == 0 || pending.isEmpty()) continue;
@@ -509,6 +559,7 @@ final class KInductionChecker {
                     lookahead, k, provedDefined, provedTruth, houdiniCache.current(), inconclusiveDetail);
             recordProved(assertions, pending, provedAtK, checkDefined, lookahead, k,
                     provedDefined, provedTruth, houdiniCache.current().size(), provedAtK.size() > 1, outResults);
+            onProgress.run();
 
             // 3. Lazy Houdini 1-inductive invariant synthesis right after k = 1 if anything stays pending.
             if (strengtheningEnabled && k == 1 && !pending.isEmpty() && !houdiniCache.hasRun()) {
@@ -518,6 +569,7 @@ final class KInductionChecker {
                             isOneStepEdge, lookahead, 1, provedDefined, provedTruth, lemmas, inconclusiveDetail);
                     recordProved(assertions, pending, provedWithHoudini, checkDefined, lookahead, 1,
                             provedDefined, provedTruth, lemmas.size(), provedWithHoudini.size() > 1, outResults);
+                    onProgress.run();
                 }
             }
         }
@@ -540,6 +592,7 @@ final class KInductionChecker {
                         else provedTruth.add(a);
                         it.remove();
                         progress = true;
+                        onProgress.run();
                     }
                 }
             }
