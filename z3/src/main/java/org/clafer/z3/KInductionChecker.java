@@ -6,10 +6,10 @@ import java.util.*;
 import org.clafer.frontend.*;
 import org.clafer.ig.*;
 import org.clafer.z3.CandidateInvariantSynthesizer.LemmaTemplate;
-import org.clafer.z3.L2SChecker.FeasibilityResult;
-import org.clafer.z3.L2SChecker.ModelFeasibility;
 import org.clafer.z3.SafetyAssertionCompiler.CompiledAssertion;
 import org.clafer.z3.SafetyAssertionCompiler.Monitor;
+import org.clafer.z3.Z3Backend.FeasibilityResult;
+import org.clafer.z3.Z3Backend.FeasibilityStatus;
 import org.clafer.z3.Z3Backend.InductionResult;
 import org.clafer.z3.Z3Backend.InductionStatus;
 
@@ -112,6 +112,17 @@ final class KInductionChecker {
                 }
             }
             return OptionalInt.empty();
+        }
+    }
+
+    /**
+     * Checks unbounded temporal model feasibility directly without compiling or checking any
+     * {@code assert} blocks in the model.
+     */
+    FeasibilityResult checkModelFeasibility(int maxDepth) {
+        if (maxDepth < 1) throw new IllegalArgumentException("maxDepth must be at least 1");
+        try (var budget = EncodingBudget.start(options.encodingTimeoutMillis())) {
+            return checkSafetyModelFeasibility(maxDepth, null);
         }
     }
 
@@ -269,12 +280,12 @@ final class KInductionChecker {
             }
         }
 
-        if (modelFeasibility.status() == ModelFeasibility.UNKNOWN) {
+        if (modelFeasibility.status() == FeasibilityStatus.UNKNOWN) {
             FeasibilityResult existing = inferFeasibilityFromPhases(defResults, truthResults);
             if (existing != null) modelFeasibility = existing;
         }
-        boolean modelVacuous = modelFeasibility.status() == ModelFeasibility.NO_RUN;
-        boolean modelTraceEstablished = modelFeasibility.status() == ModelFeasibility.HAS_RUN;
+        boolean modelVacuous = modelFeasibility.status() == FeasibilityStatus.NO_RUN;
+        boolean modelTraceEstablished = modelFeasibility.status() == FeasibilityStatus.HAS_RUN;
 
         // Assemble per-assertion results preserving original order and all already-decided outcomes.
         List<InductionResult> out = new ArrayList<>(n);
@@ -393,15 +404,30 @@ final class KInductionChecker {
     }
 
     /**
-     * Checks trace existence for an {@code IsPositiveSafety} model ({@code exactSafetyModel == true}):
-     * searches for a certified infinite model lasso or {@code NoInitPath} up to {@code maxDepth},
-     * falling back to finite-state {@code l2s} Spacer CHC for emptiness beyond {@code maxDepth}.
-     * Any timeout or unsupported construct yields {@link ModelFeasibility#UNKNOWN} without discarding
-     * already-proved assertions.
+     * Checks trace existence for a temporal model: checks {@code NoInitPath(0)} first, then
+     * for {@code IsPositiveSafety} models ({@code exactSafetyModel == true}) searches for a
+     * certified infinite model lasso (with decoded {@link Solution.Trace} witness) or
+     * {@code NoInitPath(k)} up to {@code maxDepth}, falling back to finite-state {@code l2s}
+     * Spacer CHC for emptiness beyond {@code maxDepth}. Models with liveness/fairness constraints
+     * ({@code exactSafetyModel == false}) delegate to {@link L2SChecker#checkModelFeasibility}.
+     * Any timeout or unsupported construct yields {@link FeasibilityStatus#UNKNOWN}.
      */
     private FeasibilityResult checkSafetyModelFeasibility(int maxDepth, L2SChecker existingL2s) {
+        int currentDepth = 0;
         try {
+            EncodingBudget.check();
+            try (Context ctx = new Context()) {
+                TemporalTester t0 = buildTester(ctx, 0, true);
+                Solver s0 = newSolver(ctx);
+                t0.assertModel(s0);
+                if (!checkSat(s0)) {
+                    return FeasibilityResult.noRun(0,
+                            "model has no infinite trace (NoInitPath at horizon 0)");
+                }
+            }
+
             for (int k = 1; k <= maxDepth; k++) {
+                currentDepth = k;
                 EncodingBudget.check();
                 try (Context ctx = new Context()) {
                     TemporalTester tester = buildTester(ctx, k, true);
@@ -417,19 +443,48 @@ final class KInductionChecker {
                     Solver solver = newSolver(ctx);
                     tester.assertModelUpTo(solver, k - 1);
 
-                    List<BoolExpr> loopChoices = new ArrayList<>(k);
+                    List<BoolExpr> backEdges = new ArrayList<>(k);
+                    boolean hasPossibleLoop = false;
                     for (int loop = 0; loop < k; loop++) {
-                        loopChoices.add(tester.sameObservableState(k, loop, List.of()));
+                        BoolExpr backEdge = tester.sameObservableState(k, loop, List.of());
+                        backEdges.add(backEdge);
+                        if (!backEdge.isFalse()) hasPossibleLoop = true;
                     }
-                    BoolExpr anyLoop = tester.any(loopChoices);
-                    if (!anyLoop.isFalse()) {
+                    if (hasPossibleLoop) {
                         solver.push();
-                        solver.add(anyLoop);
-                        if (checkSat(solver)) {
-                            return FeasibilityResult.hasRun(k - 1, null,
-                                    "certified infinite model lasso (cycle closed at step " + k + ")");
+                        try {
+                            List<BoolExpr> loopChoices = new ArrayList<>(k);
+                            BoolExpr[] loopVars = new BoolExpr[k];
+                            for (int loop = 0; loop < k; loop++) {
+                                BoolExpr backEdge = backEdges.get(loop);
+                                if (!backEdge.isFalse()) {
+                                    loopVars[loop] = ctx.mkBoolConst("feasLoop!" + loop);
+                                    solver.add(ctx.mkImplies(loopVars[loop], backEdge));
+                                    loopChoices.add(loopVars[loop]);
+                                }
+                            }
+                            solver.add(tester.any(loopChoices));
+                            if (checkSat(solver)) {
+                                Model model = solver.getModel();
+                                int chosenLoop = -1;
+                                for (int loop = 0; loop < k; loop++) {
+                                    if (loopVars[loop] != null && model.eval(loopVars[loop], true).isTrue()) {
+                                        chosenLoop = loop;
+                                        break;
+                                    }
+                                }
+                                if (chosenLoop < 0) {
+                                    throw new IllegalStateException("Certified lasso model did not select a loop target");
+                                }
+                                List<ClaferModel> rawStates = tester.decodePrefix(model, k - 1);
+                                Solution.Trace witness = new Solution.Trace(Sugarer.sugarStates(naming, rawStates), chosenLoop);
+                                return FeasibilityResult.hasRun(k - 1, witness,
+                                        "certified infinite model lasso (cycle closed at step " + k
+                                                + ", loop=" + chosenLoop + ")");
+                            }
+                        } finally {
+                            solver.pop();
                         }
-                        solver.pop();
                     }
 
                     for (BoolExpr c : tester.outClauses(k)) solver.add(c);
@@ -446,11 +501,21 @@ final class KInductionChecker {
                     return FeasibilityResult.noRun(maxDepth,
                             "model has no infinite trace (proved by finite-state l2s)");
                 }
+                if (!l2s.isProvablyFiniteState()) {
+                    return FeasibilityResult.unknown(maxDepth,
+                            "no certified model lasso found within depth " + maxDepth
+                                    + "; unbounded emptiness proof beyond NoInitPath requires a provably finite-state model");
+                }
+                return FeasibilityResult.unknown(maxDepth,
+                        "no certified model lasso or emptiness proof found within depth " + maxDepth);
             }
             return FeasibilityResult.unknown(maxDepth,
                     "no certified model lasso found within depth " + maxDepth);
-        } catch (Z3Backend.Inconclusive | UnsupportedModel e) {
-            return FeasibilityResult.unknown(0, e.getMessage());
+        } catch (UnsupportedModel u) {
+            return FeasibilityResult.unknown(currentDepth,
+                    "unsupported construct for k-induction: " + u.getMessage());
+        } catch (Z3Backend.Inconclusive inc) {
+            return FeasibilityResult.unknown(currentDepth, inc.getMessage());
         }
     }
 

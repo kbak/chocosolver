@@ -9,6 +9,8 @@ import org.clafer.ig.*;
 import org.clafer.z3.SlotAllocator.Kind;
 import org.clafer.z3.SlotAllocator.Slot;
 import org.clafer.z3.TemporalTester.FramePair;
+import org.clafer.z3.Z3Backend.FeasibilityResult;
+import org.clafer.z3.Z3Backend.FeasibilityStatus;
 
 /**
  * Full-LTL liveness-to-safety (Biere {@code l2s}, FMICS 2002) verifier over Clafer's
@@ -33,22 +35,6 @@ final class L2SChecker {
     enum Outcome { PROVED, VACUOUS_NO_RUN, CERTIFIED_FAIL, INCONCLUSIVE }
 
     record Result(Outcome outcome, int depth, Solution.Trace certifiedTrace, String detail) {}
-
-    enum ModelFeasibility { HAS_RUN, NO_RUN, UNKNOWN }
-
-    record FeasibilityResult(ModelFeasibility status, int depth, Solution.Trace witness, String detail) {
-        static FeasibilityResult hasRun(int depth, Solution.Trace witness, String detail) {
-            return new FeasibilityResult(ModelFeasibility.HAS_RUN, depth, witness, detail);
-        }
-
-        static FeasibilityResult noRun(int depth, String detail) {
-            return new FeasibilityResult(ModelFeasibility.NO_RUN, depth, null, detail);
-        }
-
-        static FeasibilityResult unknown(int depth, String detail) {
-            return new FeasibilityResult(ModelFeasibility.UNKNOWN, depth, null, detail);
-        }
-    }
 
     private static final int PRE_SPACER_K_CAP = 6;
 
@@ -358,18 +344,18 @@ final class L2SChecker {
      * Checks whether the base model itself has a fair infinite trace (cached per model).
      * Distinguishes three outcomes:
      * <ul>
-     *   <li>{@link ModelFeasibility#HAS_RUN}: a certified fair infinite lasso of the model was found
+     *   <li>{@link FeasibilityStatus#HAS_RUN}: a certified fair infinite lasso of the model was found
      *       (sound on both finite-state and infinite-state models),</li>
-     *   <li>{@link ModelFeasibility#NO_RUN}: no fair infinite trace exists, proved either by
+     *   <li>{@link FeasibilityStatus#NO_RUN}: no fair infinite trace exists, proved either by
      *       {@code NoInitPath} or by finite-state {@code l2s},</li>
-     *   <li>{@link ModelFeasibility#UNKNOWN}: neither a fair lasso nor emptiness could be established
+     *   <li>{@link FeasibilityStatus#UNKNOWN}: neither a fair lasso nor emptiness could be established
      *       within {@code maxDepth} and the solver/encoding time budgets (for example, an infinite-state
      *       model without a fair lasso, or a finite-state model whose emptiness check timed out).</li>
      * </ul>
      */
     FeasibilityResult checkModelFeasibility(int maxDepth) {
         if (cachedModelFeasibility != null
-                && (cachedModelFeasibility.status() != ModelFeasibility.UNKNOWN
+                && (cachedModelFeasibility.status() != FeasibilityStatus.UNKNOWN
                     || cachedModelFeasibilityDepth >= maxDepth)) {
             return cachedModelFeasibility;
         }

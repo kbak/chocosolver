@@ -17,6 +17,20 @@ public final class Z3Backend implements Backend, AutoCloseable {
         PROVED, VACUOUS, COUNTEREXAMPLE, UNDEFINED,
         UNCONFIRMED_COUNTEREXAMPLE, UNCONFIRMED_UNDEFINED, INCONCLUSIVE
     }
+    public enum FeasibilityStatus { HAS_RUN, NO_RUN, UNKNOWN }
+    public record FeasibilityResult(FeasibilityStatus status, int depth, Solution.Trace witness, String detail) {
+        static FeasibilityResult hasRun(int depth, Solution.Trace witness, String detail) {
+            return new FeasibilityResult(FeasibilityStatus.HAS_RUN, depth, witness, detail);
+        }
+
+        static FeasibilityResult noRun(int depth, String detail) {
+            return new FeasibilityResult(FeasibilityStatus.NO_RUN, depth, null, detail);
+        }
+
+        static FeasibilityResult unknown(int depth, String detail) {
+            return new FeasibilityResult(FeasibilityStatus.UNKNOWN, depth, null, detail);
+        }
+    }
     public record InductionResult(Ir.Assertion assertion, InductionStatus status, int depth,
             Solution.Trace witness, List<ClaferModel> prefixStates, String detail, boolean traceEstablished) {
         public InductionResult(Ir.Assertion assertion, InductionStatus status, int depth,
@@ -43,6 +57,8 @@ public final class Z3Backend implements Backend, AutoCloseable {
     private ModelDecoder decoder;
     private ParetoSearch optimization;
     private InstanceIsomorphism instances;
+    private boolean dynamic;
+    private int traceLength;
     private TemporalEncoding temporal;
     private Sugarer.Naming naming;
     private Map<String, JsonGenerator.Info> infos;
@@ -71,18 +87,20 @@ public final class Z3Backend implements Backend, AutoCloseable {
     private void reloadWithinBudget() throws Exception {
         ToIr.Result next = loader.load();
         if (!next.messages().isEmpty()) throw new IllegalArgumentException(String.join("\n", next.messages()));
-        boolean dynamic = options.traceLength() > 0 || next.model().options().traceLength().isPresent()
+        boolean isDynamic = options.traceLength() > 0 || next.model().options().traceLength().isPresent()
                 || Core.firstTemporal(next.model()).isPresent();
         int length = options.traceLength() > 0 ? options.traceLength() : next.model().options().traceLength().orElse(10);
-        if (dynamic && !next.model().objectives().isEmpty() && options.temporalObjectives() == Z3Options.TemporalObjectivePolicy.REJECT)
+        if (isDynamic && !next.model().objectives().isEmpty() && options.temporalObjectives() == Z3Options.TemporalObjectivePolicy.REJECT)
             throw new UnsupportedModel(next.model().objectives().getFirst().span(), "temporal objectives without an explicit time policy");
-        if (dynamic) {
+        if (isDynamic && length > 1000)
+            throw new UnsupportedModel(next.model().span(), "trace lengths above 1000");
+        if (isDynamic) {
             Ir.Model m = next.model();
             next = new ToIr.Result(new Ir.Model(m.span(), new Ir.Options(m.options().core(), OptionalInt.of(length)),
                     m.elements(), m.objectives(), m.assertions()), next.diagnostics(), next.errors(), next.scopes(), next.files(), next.names());
         }
         GuardedLowering lowering = new GuardedLowering();
-        Ir.Model lowered = lowering.lower(next, dynamic);
+        Ir.Model lowered = lowering.lower(next, isDynamic);
         SolverSession fresh = new SolverSession(options);
         try {
             NumericEncoding numeric = new NumericEncoding(fresh.context, next.scopes().orElseThrow().decimalDigits());
@@ -91,24 +109,35 @@ public final class Z3Backend implements Backend, AutoCloseable {
                     ? BigInteger.valueOf(sourceOptions.minInt().getAsLong()) : null;
             BigInteger high = options.maxInt() != null ? options.maxInt() : sourceOptions.maxInt().isPresent()
                     ? BigInteger.valueOf(sourceOptions.maxInt().getAsLong()) : null;
-            TemporalEncoding freshTemporal = dynamic ? new TemporalEncoding(fresh, next, lowered, lowering, numeric, options, length, low, high) : null;
-            SlotAllocator allocated = dynamic ? freshTemporal.frames.getFirst()
-                    : new SlotAllocator(fresh.context, lowered, next.scopes().orElseThrow(), options);
-            ExpressionEncoder evaluator = new ExpressionEncoder(fresh.context, allocated, numeric, lowering);
-            if (!dynamic) new StructuralEncoder(fresh, allocated, evaluator).encode(lowered, low, high);
-            // Compile assertions now as well, so unsupported syntax cannot hide behind an empty search.
-            if (!dynamic) for (Ir.Assertion a : lowered.assertions()) evaluator.evaluate(a.exp(), new ExpressionEncoder.Environment(allocated.root, Map.of()));
-            if (!dynamic) SymmetryBreaking.encode(fresh, allocated, lowered);
+            SlotAllocator allocated;
+            ExpressionEncoder evaluator;
+            ParetoSearch freshOptimization;
+            if (isDynamic) {
+                // Build bounded TemporalEncoding lazily on first bounded-temporal operation so unbounded
+                // k-induction and model-feasibility checks do not compile bounded frames or assert blocks.
+                Set<String> statics = new HashSet<>();
+                TemporalEncoding.staticNames(next.model(), statics);
+                allocated = new SlotAllocator(fresh.context, lowered, next.scopes().orElseThrow(), options,
+                        true, 0, null, statics);
+                evaluator = null;
+                freshOptimization = null;
+            } else {
+                allocated = new SlotAllocator(fresh.context, lowered, next.scopes().orElseThrow(), options);
+                evaluator = new ExpressionEncoder(fresh.context, allocated, numeric, lowering);
+                new StructuralEncoder(fresh, allocated, evaluator).encode(lowered, low, high);
+                // Compile assertions now as well, so unsupported syntax cannot hide behind an empty search.
+                for (Ir.Assertion a : lowered.assertions()) evaluator.evaluate(a.exp(), new ExpressionEncoder.Environment(allocated.root, Map.of()));
+                SymmetryBreaking.encode(fresh, allocated, lowered);
+                freshOptimization = lowered.objectives().isEmpty() ? null
+                        : new ParetoSearch(fresh, new ModelDecoder(fresh.context, allocated, numeric), evaluator, allocated, lowered.objectives());
+            }
             ModelDecoder freshDecoder = new ModelDecoder(fresh.context, allocated, numeric);
-            ParetoSearch freshOptimization = lowered.objectives().isEmpty() ? null
-                    : dynamic ? new ParetoSearch(fresh, freshDecoder, lowered.objectives(),
-                            o -> freshTemporal.objective(o, options.temporalObjectives()), freshTemporal::assignment)
-                    : new ParetoSearch(fresh, freshDecoder, evaluator, allocated, lowered.objectives());
             EncodingBudget.check();
             if (session != null) session.close();
             session = fresh; input = next; core = lowered; this.lowering = lowering; intLow = low; intHigh = high;
             slots = allocated; expressions = evaluator;
-            decoder = freshDecoder; optimization = freshOptimization; temporal = freshTemporal;
+            decoder = freshDecoder; optimization = freshOptimization;
+            dynamic = isDynamic; traceLength = isDynamic ? length : 0; temporal = null;
             Map<String, Sugarer.ClaferInfo> names = new LinkedHashMap<>();
             infos = new LinkedHashMap<>(JsonGenerator.infos(input.names().clafers()));
             for (Ir.ClaferDecl d : slots.declarations.values()) {
@@ -126,6 +155,36 @@ public final class Z3Backend implements Backend, AutoCloseable {
     }
 
     private void open() { if (session == null) throw new IllegalStateException("Z3 backend is closed"); }
+
+    private void ensureTemporal() {
+        if (!dynamic || temporal != null) return;
+        try (var budget = EncodingBudget.start(options.encodingTimeoutMillis())) {
+            SolverSession fresh = new SolverSession(options);
+            try {
+                NumericEncoding numeric = new NumericEncoding(fresh.context, input.scopes().orElseThrow().decimalDigits());
+                TemporalEncoding freshTemporal = new TemporalEncoding(fresh, input, core, lowering,
+                        numeric, options, traceLength, intLow, intHigh);
+                SlotAllocator allocated = freshTemporal.frames.getFirst();
+                ExpressionEncoder evaluator = new ExpressionEncoder(fresh.context, allocated, numeric, lowering);
+                ModelDecoder freshDecoder = new ModelDecoder(fresh.context, allocated, numeric);
+                ParetoSearch freshOptimization = core.objectives().isEmpty() ? null
+                        : new ParetoSearch(fresh, freshDecoder, core.objectives(),
+                                o -> freshTemporal.objective(o, options.temporalObjectives()), freshTemporal::assignment);
+                EncodingBudget.check();
+                if (session != null) session.close();
+                session = fresh;
+                slots = allocated;
+                expressions = evaluator;
+                decoder = freshDecoder;
+                optimization = freshOptimization;
+                temporal = freshTemporal;
+            } catch (Throwable error) {
+                fresh.close();
+                throw error;
+            }
+        }
+    }
+
     private Solution.Instance solution(Model model) {
         ClaferModel raw = decoder.decode(model);
         return new Solution.Instance(Sugarer.sugarInstance(naming, raw), options.chocoText() ? ChocoText.print(raw, infos) : null);
@@ -134,7 +193,7 @@ public final class Z3Backend implements Backend, AutoCloseable {
     /** Returns null only after a conclusive UNSAT check of the remaining observable assignments. */
     public Solution.Instance nextInstance() {
         open();
-        if (temporal != null) throw new IllegalStateException("Use nextTrace or nextSolution for a temporal model");
+        if (dynamic) throw new IllegalStateException("Use nextTrace or nextSolution for a temporal model");
         while (true) {
             Model model;
             if (optimization != null) model = optimization.next();
@@ -152,7 +211,8 @@ public final class Z3Backend implements Backend, AutoCloseable {
 
     public Solution.Trace nextTrace() {
         open();
-        if (temporal == null) throw new IllegalStateException("The model is static");
+        if (!dynamic) throw new IllegalStateException("The model is static");
+        ensureTemporal();
         if (optimization == null) {
             Model model = temporal.next();
             return model == null ? null : temporal.decode(model, naming);
@@ -165,7 +225,8 @@ public final class Z3Backend implements Backend, AutoCloseable {
 
     public Solution.Trace forkTrace(int state) {
         open();
-        if (temporal == null) throw new IllegalStateException("The model is static");
+        if (!dynamic) throw new IllegalStateException("The model is static");
+        ensureTemporal();
         if (optimization != null) return reoptimize(temporal.forkRestriction(state));
         Model model = temporal.fork(state);
         return model == null ? null : temporal.decode(model, naming);
@@ -173,7 +234,8 @@ public final class Z3Backend implements Backend, AutoCloseable {
 
     public Solution.Trace nextConfigurationTrace() {
         open();
-        if (temporal == null) throw new IllegalStateException("The model is static");
+        if (!dynamic) throw new IllegalStateException("The model is static");
+        ensureTemporal();
         if (optimization != null) return reoptimize(temporal.configurationRestriction());
         Model model = temporal.configuration();
         return model == null ? null : temporal.decode(model, naming);
@@ -197,7 +259,7 @@ public final class Z3Backend implements Backend, AutoCloseable {
         return nextTrace();
     }
 
-    public boolean hasObjectives() { open(); return optimization != null; }
+    public boolean hasObjectives() { open(); return !core.objectives().isEmpty(); }
 
     /** Exact values of the most recently selected Pareto vector, in source objective order. */
     public List<ClaferModel.Value> objectiveValues() {
@@ -210,7 +272,8 @@ public final class Z3Backend implements Backend, AutoCloseable {
      */
     public ParetoBatch nextParetoBatch() {
         open();
-        if (optimization == null) throw new IllegalStateException("The model has no objectives");
+        if (core.objectives().isEmpty()) throw new IllegalStateException("The model has no objectives");
+        ensureTemporal();
         return optimization.advance() ? new ParetoBatch(optimization) : null;
     }
 
@@ -264,7 +327,7 @@ public final class Z3Backend implements Backend, AutoCloseable {
                 .map(item -> input.files().format(new Diagnostic(item.span(), item.description()))).toList();
     }
 
-    public List<CoreItem> unsatCore() { open(); return session.unsatCore(); }
+    public List<CoreItem> unsatCore() { open(); ensureTemporal(); return session.unsatCore(); }
 
     /** Independent checks on the base model, unaffected by next() blocking clauses. */
     public List<AssertionResult> checkAssertions() {
@@ -290,7 +353,7 @@ public final class Z3Backend implements Backend, AutoCloseable {
 
     private List<InductionResult> checkAssertionsByKInduction(Integer line, int maxDepth, int maxSuffixLength) {
         open();
-        if (temporal == null) throw new IllegalStateException("k-induction requires a temporal model");
+        if (!dynamic) throw new IllegalStateException("k-induction requires a temporal model");
         List<Ir.Assertion> targets = new ArrayList<>();
         for (Ir.Assertion assertion : core.assertions()) {
             if (line != null && assertion.span().line() != line) continue;
@@ -301,19 +364,74 @@ public final class Z3Backend implements Backend, AutoCloseable {
     }
 
     /**
-     * Checks {@code NoInitPath k} for {@code k = 0 .. maxDepth}. Returns the smallest horizon
-     * {@code k} with no initial path of length {@code k} (proving no infinite trace satisfies
-     * the model), or {@link OptionalInt#empty()} if paths exist through {@code maxDepth}.
+     * Checks unbounded temporal model feasibility over all infinite traces (within the
+     * non-primitive identity scopes, keeping primitive domains unbounded unless explicitly
+     * bounded), without compiling or checking any {@code assert} blocks in the model.
+     * Uses the configured k-induction depth (default {@code 20}).
+     */
+    public FeasibilityResult checkModelFeasibility() {
+        int depth = options.kInductionDepth() > 0 ? options.kInductionDepth() : 20;
+        return checkModelFeasibility(depth);
+    }
+
+    /**
+     * Checks unbounded temporal model feasibility up to depth {@code maxDepth} without
+     * compiling or checking any {@code assert} blocks in the model.
+     *
+     * <p>Returns a three-valued {@link FeasibilityResult}:
+     * <ul>
+     *   <li>{@link FeasibilityStatus#HAS_RUN}: a certified infinite trace (lasso, or fair lasso
+     *       when the model has liveness/fairness constraints) was found, with
+     *       {@link FeasibilityResult#witness()} holding the decoded {@link Solution.Trace}.
+     *       Sound on both finite-state and infinite-state models.</li>
+     *   <li>{@link FeasibilityStatus#NO_RUN}: proved that no infinite trace satisfies the model,
+     *       either via {@code NoInitPath(0..maxDepth)} (sound on arbitrary state spaces) or via
+     *       finite-state {@code l2s} emptiness (gated strictly to provably finite-state models).</li>
+     *   <li>{@link FeasibilityStatus#UNKNOWN}: neither a certified infinite trace nor emptiness
+     *       could be established within {@code maxDepth} and the solver/encoding budgets.</li>
+     * </ul>
+     */
+    public FeasibilityResult checkModelFeasibility(int maxDepth) {
+        open();
+        if (!dynamic) throw new IllegalStateException("Unbounded model feasibility checking requires a temporal model");
+        return new KInductionChecker(input, core, lowering, options, intLow, intHigh, naming)
+                .checkModelFeasibility(maxDepth);
+    }
+
+    /**
+     * Checks unbounded temporal model feasibility using combined horizon
+     * {@code Math.max(maxDepth, maxSuffixLength)}, matching the feasibility horizon used by
+     * {@link #checkAssertionsByKInduction(int, int)}, without compiling or checking any
+     * {@code assert} blocks in the model.
+     */
+    public FeasibilityResult checkModelFeasibility(int maxDepth, int maxSuffixLength) {
+        if (maxDepth < 1) throw new IllegalArgumentException("maxDepth must be at least 1");
+        if (maxSuffixLength < 0) throw new IllegalArgumentException("maxSuffixLength must be nonnegative");
+        return checkModelFeasibility(Math.max(maxDepth, maxSuffixLength));
+    }
+
+    /**
+     * Checks bounded prefix impossibility {@code NoInitPath k} for {@code k = 0 .. maxDepth}
+     * without compiling or checking any {@code assert} blocks in the model. Returns the smallest
+     * horizon {@code k} with no initial path of length {@code k} (proving no infinite trace
+     * satisfies the model, on both finite- and infinite-state models), or
+     * {@link OptionalInt#empty()} if initial paths exist through {@code maxDepth}.
+     *
+     * <p>This method does not search for certified infinite lassos and does not run finite-state
+     * {@code l2s} emptiness proving for fair models or dead ends beyond {@code maxDepth}.
+     * For full unbounded model-feasibility checking ({@code HAS_RUN}, {@code NO_RUN}, or
+     * {@code UNKNOWN}), use {@link #checkModelFeasibility(int)}.
      */
     public OptionalInt proveNoInfiniteTrace(int maxDepth) {
         open();
-        if (temporal == null) throw new IllegalStateException("k-induction requires a temporal model");
+        if (!dynamic) throw new IllegalStateException("k-induction requires a temporal model");
         return new KInductionChecker(input, core, lowering, options, intLow, intHigh, naming)
                 .proveNoInfiniteTrace(maxDepth);
     }
 
     private List<AssertionResult> checkAssertions(Integer line) {
         open();
+        ensureTemporal();
         List<AssertionResult> results = new ArrayList<>();
         if (temporal != null) {
             for (var assertion : temporal.assertions) if (line == null || assertion.source().span().line() == line)
@@ -345,9 +463,9 @@ public final class Z3Backend implements Backend, AutoCloseable {
 
     /** The scope of each clafer, by its name, as the {@code scope} command shows them. */
     public Map<String, Long> scopes() { open(); return Collections.unmodifiableMap(slots.scopes); }
-    @Override public boolean isDynamic() { return temporal != null; }
+    @Override public boolean isDynamic() { return dynamic; }
     @Override public String prompt() { return "\nZ3> "; }
-    @Override public String help() { return "next, check, ki [MAX_K], scope [UID N], r (reload), unsatCore, fork STATE, config, tl N, quit\n"; }
+    @Override public String help() { return "next, check, ki [MAX_K], feasible [MAX_K], scope [UID N], r (reload), unsatCore, fork STATE, config, tl N, quit\n"; }
     @Override public void start(Repl.Io io) { io.out().println("Z3 " + (isDynamic() ? "temporal" : "static") + " backend; type help for commands."); }
     @Override public Shown next(Repl.Io io) {
         Solution solution = nextSolution();
@@ -399,6 +517,30 @@ public final class Z3Backend implements Backend, AutoCloseable {
             if (result.witness() != null) display.display(new Shown(result.witness(), null));
         }
         return status;
+    }
+
+    /**
+     * Checks unbounded temporal model feasibility up to {@code maxDepth}, prints a script-friendly
+     * verdict ({@code HAS_RUN}, {@code NO_RUN}, or {@code UNKNOWN}), optionally displays the
+     * certified witness trace via {@code display}, and returns the CLI exit status:
+     * {@code 0} for {@link FeasibilityStatus#HAS_RUN}, {@code 2} for {@link FeasibilityStatus#NO_RUN},
+     * or {@code 3} for {@link FeasibilityStatus#UNKNOWN}.
+     */
+    public int checkModelFeasibilityStatus(Repl.Io io, int maxDepth, Repl.Displayer display) {
+        FeasibilityResult result = checkModelFeasibility(maxDepth);
+        io.out().println(switch (result.status()) {
+            case HAS_RUN -> "HAS_RUN: Model has a certified infinite trace within the scopes (" + result.detail() + ").";
+            case NO_RUN -> "NO_RUN: Model has no infinite traces within the scopes (" + result.detail() + ").";
+            case UNKNOWN -> "UNKNOWN: Model feasibility is inconclusive (" + result.detail() + ").";
+        });
+        if (result.witness() != null && display != null) {
+            display.display(new Shown(result.witness(), null));
+        }
+        return switch (result.status()) {
+            case HAS_RUN -> 0;
+            case NO_RUN -> 2;
+            case UNKNOWN -> 3;
+        };
     }
 
     private int checkKInduction(Repl.Io io, Integer line, int maxDepth, Repl.Displayer display) {
@@ -457,6 +599,31 @@ public final class Z3Backend implements Backend, AutoCloseable {
                             : options.kInductionDepth() > 0 ? options.kInductionDepth() : 20;
                     if (maxK < 1) throw new IllegalArgumentException("k-induction depth must be positive");
                     checkKInduction(io, null, maxK, shown -> io.out().println(show(number(context), shown)));
+                }
+            }
+            case "feasible", "feas", "feasibility" -> {
+                if (!isDynamic()) io.out().println("feasible requires a temporal model.");
+                else if (words.size() > 2) io.out().println("Usage: feasible [MAX_K]");
+                else {
+                    int maxK;
+                    if (words.size() == 2) {
+                        try {
+                            maxK = Integer.parseInt(words.get(1));
+                        } catch (NumberFormatException e) {
+                            io.out().println("Usage: feasible [MAX_K]");
+                            break;
+                        }
+                    } else {
+                        maxK = options.kInductionDepth() > 0 ? options.kInductionDepth() : 20;
+                    }
+                    if (maxK < 1) {
+                        io.out().println("feasibility depth must be positive.");
+                    } else {
+                        Repl.Displayer display = context != null
+                                ? context::display
+                                : shown -> io.out().println(show(number(context), shown));
+                        checkModelFeasibilityStatus(io, maxK, display);
+                    }
                 }
             }
             case "u", "unsatCore" -> {

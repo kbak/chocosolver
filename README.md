@@ -199,7 +199,9 @@ Option                                  Description
                                           <model>.<n>.dot with --all, as claferIG's --dot.
 --exit-code                             With -v, exit with 2 if any assertion fails or is
                                           undefined, 3 if inconclusive (k-induction), or 0 if all
-                                          hold.
+                                          hold. With --z3-check-feasibility, exit with 0 if
+                                          feasible (HAS_RUN), 2 if proved empty (NO_RUN), or 3 if
+                                          inconclusive (UNKNOWN).
 --explicit                              The .cfr model is an explicit model (as 'clafer -m
                                           clafer' prints it): read it directly, without the
                                           Clafer compiler. A model whose first line is '//#
@@ -252,6 +254,9 @@ Option                                  Description
 --z3-encoding-timeout <Integer>         Cooperative Z3 construction deadline in milliseconds.
 --z3-k-induction [Integer: MAX_K]       Check temporal assertions via unbounded k-induction up to
                                           depth MAX_K (default: 20; requires --backend z3 and -v).
+--z3-check-feasibility [Integer: MAX_K] Check unbounded temporal model feasibility (whether an
+                                          infinite trace exists) up to depth MAX_K without checking
+                                          assertions (default: 20; requires --backend z3).
 --z3-temporal-objectives <policy>       Explicit initial or worst temporal objective policy.
 --z3-improvement-limit <Integer>        Maximum guided Pareto improvements per vector (default: 256).
 --z3-max-slots <Integer>                Maximum Z3 candidate slots (default: 10000).

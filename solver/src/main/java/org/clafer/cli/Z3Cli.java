@@ -185,6 +185,15 @@ final class Z3Cli {
             case "worst" -> Z3Options.TemporalObjectivePolicy.WORST;
             default -> throw new IllegalArgumentException("Temporal objective policy must be initial or worst");
         } : Z3Options.TemporalObjectivePolicy.REJECT;
+        int feasibilityDepth = options.has("z3-check-feasibility") ? (Integer) options.valueOf("z3-check-feasibility") : 0;
+        if (options.has("z3-check-feasibility")) {
+            if (options.has("v") || options.has("all") || options.has("repl") || options.has("moo")
+                    || options.has("z3-k-induction"))
+                throw new IllegalArgumentException(
+                        "--z3-check-feasibility cannot be combined with -v, --all, --repl, --moo, or --z3-k-induction");
+            if (feasibilityDepth < 1)
+                throw new IllegalArgumentException("--z3-check-feasibility depth must be positive");
+        }
         int kInductionDepth = options.has("z3-k-induction") ? (Integer) options.valueOf("z3-k-induction") : 0;
         if (options.has("z3-k-induction") && !options.has("v"))
             throw new IllegalArgumentException("--z3-k-induction requires -v (assertion validation)");
@@ -206,7 +215,10 @@ final class Z3Cli {
         }, file.getName(), limits)) {
             Integer limit = enumerationLimit(backend, options);
             Repl.Io io = new Repl.Io(new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8)), out, System.err);
-            if (options.has("v")) {
+            if (options.has("z3-check-feasibility")) {
+                return backend.checkModelFeasibilityStatus(io, feasibilityDepth,
+                        shown -> display(backend, shown.solution(), options, out, 1));
+            } else if (options.has("v")) {
                 return backend.checkStatus(io, null, shown -> display(backend, shown.solution(), options, out, 1));
             } else if (options.has("all")) {
                 reportDefaultOptimizationTimeout(backend, limits);
@@ -233,7 +245,8 @@ final class Z3Cli {
 
     private static Integer enumerationLimit(Z3Backend backend, OptionSet options) {
         if (options.has("n")) return (Integer) options.valueOf("n");
-        if (options.has("v") || options.has("repl") || options.has("z3-enumerate-all") || !backend.needsEnumerationLimit()) return null;
+        if (options.has("v") || options.has("z3-check-feasibility") || options.has("repl")
+                || options.has("z3-enumerate-all") || !backend.needsEnumerationLimit()) return null;
         System.err.println("Z3 enumeration may be very large or infinite; limiting output to 100 instances. Use -n N to choose a limit"
                 + " or --z3-enumerate-all to explicitly request exhaustive enumeration. Arithmetic domains are unchanged.");
         return 100;
