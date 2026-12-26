@@ -412,6 +412,28 @@ final class KInductionChecker {
         boolean modelVacuous = modelFeasibility.status() == ModelFeasibility.NO_RUN;
         boolean modelTraceEstablished = modelFeasibility.status() == ModelFeasibility.HAS_RUN;
 
+        // If a later assertion or final feasibility check established a certified model witness
+        // after an earlier always-violated-at-init assertion stayed UNCONFIRMED_FAIL, upgrade it
+        // consistently with that witness (`not_possible_empty_iff_asserts_false`).
+        if (modelTraceEstablished && modelFeasibility.witness() != null) {
+            for (int i = 0; i < n; i++) {
+                if (alwaysViolatedDefAtInit[i] && defResults[i] != null
+                        && defResults[i].outcome() == PhaseOutcome.UNCONFIRMED_FAIL) {
+                    defResults[i] = new PhaseResult(PhaseOutcome.CERTIFIED_FAIL, 0,
+                            modelFeasibility.witness(), List.of(),
+                            "certified infinite lasso witness where assertion is undefined at step 0 ("
+                                    + modelFeasibility.detail() + ")");
+                }
+                if (alwaysViolatedTruthAtInit[i] && truthResults[i] != null
+                        && truthResults[i].outcome() == PhaseOutcome.UNCONFIRMED_FAIL) {
+                    truthResults[i] = new PhaseResult(PhaseOutcome.CERTIFIED_FAIL, 0,
+                            modelFeasibility.witness(), List.of(),
+                            "certified infinite lasso counterexample violating property at step 0 ("
+                                    + modelFeasibility.detail() + ")");
+                }
+            }
+        }
+
         // Assemble per-assertion results preserving original order and all already-decided outcomes.
         List<InductionResult> out = new ArrayList<>(n);
         for (int i = 0; i < n; i++) {
@@ -529,8 +551,8 @@ final class KInductionChecker {
     }
 
     private static int computeUpfrontFeasibilityDepth(int feasibilityDepth, int maxSuffixLength) {
-        int bounded = maxSuffixLength > 0 ? Math.min(feasibilityDepth, maxSuffixLength) : feasibilityDepth;
-        return Math.max(1, Math.min(bounded, UPFRONT_FEASIBILITY_DEPTH_CAP));
+        if (maxSuffixLength == 0) return 1;
+        return Math.max(1, Math.min(Math.min(feasibilityDepth, maxSuffixLength), UPFRONT_FEASIBILITY_DEPTH_CAP));
     }
 
     private L2SChecker ensureL2s(RunState state) {
@@ -555,18 +577,31 @@ final class KInductionChecker {
 
     /**
      * Runs only bounded feasibility ({@code NoInitPath} + lasso {@code Base} search up to
-     * {@code state.upfrontDepth}) without invoking {@code Step} or Spacer CHC.
+     * {@code state.upfrontDepth}) without invoking {@code Step} or Spacer CHC. When a global
+     * {@code encodingTimeoutMillis} budget is active, caps this upfront probe to a 20% fractional
+     * sub-budget so Phase 0 cannot starve fast {@code k = 1} safety proofs; any remaining depth
+     * resumes incrementally in {@link #ensureFullFeasibility}.
      */
     private void runBoundedFeasibilityUpfront(RunState state) {
-        if (state.modelExactSafety) {
-            FeasibilityResult res = checkSafetyModelFeasibilityBounded(state, state.upfrontDepth);
-            if (res.status() == ModelFeasibility.HAS_RUN) state.recordHasRun(res);
-            else if (res.status() == ModelFeasibility.NO_RUN) state.recordNoRun(res);
-        } else if (strengtheningEnabled) {
-            L2SChecker l2s = ensureL2s(state);
-            FeasibilityResult res = l2s.checkModelFeasibilityBounded(state.upfrontDepth);
-            if (res.status() == ModelFeasibility.HAS_RUN) state.recordHasRun(res);
-            else if (res.status() == ModelFeasibility.NO_RUN) state.recordNoRun(res);
+        int upfrontCapMs = options.encodingTimeoutMillis() > 0
+                ? Math.max(1, options.encodingTimeoutMillis() / 5) : 0;
+        try {
+            try (var upfrontBudget = upfrontCapMs > 0 ? EncodingBudget.start(upfrontCapMs) : null) {
+                if (state.modelExactSafety) {
+                    FeasibilityResult res = checkSafetyModelFeasibilityBounded(state, state.upfrontDepth);
+                    if (res.status() == ModelFeasibility.HAS_RUN) state.recordHasRun(res);
+                    else if (res.status() == ModelFeasibility.NO_RUN) state.recordNoRun(res);
+                } else if (strengtheningEnabled) {
+                    L2SChecker l2s = ensureL2s(state);
+                    FeasibilityResult res = l2s.checkModelFeasibilityBounded(state.upfrontDepth);
+                    if (res.status() == ModelFeasibility.HAS_RUN) state.recordHasRun(res);
+                    else if (res.status() == ModelFeasibility.NO_RUN) state.recordNoRun(res);
+                }
+            }
+        } catch (Z3Backend.Inconclusive inc) {
+            // Re-throw only if the outer encoding budget itself expired; if only the upfront
+            // sub-budget elapsed, preserve incremental Base progress and proceed to Stage A/B.
+            if (EncodingBudget.isExpired()) throw inc;
         }
     }
 
@@ -728,6 +763,7 @@ final class KInductionChecker {
         int spacerTriggerK = strengtheningEnabled ? Math.min(maxDepth, SAFETY_PRE_SPACER_BASE_CAP) : -1;
         boolean spacerAttempted = false;
         boolean[] allowDeepStep = new boolean[assertions.size()];
+        boolean[] lookaheadRaisedAfterStepCap = new boolean[assertions.size()];
         Arrays.fill(allowDeepStep, !strengtheningEnabled);
 
         for (int k = 0; k <= maxDepth && !pending.isEmpty(); k++) {
@@ -744,6 +780,7 @@ final class KInductionChecker {
                             maxSuffixLength, state, alwaysViolatedAtInit);
                     if (lookahead[idx] > prevLookahead) {
                         allowDeepStep[idx] = true;
+                        if (k > stepCap) lookaheadRaisedAfterStepCap[idx] = true;
                     }
                     if (baseOutcome != null) {
                         outResults[idx] = baseOutcome;
@@ -834,19 +871,22 @@ final class KInductionChecker {
                     }
                 }
 
-                // Only fall back to deep SimplePath Step(stepCap+1 .. k) for assertions outside Spacer's
-                // fragment (e.g. Double/String or non-timeout UNKNOWN) or with dead-end lookahead > 0.
+                // Only fall back to deep SimplePath Step for assertions outside Spacer's fragment
+                // (e.g. Double/String or non-timeout UNKNOWN) or with dead-end lookahead > 0
+                // (since Spacer encodes 1-step forward viability, not multi-step lookahead).
                 List<Integer> fallbackStep = new ArrayList<>();
+                boolean anyLookaheadRaised = false;
                 for (int idx : pending) {
                     SpacerChcChecker.Outcome outcome = lastOutcome[idx];
-                    if (outcome == SpacerChcChecker.Outcome.UNSUPPORTED
-                            || (outcome == SpacerChcChecker.Outcome.REFUTED && lookahead[idx] > 0)) {
+                    if (outcome == SpacerChcChecker.Outcome.UNSUPPORTED || lookahead[idx] > 0) {
                         allowDeepStep[idx] = true;
                         fallbackStep.add(idx);
+                        if (lookaheadRaisedAfterStepCap[idx]) anyLookaheadRaised = true;
                     }
                 }
-                if (stepCap < k && !fallbackStep.isEmpty()) {
-                    for (int stepK = stepCap + 1; stepK <= k && !fallbackStep.isEmpty(); stepK++) {
+                int fallbackStartK = anyLookaheadRaised ? 1 : stepCap + 1;
+                if (fallbackStartK <= k && !fallbackStep.isEmpty()) {
+                    for (int stepK = fallbackStartK; stepK <= k && !fallbackStep.isEmpty(); stepK++) {
                         EncodingBudget.check();
                         if (stepK > state.safetyStepMaxK) state.safetyStepMaxK = stepK;
                         List<Integer> provedFallback = runSimultaneousStep(assertions, fallbackStep, checkDefined,
@@ -917,9 +957,9 @@ final class KInductionChecker {
             monitor.assertInto(solver, true);
 
             // Verify at least one initial path of length baseHorizon exists (NoInitPath),
-            // unless HAS_RUN was already certified (every infinite run yields an initial path
-            // of every length, and deterministic monitors extend every model path).
-            if (!knownHasRun && !checkSat(solver)) {
+            // unless HAS_RUN was already certified or bounded feasibility already verified an
+            // initial path through baseHorizon (deterministic monitors extend every model path).
+            if (!knownHasRun && state.knownInitPathDepth() < baseHorizon && !checkSat(solver)) {
                 return new PhaseResult(PhaseOutcome.VACUOUS_NO_RUN, baseHorizon, null, List.of(),
                         "model has no infinite trace (NoInitPath at horizon " + baseHorizon + ")");
             }
@@ -1096,11 +1136,14 @@ final class KInductionChecker {
                 // Check each candidate in `group` at step k.
                 for (int g = 0; g < group.size(); g++) {
                     int idx = group.get(g);
+                    BoolExpr negHolds = tester.not1(groupMonitors.get(g).holds()[k]);
+                    if (negHolds.isFalse()) continue;
                     solver.push();
                     try {
-                        solver.add(tester.not1(groupMonitors.get(g).holds()[k]));
+                        solver.add(negHolds);
                         if (checkSat(solver)) failed.add(idx);
                     } catch (Z3Backend.Inconclusive inc) {
+                        if (EncodingBudget.isExpired()) throw inc;
                         inconclusiveDetail[idx] = inc.getMessage();
                         failed.add(idx);
                     } finally {

@@ -158,15 +158,25 @@ public class Z3KInductionSchedulingTest {
                 [ initially (sometime (x = 8 && y = 8)) ]
                 assert [ 1 = 0 ]
                 """;
+        // 1. Even when emptiness Spacer hits its resource limit or timeout, `assert [ 1 = 0 ]` must NOT
+        //    trigger a second redundant Spacer emptiness query or re-enter per-assertion l2s.
+        Z3Options rlimitOpts = new Z3Options(Map.of(), null, null, 15000, 15000, 10000, true, false, 256, 2);
+        Fixture rlimitFix = compile(emptyFair, rlimitOpts);
+        KInductionChecker rlimitChecker = newChecker(rlimitFix, null, null);
+        InductionResult rlimitRes = rlimitChecker.checkAssertions(rlimitFix.lowered().assertions(), 3, 4).getFirst();
+        assertFalse(rlimitRes.toString(), rlimitRes.traceEstablished());
+        assertEquals("Exactly one emptiness Spacer call must run for assert [ 1 = 0 ]: " + rlimitChecker.lastStats(),
+                1, rlimitChecker.lastStats().l2sSpacerCalls());
+        assertEquals("alwaysViolatedAtInit assertion must not re-enter per-assertion l2s after full feasibility",
+                0, rlimitChecker.lastStats().l2sAssertionChecks());
+
         Z3Options tightOpts = new Z3Options(Map.of(), null, null, 1, 0, 10000, true, false, 256, 2);
         Fixture tightFix = compile(emptyFair, tightOpts);
         KInductionChecker tightChecker = newChecker(tightFix, null, null);
         InductionResult tightRes = tightChecker.checkAssertions(tightFix.lowered().assertions(), 3, 4).getFirst();
         assertFalse(tightRes.toString(), tightRes.traceEstablished());
-        assertTrue("At most one emptiness Spacer call must run for assert [ 1 = 0 ]: " + tightChecker.lastStats(),
+        assertTrue("At most one emptiness Spacer call must run under 1ms timeout: " + tightChecker.lastStats(),
                 tightChecker.lastStats().l2sSpacerCalls() <= 1);
-        assertEquals("alwaysViolatedAtInit assertion must not re-enter per-assertion l2s after full feasibility",
-                0, tightChecker.lastStats().l2sAssertionChecks());
 
         // 2. Direct L2SChecker.check(assert [ 1 = 0 ]) on an empty model returns VACUOUS_NO_RUN (not PROVED)
         //    and caches emptiness so a subsequent checkModelFeasibility does not call Spacer again.
@@ -179,18 +189,24 @@ public class Z3KInductionSchedulingTest {
         assertEquals("Emptiness must be solved once across assert [ 1 = 0 ] and checkModelFeasibility",
                 1, directEmpty.spacerCalls());
 
-        // 3. Direct L2SChecker.check(assert [ 1 = 0 ]) on a satisfiable fair model certifies a counterexample
-        //    with zero Spacer calls.
+        // 3. Direct L2SChecker.check on `assert [ 1 = 0 ]` and `assert [ 1 / 0 = 1 ]` on a satisfiable
+        //    fair model certifies with zero Spacer calls and distinct counterexample vs undefinedness labels.
         String satFair = """
                 a ?
                 [ G (F some a) ]
                 assert [ 1 = 0 ]
+                assert [ 1 / 0 = 1 ]
                 """;
         Fixture satFix = compile(satFair);
         L2SChecker directSat = newL2s(satFix, null, null);
-        L2SChecker.Result satLr = directSat.check(satFix.lowered().assertions().getFirst(), false, 5);
+        L2SChecker.Result satLr = directSat.check(satFix.lowered().assertions().get(0), false, 5);
         assertEquals(satLr.toString(), L2SChecker.Outcome.CERTIFIED_FAIL, satLr.outcome());
         assertNotNull(satLr.certifiedTrace());
+        assertTrue(satLr.detail(), satLr.detail().contains("counterexample"));
+        L2SChecker.Result satDefLr = directSat.check(satFix.lowered().assertions().get(1), true, 5);
+        assertEquals(satDefLr.toString(), L2SChecker.Outcome.CERTIFIED_FAIL, satDefLr.outcome());
+        assertNotNull(satDefLr.certifiedTrace());
+        assertTrue(satDefLr.detail(), satDefLr.detail().contains("undefined"));
         assertEquals(0, directSat.spacerCalls());
 
         // 4. Soundness control: nested `assert [ 1 = 0 ]` under an OPTIONAL clafer `A ?` is NOT model
@@ -254,6 +270,106 @@ public class Z3KInductionSchedulingTest {
         InductionResult nlRes = nlChecker.checkAssertions(nlFix.lowered().assertions(), 6, 6).getFirst();
         assertEquals(nlRes.toString(), InductionStatus.PROVED, nlRes.status());
         assertTrue(nlRes.toString(), nlRes.traceEstablished());
+        assertEquals("Nonlinear l2s assertion must invoke Spacer once before falling back",
+                1, nlChecker.lastStats().l2sSpacerCalls());
+        assertTrue("Nonlinear Spacer UNSUPPORTED must fall back to deeper l2s Step(k), got "
+                + nlChecker.lastStats().l2sStepCalls(),
+                nlChecker.lastStats().l2sStepCalls() > L2SChecker.PRE_SPACER_STEP_CAP);
+    }
+
+    @Test public void spacerTimeoutAndRlimitClassifyAsTimeoutWithoutDeepStepFallback() {
+        // Z3 Fixedpoint.query throws Z3Exception ("canceled" / "max. resource limit exceeded") on
+        // timeout and rlimit; SpacerChcChecker must classify both as TIMEOUT (never UNSUPPORTED)
+        // so neither KInductionChecker nor L2SChecker falls back to deep quadratic Step(k).
+        String modeSwitch = """
+                x -> integer
+                y -> integer
+                mode -> integer
+                [ initially x = 0 && y = 0 && mode = 0 ]
+                [ let ox = x.dref in let oy = y.dref in let om = mode.dref in
+                    (if om = 0
+                     then (X (x = ox + 1 && y = oy + 2 && mode = 0) || X (x = ox && y = oy && mode = 1))
+                     else X (x = ox - 1 && y = oy - 2 && mode = 1)) ]
+                assert [ mode = 1 => y >= 2 * x ]
+                """;
+        Z3Options tinyTimeout = new Z3Options(Map.of(), null, null, 1, 0, 10000, true, false, 256, 2);
+        Fixture toFix = compile(modeSwitch, tinyTimeout);
+        SpacerChcChecker toSpacer = new SpacerChcChecker(toFix.input(), toFix.lowered(), toFix.lowering(),
+                tinyTimeout, null, null);
+        assertEquals("Spacer 1ms timeout must classify as TIMEOUT, not UNSUPPORTED",
+                SpacerChcChecker.Outcome.TIMEOUT,
+                toSpacer.tryProveStatus(toFix.lowered().assertions().getFirst(), false, List.of(), List.of(), List.of()));
+
+        Z3Options tinyRlimit = new Z3Options(Map.of(), null, null, 15000, 100, 10000, true, false, 256, 2);
+        Fixture rlFix = compile(modeSwitch, tinyRlimit);
+        SpacerChcChecker rlSpacer = new SpacerChcChecker(rlFix.input(), rlFix.lowered(), rlFix.lowering(),
+                tinyRlimit, null, null);
+        assertEquals("Spacer rlimit exhaustion must classify as TIMEOUT, not UNSUPPORTED",
+                SpacerChcChecker.Outcome.TIMEOUT,
+                rlSpacer.tryProveStatus(rlFix.lowered().assertions().getFirst(), false, List.of(), List.of(), List.of()));
+
+        // Safety KInductionChecker must NOT fall back to Step(5..10) when Spacer hits rlimit.
+        Z3Options safetyRlimit = new Z3Options(Map.of(), null, null, 15000, 10000, 10000, true, false, 256, 2);
+        Fixture srFix = compile(modeSwitch, safetyRlimit);
+        KInductionChecker srChecker = newChecker(srFix, null, null);
+        srChecker.checkAssertions(srFix.lowered().assertions(), 10, 4);
+        assertTrue("Safety Step(k) must stay <= SAFETY_PRE_SPACER_STEP_CAP when Spacer times out/hits rlimit, got "
+                + srChecker.lastStats().safetyStepMaxK(),
+                srChecker.lastStats().safetyStepMaxK() <= KInductionChecker.SAFETY_PRE_SPACER_STEP_CAP);
+
+        // L2SChecker must NOT fall back to Step(3..6) when emptiness Spacer hits rlimit.
+        String emptyFair = """
+                x -> integer
+                y -> integer
+                [ x >= 0 && x <= 8 ]
+                [ y >= 0 && y <= 8 ]
+                [ initially x = 0 ]
+                [ initially y = 0 ]
+                [ let old = x.dref in X (x = old || (x = old + 1 && old < 7)) ]
+                [ let old = y.dref in X (y = old || y = old + 1) ]
+                [ initially (sometime (x = 8 && y = 8)) ]
+                assert [ 1 = 0 ]
+                """;
+        Z3Options l2sRlimit = new Z3Options(Map.of(), null, null, 15000, 15000, 10000, true, false, 256, 2);
+        Fixture l2sFix = compile(emptyFair, l2sRlimit);
+        L2SChecker l2s = newL2s(l2sFix, null, null);
+        l2s.checkModelFeasibility(6);
+        assertTrue("l2s Step(k) must stay <= PRE_SPACER_STEP_CAP when Spacer hits rlimit, got "
+                + l2s.stepCalls(),
+                l2s.stepCalls() <= L2SChecker.PRE_SPACER_STEP_CAP);
+    }
+
+    @Test public void upfrontFeasibilitySubBudgetNeverStarvesFastK1SafetyProofs() {
+        // Heavy infinite-state non-lasso model under a tight encoding timeout: Phase 0 upfront
+        // feasibility uses a capped fractional sub-budget so it stops early and Stage A/B still
+        // prove the fast k = 1 safety assertion (`x >= 0`) with traceEstablished = false.
+        String heavyInf = """
+                x -> integer
+                [ initially x = 0 ]
+                [ let ox = x.dref in X (x = ox + 1) ]
+                a0 -> integer ?
+                a1 -> integer ?
+                a2 -> integer ?
+                a3 -> integer ?
+                a4 -> integer ?
+                a5 -> integer ?
+                a6 -> integer ?
+                a7 -> integer ?
+                a8 -> integer ?
+                a9 -> integer ?
+                a10 -> integer ?
+                a11 -> integer ?
+                assert [ x >= 0 ]
+                """;
+        Z3Options tightEncoding = new Z3Options(Map.of(), null, null, 15000, 0, 10000, true, false, 256, 2)
+                .withEncodingTimeoutMillis(250);
+        Fixture f = compile(heavyInf, tightEncoding);
+        KInductionChecker checker = newChecker(f, null, null);
+        InductionResult r = checker.checkAssertions(f.lowered().assertions(), 1, 20).getFirst();
+        assertEquals("Phase 0 upfront feasibility must not starve k=1 safety proof: " + r,
+                InductionStatus.PROVED, r.status());
+        assertEquals(1, r.depth());
+        assertFalse(r.toString(), r.traceEstablished());
     }
 
     @Test public void safetyStepIsCappedBeforeSpacerWhilePreservingBmcAndUnsupportedFallback() {

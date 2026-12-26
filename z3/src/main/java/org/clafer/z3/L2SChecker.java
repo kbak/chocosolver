@@ -63,6 +63,8 @@ final class L2SChecker {
     private FeasibilityResult cachedModelFeasibility;
     private int checkedModelBaseDepth = -1;
     private boolean checkedModelEmptinessProof;
+    private SpacerChcChecker.Outcome cachedModelSpacerOutcome;
+    private int checkedModelStepDepth;
     private int baseCalls;
     private int stepCalls;
     private int spacerCalls;
@@ -480,6 +482,28 @@ final class L2SChecker {
             return bounded;
         }
         if (checkedModelEmptinessProof) {
+            // If a prior Spacer call on a smaller maxDepth returned UNSUPPORTED (never on timeout
+            // or refutation) and a larger maxDepth just extended Base, resume fallback Step(k)
+            // over the newly verified Base horizon without re-invoking Spacer.
+            int maxValidStep = Math.min(maxDepth, checkedModelBaseDepth);
+            if (cachedModelSpacerOutcome == SpacerChcChecker.Outcome.UNSUPPORTED
+                    && checkedModelStepDepth < maxValidStep) {
+                try {
+                    Result fallback = tryStepRange(null, false, checkedModelStepDepth + 1, maxValidStep);
+                    checkedModelStepDepth = maxValidStep;
+                    if (fallback != null && fallback.outcome() == Outcome.PROVED) {
+                        cachedModelFeasibility = FeasibilityResult.noRun(fallback.depth(),
+                                "model has no fair infinite trace (proved by finite-state l2s)");
+                        return cachedModelFeasibility;
+                    }
+                } catch (UnsupportedModel u) {
+                    return FeasibilityResult.unknown(maxDepth,
+                            "unsupported construct for l2s verification: " + u.getMessage());
+                } catch (Z3Backend.Inconclusive inc) {
+                    if (EncodingBudget.isExpired()) throw inc;
+                    return FeasibilityResult.unknown(maxDepth, inc.getMessage());
+                }
+            }
             return cachedModelFeasibility != null ? cachedModelFeasibility : bounded;
         }
 
@@ -491,8 +515,13 @@ final class L2SChecker {
             return cachedModelFeasibility;
         }
 
-        Result proof = proveAfterBase(null, false, maxDepth, checkedModelBaseDepth);
+        SpacerChcChecker.Outcome[] spacerOutcomeOut = new SpacerChcChecker.Outcome[1];
+        int[] maxStepCheckedOut = new int[1];
+        Result proof = proveAfterBase(null, false, maxDepth, checkedModelBaseDepth,
+                spacerOutcomeOut, maxStepCheckedOut);
         checkedModelEmptinessProof = true;
+        cachedModelSpacerOutcome = spacerOutcomeOut[0];
+        checkedModelStepDepth = Math.max(checkedModelStepDepth, maxStepCheckedOut[0]);
         cachedModelFeasibility = switch (proof.outcome()) {
             case PROVED -> FeasibilityResult.noRun(proof.depth(),
                     "model has no fair infinite trace (proved by finite-state l2s)");
@@ -517,8 +546,10 @@ final class L2SChecker {
             checkedModelEmptinessProof = true;
             return false;
         }
-        boolean proved = tryProveBySpacerStatus(null, false) == SpacerChcChecker.Outcome.PROVED;
+        SpacerChcChecker.Outcome outcome = tryProveBySpacerStatus(null, false);
         checkedModelEmptinessProof = true;
+        cachedModelSpacerOutcome = outcome;
+        boolean proved = outcome == SpacerChcChecker.Outcome.PROVED;
         if (proved) {
             cachedModelFeasibility = FeasibilityResult.noRun(Math.max(0, checkedModelBaseDepth),
                     "model has no infinite trace (proved by finite-state l2s)");
@@ -550,10 +581,13 @@ final class L2SChecker {
         try {
             if (isTriviallyEmptinessEquivalent(assertion, checkDefined)) {
                 FeasibilityResult feas = checkModelFeasibility(maxDepth);
+                String label = checkDefined
+                        ? "certified fair infinite lasso witness where assertion is undefined at step 0"
+                        : "certified fair infinite lasso counterexample";
                 return switch (feas.status()) {
                     case NO_RUN -> new Result(Outcome.VACUOUS_NO_RUN, feas.depth(), null, feas.detail());
                     case HAS_RUN -> new Result(Outcome.CERTIFIED_FAIL, 0, feas.witness(),
-                            "certified fair infinite lasso counterexample (" + feas.detail() + ")");
+                            label + " (" + feas.detail() + ")");
                     case UNKNOWN -> new Result(Outcome.INCONCLUSIVE, feas.depth(), null, feas.detail());
                 };
             }
@@ -668,7 +702,7 @@ final class L2SChecker {
                         "no fair lasso counterexample found within depth " + maxDepth
                                 + "; l2s liveness proof requires a provably finite-state model");
             }
-            return proveAfterBase(assertion, checkDefined, maxDepth, passedBaseDepth);
+            return proveAfterBase(assertion, checkDefined, maxDepth, passedBaseDepth, null, null);
         } catch (UnsupportedModel u) {
             return new Result(Outcome.INCONCLUSIVE, 0, null,
                     "unsupported construct for l2s verification: " + u.getMessage());
@@ -686,20 +720,30 @@ final class L2SChecker {
      * nonlinear division outside Spacer's fragment, never on timeout or refutation) does it fall
      * back to deeper {@code Step(k)} up to {@code min(maxDepth, passedBaseDepth)}.
      */
-    private Result proveAfterBase(Ir.Assertion assertion, boolean checkDefined, int maxDepth, int passedBaseDepth) {
+    private Result proveAfterBase(Ir.Assertion assertion, boolean checkDefined, int maxDepth,
+            int passedBaseDepth, SpacerChcChecker.Outcome[] spacerOutcomeOut, int[] maxStepCheckedOut) {
         try {
             int maxValidStep = Math.min(maxDepth, passedBaseDepth);
             int stepLimit = Math.min(maxValidStep, PRE_SPACER_STEP_CAP);
-            Result provedStep = tryStepRange(assertion, checkDefined, 1, stepLimit);
-            if (provedStep != null) return provedStep;
+            try {
+                Result provedStep = tryStepRange(assertion, checkDefined, 1, stepLimit);
+                if (maxStepCheckedOut != null && stepLimit > 0) maxStepCheckedOut[0] = stepLimit;
+                if (provedStep != null) return provedStep;
+            } catch (Z3Backend.Inconclusive inc) {
+                // If pre-Spacer Step(k) hits a per-check timeout/rlimit (not EncodingBudget),
+                // still escalate to Spacer CHC which is independent of Step(k).
+                if (EncodingBudget.isExpired()) throw inc;
+            }
 
             SpacerChcChecker.Outcome spacerOutcome = tryProveBySpacerStatus(assertion, checkDefined);
+            if (spacerOutcomeOut != null) spacerOutcomeOut[0] = spacerOutcome;
             if (spacerOutcome == SpacerChcChecker.Outcome.PROVED) {
                 return new Result(Outcome.PROVED, maxDepth, null,
                         "proved by finite-state l2s Z3 Spacer CHC (IC3/PDR)");
             }
             if (spacerOutcome == SpacerChcChecker.Outcome.UNSUPPORTED && stepLimit < maxValidStep) {
                 Result fallbackStep = tryStepRange(assertion, checkDefined, stepLimit + 1, maxValidStep);
+                if (maxStepCheckedOut != null) maxStepCheckedOut[0] = maxValidStep;
                 if (fallbackStep != null) return fallbackStep;
             }
             return new Result(Outcome.INCONCLUSIVE, maxDepth, null,

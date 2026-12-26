@@ -269,9 +269,10 @@ final class SpacerChcChecker {
         Params params = ctx.mkParams();
         params.add("engine", "spacer");
         params.add("spacer.global", true);
-        int timeout = TemporalTester.effectiveTimeoutMillis(options, TemporalTester.DEFAULT_SPACER_TIMEOUT_MS, 0);
+        int unclamped = options.timeoutMillis() > 0 ? options.timeoutMillis() : TemporalTester.DEFAULT_SPACER_TIMEOUT_MS;
         long remaining = EncodingBudget.remainingMillis();
-        if (remaining >= 0L) timeout = (int) Math.min(timeout, Math.max(1L, remaining));
+        boolean clampedByBudget = remaining >= 0L && remaining < unclamped;
+        int timeout = clampedByBudget ? (int) Math.max(1L, remaining) : unclamped;
         params.add("timeout", timeout);
         if (options.resourceLimit() > 0) params.add("rlimit", options.resourceLimit());
         fp.setParameters(params);
@@ -298,21 +299,29 @@ final class SpacerChcChecker {
             EncodingBudget.check();
             String reason = fp.getReasonUnknown();
             if (isBudgetStopReason(reason, timeout, options.resourceLimit())) {
+                if (clampedByBudget) throw new Z3Backend.Inconclusive("encoding timeout reached during Spacer CHC search");
                 return Outcome.TIMEOUT;
             }
             return Outcome.UNSUPPORTED;
         } catch (Z3Exception e) {
             EncodingBudget.check();
+            if (isBudgetStopReason(e.getMessage(), timeout, options.resourceLimit())) {
+                if (clampedByBudget) throw new Z3Backend.Inconclusive("encoding timeout reached during Spacer CHC search");
+                return Outcome.TIMEOUT;
+            }
             return Outcome.UNSUPPORTED;
         }
     }
 
     private static boolean isBudgetStopReason(String reason, int timeout, int rlimit) {
         if (SolverSession.isTimeoutReason(reason, timeout, rlimit)) return true;
-        if (reason == null || rlimit <= 0) return false;
+        if (reason == null) return false;
         String lower = reason.toLowerCase(java.util.Locale.ROOT);
-        return lower.contains("rlimit") || lower.contains("resource")
-                || lower.contains("canceled") || lower.contains("cancelled");
+        if (lower.contains("timeout") || lower.contains("canceled") || lower.contains("cancelled")
+                || lower.contains("interrupted") || lower.contains("memory")) {
+            return true;
+        }
+        return rlimit > 0 && (lower.contains("rlimit") || lower.contains("resource"));
     }
 
     private static boolean slotsEligibleForSpacer(SlotAllocator f0) {

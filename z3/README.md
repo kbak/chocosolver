@@ -339,7 +339,8 @@ The verifier follows the soundness contract formalized in
     `spacer.global=true`) over the same 1-step temporal-tester transition system,
     synthesizing linear invariants (such as `y >= 2 * x` across mode switches);
     only Spacer-ineligible constructs (such as `double`/`string` or nonlinear
-    theories) fall back to deeper `Step(k)`.
+    theories) and assertions with multi-step dead-end lookahead fall back to
+    deeper `Step(k)`.
 - **Full LTL & liveness-to-safety (`l2s`):**
   - Every future fixpoint temporal tester (`G`, `W`, `F`, `U`, plus strict
     `Defined` latches) emits its T2 parent-lifetime Büchi fairness signal.
