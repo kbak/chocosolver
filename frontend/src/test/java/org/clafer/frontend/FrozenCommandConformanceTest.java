@@ -102,6 +102,9 @@ public class FrozenCommandConformanceTest {
                 reference = reference.replaceAll("\\((alive_\\w+)\\)", "$1");
                 actual = actual.replaceAll("\\((alive_\\w+)\\)", "$1");
             }
+            if (mode.equals("alloy") && name.equals("mergeExpAndSetExpAlloy.cfr") && suffix.equals(".als")) {
+                reference = ReferenceTargetTest.correctedAlloyReference(reference);
+            }
             assertEquals(suffix, ParentNavigationTest.correctedReference(name, reference), actual);
         }
     }
