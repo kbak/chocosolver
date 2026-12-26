@@ -1933,7 +1933,9 @@ public class AstCompiler {
             if (set instanceof IrIntExpr) {
                 return set;
             }
-            return max((IrSetExpr) set, 0);
+            IrSetExpr values = (IrSetExpr) set;
+            // Selection preserves emptiness; only arithmetic coerces it to zero.
+            return ternary(greaterThan(card(values), Zero), singleton(max(values, 0)), EmptySet);
         }
 
         private IrExpr visit(AstMin ast) {
@@ -1941,7 +1943,9 @@ public class AstCompiler {
             if (set instanceof IrIntExpr) {
                 return set;
             }
-            return min((IrSetExpr) set, 0);
+            IrSetExpr values = (IrSetExpr) set;
+            // Selection preserves emptiness; only arithmetic coerces it to zero.
+            return ternary(greaterThan(card(values), Zero), singleton(min(values, 0)), EmptySet);
         }
 
         private IrExpr visit(AstNot ast) {
@@ -2442,11 +2446,6 @@ public class AstCompiler {
                 return AstMembership.Op.In.equals(ast.op())
                         ? member((IrIntExpr) member, (IrSetExpr) set)
                         : notMember((IrIntExpr) member, (IrSetExpr) set);
-            }
-            if (member instanceof IrSetExpr && set instanceof IrIntExpr) {
-                return AstMembership.Op.In.equals(ast.op())
-                        ? equal((IrSetExpr) member, singleton((IrIntExpr) set))
-                        : notEqual((IrSetExpr) member, singleton((IrIntExpr) set));
             }
             return AstMembership.Op.In.equals(ast.op())
                     ? subsetEq(asSet(member), asSet(set))

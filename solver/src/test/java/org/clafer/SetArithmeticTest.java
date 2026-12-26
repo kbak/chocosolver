@@ -548,7 +548,7 @@ public class SetArithmeticTest {
      *     C -> A *
      * D : A
      * E : B
-     *     [this.c = F]
+     *     [this.C.ref in F]
      *     F : A
      * </pre>
      */
@@ -565,7 +565,8 @@ public class SetArithmeticTest {
         e.addConstraint(in(joinRef(join($this(), c)), global(f)));
 
         ClaferSolver solver = ClaferCompiler.compile(model, Scope.defaultScope(2));
-        assertEquals(1, solver.allInstances().length);
+        // Both no C and C referring to F are subsets of the singleton F.
+        assertEquals(2, solver.allInstances().length);
     }
 
     /**
