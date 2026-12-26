@@ -264,7 +264,7 @@ final class AlloyLet {
                 case "ifthenelse" -> unionBound(bound(a.get(1), env), bound(a.get(2), env));
                 case "." -> {
                     PExp right = a.get(1);
-                    if (right.exp() instanceof IClaferId n && Set.of("dref", "parent").contains(n.sident())) yield bound(a.get(0), env);
+                    if (navigationRelation(right)) yield bound(a.get(0), env);
                     yield bound(right, env);
                 }
                 default -> 1;
@@ -272,6 +272,14 @@ final class AlloyLet {
         }
         return 1;
     }
+
+    /** Each source has at most one current reference/parent, including union-typed navigation. */
+    private static boolean navigationRelation(PExp p) {
+        if (p.exp() instanceof IClaferId n) return Set.of("dref", "parent").contains(n.sident());
+        return p.exp() instanceof IFunExp f && f.op().equals("++")
+                && f.exps().stream().allMatch(AlloyLet::navigationRelation);
+    }
+
     private long extentBound(String uid) {
         IClafer c = clafers.get(uid);
         if (c == null || !c.isAbstract) return scopes.getOrDefault(uid, 1L);
