@@ -211,13 +211,19 @@ final class Z3Cli {
         try (var backend = new Z3Backend(() -> {
             ToIr.Result input = read(file, options, files(file, options), chocoRange, overrides);
             Frontend.reportWarnings(input, System.err);
+            if (options.has("z3-check-feasibility") && !input.model().objectives().isEmpty()) {
+                // Model feasibility ignores objectives, so temporal objectives need not require a policy.
+                Ir.Model m = input.model();
+                input = new ToIr.Result(new Ir.Model(m.span(), m.options(), m.elements(), List.of(), m.assertions()),
+                        input.diagnostics(), input.errors(), input.scopes(), input.files(), input.names(), input.warnings());
+            }
             return input;
         }, file.getName(), limits)) {
             Integer limit = enumerationLimit(backend, options);
             Repl.Io io = new Repl.Io(new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8)), out, System.err);
             if (options.has("z3-check-feasibility")) {
                 return backend.checkModelFeasibilityStatus(io, feasibilityDepth,
-                        shown -> display(backend, shown.solution(), options, out, 1));
+                        options.has("noprint") ? null : shown -> display(backend, shown.solution(), options, out, 1));
             } else if (options.has("v")) {
                 return backend.checkStatus(io, null, shown -> display(backend, shown.solution(), options, out, 1));
             } else if (options.has("all")) {

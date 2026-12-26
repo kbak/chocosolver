@@ -122,7 +122,7 @@ final class KInductionChecker {
     FeasibilityResult checkModelFeasibility(int maxDepth) {
         if (maxDepth < 1) throw new IllegalArgumentException("maxDepth must be at least 1");
         try (var budget = EncodingBudget.start(options.encodingTimeoutMillis())) {
-            return checkSafetyModelFeasibility(maxDepth, null);
+            return checkSafetyModelFeasibility(maxDepth, null, true);
         }
     }
 
@@ -267,7 +267,7 @@ final class KInductionChecker {
                 } else {
                     int feasibilityDepth = Math.max(maxDepth, maxSuffixLength);
                     if (modelExactSafety) {
-                        modelFeasibility = checkSafetyModelFeasibility(feasibilityDepth, l2s);
+                        modelFeasibility = checkSafetyModelFeasibility(feasibilityDepth, l2s, false);
                     } else if (strengtheningEnabled) {
                         if (l2s == null) l2s = new L2SChecker(source, core, lowering, options, low, high, naming);
                         modelFeasibility = l2s.checkModelFeasibility(feasibilityDepth);
@@ -412,18 +412,29 @@ final class KInductionChecker {
      * ({@code exactSafetyModel == false}) delegate to {@link L2SChecker#checkModelFeasibility}.
      * Any timeout or unsupported construct yields {@link FeasibilityStatus#UNKNOWN}.
      */
-    private FeasibilityResult checkSafetyModelFeasibility(int maxDepth, L2SChecker existingL2s) {
+    private FeasibilityResult checkSafetyModelFeasibility(int maxDepth, L2SChecker existingL2s, boolean decodeWitness) {
         int currentDepth = 0;
         try {
             EncodingBudget.check();
+            boolean exactAt0;
             try (Context ctx = new Context()) {
                 TemporalTester t0 = buildTester(ctx, 0, true);
+                exactAt0 = t0.exactSafetyModel;
                 Solver s0 = newSolver(ctx);
                 t0.assertModel(s0);
                 if (!checkSat(s0)) {
                     return FeasibilityResult.noRun(0,
                             "model has no infinite trace (NoInitPath at horizon 0)");
                 }
+            }
+            if (!exactAt0) {
+                if (!strengtheningEnabled) {
+                    return FeasibilityResult.unknown(0,
+                            "model contains liveness/fairness constraints");
+                }
+                L2SChecker l2s = existingL2s != null ? existingL2s
+                        : new L2SChecker(source, core, lowering, options, low, high, naming);
+                return l2s.checkModelFeasibility(maxDepth, true);
             }
 
             for (int k = 1; k <= maxDepth; k++) {
@@ -438,7 +449,7 @@ final class KInductionChecker {
                         }
                         L2SChecker l2s = existingL2s != null ? existingL2s
                                 : new L2SChecker(source, core, lowering, options, low, high, naming);
-                        return l2s.checkModelFeasibility(maxDepth);
+                        return l2s.checkModelFeasibility(maxDepth, true);
                     }
                     Solver solver = newSolver(ctx);
                     tester.assertModelUpTo(solver, k - 1);
@@ -453,34 +464,42 @@ final class KInductionChecker {
                     if (hasPossibleLoop) {
                         solver.push();
                         try {
-                            List<BoolExpr> loopChoices = new ArrayList<>(k);
-                            BoolExpr[] loopVars = new BoolExpr[k];
-                            for (int loop = 0; loop < k; loop++) {
-                                BoolExpr backEdge = backEdges.get(loop);
-                                if (!backEdge.isFalse()) {
-                                    loopVars[loop] = ctx.mkBoolConst("feasLoop!" + loop);
-                                    solver.add(ctx.mkImplies(loopVars[loop], backEdge));
-                                    loopChoices.add(loopVars[loop]);
+                            if (!decodeWitness) {
+                                solver.add(tester.any(backEdges));
+                                if (checkSat(solver)) {
+                                    return FeasibilityResult.hasRun(k - 1, null,
+                                            "certified infinite model lasso (cycle closed at step " + k + ")");
                                 }
-                            }
-                            solver.add(tester.any(loopChoices));
-                            if (checkSat(solver)) {
-                                Model model = solver.getModel();
-                                int chosenLoop = -1;
+                            } else {
+                                List<BoolExpr> loopChoices = new ArrayList<>(k);
+                                BoolExpr[] loopVars = new BoolExpr[k];
                                 for (int loop = 0; loop < k; loop++) {
-                                    if (loopVars[loop] != null && model.eval(loopVars[loop], true).isTrue()) {
-                                        chosenLoop = loop;
-                                        break;
+                                    BoolExpr backEdge = backEdges.get(loop);
+                                    if (!backEdge.isFalse()) {
+                                        loopVars[loop] = ctx.mkBoolConst("feasLoop!" + loop);
+                                        solver.add(ctx.mkImplies(loopVars[loop], backEdge));
+                                        loopChoices.add(loopVars[loop]);
                                     }
                                 }
-                                if (chosenLoop < 0) {
-                                    throw new IllegalStateException("Certified lasso model did not select a loop target");
+                                solver.add(tester.any(loopChoices));
+                                if (checkSat(solver)) {
+                                    Model model = solver.getModel();
+                                    int chosenLoop = -1;
+                                    for (int loop = 0; loop < k; loop++) {
+                                        if (loopVars[loop] != null && model.eval(loopVars[loop], true).isTrue()) {
+                                            chosenLoop = loop;
+                                            break;
+                                        }
+                                    }
+                                    if (chosenLoop < 0) {
+                                        throw new IllegalStateException("Certified lasso model did not select a loop target");
+                                    }
+                                    List<ClaferModel> rawStates = tester.decodePrefix(model, k - 1);
+                                    Solution.Trace witness = new Solution.Trace(Sugarer.sugarStates(naming, rawStates), chosenLoop);
+                                    return FeasibilityResult.hasRun(k - 1, witness,
+                                            "certified infinite model lasso (cycle closed at step " + k
+                                                    + ", loop=" + chosenLoop + ")");
                                 }
-                                List<ClaferModel> rawStates = tester.decodePrefix(model, k - 1);
-                                Solution.Trace witness = new Solution.Trace(Sugarer.sugarStates(naming, rawStates), chosenLoop);
-                                return FeasibilityResult.hasRun(k - 1, witness,
-                                        "certified infinite model lasso (cycle closed at step " + k
-                                                + ", loop=" + chosenLoop + ")");
                             }
                         } finally {
                             solver.pop();

@@ -92,8 +92,6 @@ public final class Z3Backend implements Backend, AutoCloseable {
         int length = options.traceLength() > 0 ? options.traceLength() : next.model().options().traceLength().orElse(10);
         if (isDynamic && !next.model().objectives().isEmpty() && options.temporalObjectives() == Z3Options.TemporalObjectivePolicy.REJECT)
             throw new UnsupportedModel(next.model().objectives().getFirst().span(), "temporal objectives without an explicit time policy");
-        if (isDynamic && length > 1000)
-            throw new UnsupportedModel(next.model().span(), "trace lengths above 1000");
         if (isDynamic) {
             Ir.Model m = next.model();
             next = new ToIr.Result(new Ir.Model(m.span(), new Ir.Options(m.options().core(), OptionalInt.of(length)),
@@ -480,12 +478,24 @@ public final class Z3Backend implements Backend, AutoCloseable {
     }
     @Override public Shown fork(Repl.Io io, int state) {
         if (!isDynamic()) { io.out().println("fork requires a temporal model."); return null; }
+        if (temporal == null || !temporal.hasLast()) {
+            io.out().println("No current bounded trace to fork; type 'n' first.");
+            return null;
+        }
+        if (state < 0 || state >= traceLength) {
+            io.out().println("Fork state must be between 0 and " + (traceLength - 1) + ".");
+            return null;
+        }
         Solution.Trace trace = forkTrace(state);
         if (trace == null) io.out().println("No trace differs at the requested state with that prefix.");
         return trace == null ? null : new Shown(trace, null);
     }
     @Override public Shown nextConfiguration(Repl.Io io) {
         if (!isDynamic()) { io.out().println("config requires a temporal model."); return null; }
+        if (temporal == null || !temporal.hasLast()) {
+            io.out().println("No current bounded trace for config; type 'n' first.");
+            return null;
+        }
         Solution.Trace trace = nextConfigurationTrace();
         if (trace == null) io.out().println("No other configuration within the scopes.");
         return trace == null ? null : new Shown(trace, null);
@@ -530,7 +540,7 @@ public final class Z3Backend implements Backend, AutoCloseable {
         FeasibilityResult result = checkModelFeasibility(maxDepth);
         io.out().println(switch (result.status()) {
             case HAS_RUN -> "HAS_RUN: Model has a certified infinite trace within the scopes (" + result.detail() + ").";
-            case NO_RUN -> "NO_RUN: Model has no infinite traces within the scopes (" + result.detail() + ").";
+            case NO_RUN -> formatNoRun(result.detail());
             case UNKNOWN -> "UNKNOWN: Model feasibility is inconclusive (" + result.detail() + ").";
         });
         if (result.witness() != null && display != null) {
@@ -541,6 +551,20 @@ public final class Z3Backend implements Backend, AutoCloseable {
             case NO_RUN -> 2;
             case UNKNOWN -> 3;
         };
+    }
+
+    private static String formatNoRun(String detail) {
+        String infPrefix = "model has no infinite trace (";
+        String fairPrefix = "model has no fair infinite trace (";
+        if (detail != null && detail.startsWith(infPrefix) && detail.endsWith(")")) {
+            return "NO_RUN: Model has no infinite trace within the scopes ("
+                    + detail.substring(infPrefix.length(), detail.length() - 1) + ").";
+        }
+        if (detail != null && detail.startsWith(fairPrefix) && detail.endsWith(")")) {
+            return "NO_RUN: Model has no fair infinite trace within the scopes ("
+                    + detail.substring(fairPrefix.length(), detail.length() - 1) + ").";
+        }
+        return "NO_RUN: Model has no infinite trace within the scopes (" + detail + ").";
     }
 
     private int checkKInduction(Repl.Io io, Integer line, int maxDepth, Repl.Displayer display) {
@@ -575,8 +599,16 @@ public final class Z3Backend implements Backend, AutoCloseable {
                     Map<String, Long> scopes = new LinkedHashMap<>(options.scopes());
                     scopes.put(words.get(1), Long.parseLong(words.get(2)));
                     Z3Options previous = options;
+                    boolean hadTemporal = temporal != null;
                     options = options.withScopes(scopes);
-                    try { reload(); } catch (Exception e) { options = previous; throw e; }
+                    try {
+                        reload();
+                        if (hadTemporal) ensureTemporal();
+                    } catch (Exception e) {
+                        options = previous;
+                        try { reload(); if (hadTemporal) ensureTemporal(); } catch (Exception ignored) {}
+                        throw e;
+                    }
                 } else io.out().println("Usage: scope [UID N]");
             }
             case "tl" -> {
@@ -586,8 +618,16 @@ public final class Z3Backend implements Backend, AutoCloseable {
                     int length = Integer.parseInt(words.get(1));
                     if (length < 1) throw new IllegalArgumentException("Trace length must be positive");
                     Z3Options previous = options;
+                    boolean hadTemporal = temporal != null;
                     options = options.withTraceLength(length);
-                    try { reload(); } catch (Exception e) { options = previous; throw e; }
+                    try {
+                        reload();
+                        ensureTemporal();
+                    } catch (Exception e) {
+                        options = previous;
+                        try { reload(); if (hadTemporal) ensureTemporal(); } catch (Exception ignored) {}
+                        throw e;
+                    }
                     io.out().println("Maximum trace length = " + length);
                 }
             }
@@ -619,10 +659,10 @@ public final class Z3Backend implements Backend, AutoCloseable {
                     if (maxK < 1) {
                         io.out().println("feasibility depth must be positive.");
                     } else {
-                        Repl.Displayer display = context != null
-                                ? context::display
-                                : shown -> io.out().println(show(number(context), shown));
-                        checkModelFeasibilityStatus(io, maxK, display);
+                        // Print the unbounded witness directly without mutating Repl.Context.unsaved,
+                        // matching `ki`, so bounded `fork`/`config` stay anchored to `next()` traces.
+                        checkModelFeasibilityStatus(io, maxK,
+                                shown -> io.out().println(show(number(context), shown)));
                     }
                 }
             }

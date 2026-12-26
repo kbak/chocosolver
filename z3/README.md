@@ -191,11 +191,12 @@ Real optima need not be attained, and a front or a set of ties can be infinite.
 Native bounds alone are insufficient to certify an optimum: see Z3's
 [arithmetic optimization](https://microsoft.github.io/z3guide/docs/optimization/arithmeticaloptimization/)
 and [Pareto priority](https://microsoft.github.io/z3guide/docs/optimization/combiningobjectives/).
-Optimization and k-induction solver checks default to a 10-second timeout each
-(Spacer CHC defaults to 5 seconds), and optimization allows at most 256 guided
+Optimization, k-induction, and unbounded feasibility (`--z3-check-feasibility`)
+solver checks default to a 10-second timeout each (Spacer CHC defaults to 5
+seconds), and optimization allows at most 256 guided
 improvements per vector. Use `--timeout` (milliseconds per solver check) and `--z3-improvement-limit`, or
 `Z3Options`, to adjust those limits. A zero timeout uses these defaults
-and leaves ordinary feasibility checks without a timeout. On the CLI, Z3
+and leaves ordinary bounded solving checks without a timeout. On the CLI, Z3
 optimization announces the active per-check timeout on startup (including a
 `--timeout <ms>` hint when the 10-second default is active), and timeout
 cancellations (`UNKNOWN: timeout` or `UNKNOWN: canceled`) report the active

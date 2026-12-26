@@ -2096,5 +2096,71 @@ public class Z3KInductionTest {
             assertThrows(IllegalArgumentException.class, () -> b.checkModelFeasibility(0, 5));
             assertThrows(IllegalArgumentException.class, () -> b.checkModelFeasibility(5, -1));
         }
+
+        // 10. Lazy TemporalEncoding transition: calling bounded temporal operations AFTER
+        //     checkModelFeasibility() materializes TemporalEncoding cleanly on demand, and
+        //     models with --tl > 1000 succeed under checkModelFeasibility() while rejecting bounded nextTrace().
+        String boundedAfterFeas = """
+                final A ?
+                B ?
+                [ G (some B || no B) ]
+                assert [ some A || no A ]
+                """;
+        var boundedAfterInput = ToIr.toIr(boundedAfterFeas, ToIr.LetMode.CAPTURE);
+        assertEquals(boundedAfterInput.messages().toString(), List.of(), boundedAfterInput.messages());
+        try (var b = new Z3Backend(boundedAfterInput, new Z3Options(Map.of(), null, null,
+                15000, 0, 10000, true, false, 256, 2))) {
+            FeasibilityResult f = b.checkModelFeasibility(5);
+            assertEquals(f.toString(), FeasibilityStatus.HAS_RUN, f.status());
+            assertNotNull(f.witness());
+            Solution.Trace first = b.nextTrace();
+            assertNotNull(first);
+            assertNotNull(b.forkTrace(1));
+            assertNotNull(b.nextConfigurationTrace());
+            assertTrue(b.unsatCore().isEmpty());
+            assertEquals(Z3Backend.AssertionStatus.HOLDS, b.checkAssertions().getFirst().status());
+        }
+
+        String temporalObjAfterFeas = """
+                x -> integer
+                [ G (x >= 0 && x <= 3) ]
+                << minimize x >>
+                """;
+        var objInput = ToIr.toIr(temporalObjAfterFeas, ToIr.LetMode.CAPTURE);
+        assertEquals(objInput.messages().toString(), List.of(), objInput.messages());
+        try (var b = new Z3Backend(objInput, new Z3Options(Map.of(), null, null, 15000, 0, 10000,
+                true, false, 256, 2, Z3Options.TemporalObjectivePolicy.INITIAL, 0))) {
+            assertTrue(b.hasObjectives());
+            assertEquals(FeasibilityStatus.HAS_RUN, b.checkModelFeasibility(5).status());
+            var batch = b.nextParetoBatch();
+            assertNotNull(batch);
+            assertNotNull(batch.nextTrace());
+        }
+
+        String largeTl = "//# OPTIONS --tl=2000\nA\n[ G some A ]\n";
+        var largeTlInput = ToIr.toIr(largeTl, ToIr.LetMode.CAPTURE);
+        assertEquals(largeTlInput.messages().toString(), List.of(), largeTlInput.messages());
+        try (var b = new Z3Backend(largeTlInput)) {
+            FeasibilityResult r = b.checkModelFeasibility(5);
+            assertEquals(r.toString(), FeasibilityStatus.HAS_RUN, r.status());
+            assertNotNull(r.witness());
+            var tlErr = assertThrows(UnsupportedModel.class, b::nextTrace);
+            assertTrue(tlErr.getMessage(), tlErr.getMessage().contains("trace lengths above 1000"));
+        }
+
+        // 11. Fair model with unsupported depth-2 capture returns UNKNOWN preserving depth >= 1.
+        String fairUnsupported = """
+                x -> integer
+                [ x = 0 || x = 1 || x = 2 ]
+                [ initially x = 0 ]
+                [ F (x = 1) ]
+                [ let now = x.dref in X (x = (if X (x = now) then 1 else 2)) ]
+                """;
+        try (var b = backend(fairUnsupported)) {
+            FeasibilityResult r = b.checkModelFeasibility(5);
+            assertEquals(r.toString(), FeasibilityStatus.UNKNOWN, r.status());
+            assertTrue("Expected depth >= 1 on horizon-1 unsupported construct, got " + r, r.depth() >= 1);
+            assertTrue(r.detail(), r.detail().contains("unsupported"));
+        }
     }
 }
