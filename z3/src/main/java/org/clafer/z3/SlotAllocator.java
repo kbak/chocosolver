@@ -2,6 +2,7 @@ package org.clafer.z3;
 
 import com.microsoft.z3.*;
 import java.util.*;
+import java.util.function.ToLongFunction;
 import java.math.BigInteger;
 import org.clafer.frontend.Ir;
 import org.clafer.frontend.Scopes;
@@ -11,19 +12,203 @@ final class SlotAllocator {
     enum Kind { OBJECT, INTEGER, DECIMAL, REAL, DOUBLE, STRING, BOOLEAN }
     record Slot(int id, Ir.ClaferDecl declaration, Slot parent, BoolExpr alive, Expr<?> reference, Kind kind) {}
 
-    final Map<String, Ir.ClaferDecl> declarations = new LinkedHashMap<>();
-    final Map<String, String> parents = new LinkedHashMap<>();
+    /**
+     * Pure-Java declaration, inheritance, reference, and scope metadata extracted from {@link Ir.Model}
+     * without allocating any native Z3 objects or candidate slots.
+     */
+    static final class Metadata {
+        final Map<String, Ir.ClaferDecl> declarations = new LinkedHashMap<>();
+        final Map<String, String> parents = new LinkedHashMap<>();
+        final Map<String, Long> scopes;
+        private final Map<Ir.ClaferDecl, List<Ir.ClaferDecl>> hierarchies = new IdentityHashMap<>();
+        private final Map<Ir.ClaferDecl, Integer> declOrder = new IdentityHashMap<>();
+        private final Map<String, List<Ir.ClaferDecl>> declaredChildren = new HashMap<>();
+        private final Map<Ir.ClaferDecl, List<Ir.ClaferDecl>> concreteChildrenCache = new IdentityHashMap<>();
+
+        Metadata(Ir.Model model, Scopes scopes, Z3Options options) {
+            this.scopes = new LinkedHashMap<>(scopes.clafers());
+            this.scopes.putAll(options.scopes());
+            collect(model.elements(), null);
+            // Check inheritance cycles even when there are no candidate parents.
+            for (Ir.ClaferDecl d : declarations.values()) {
+                Ir.RefDecl selected = reference(d);
+                if (selected == null) continue;
+                for (Ir.ClaferDecl ancestor : hierarchy(d)) if (ancestor.ref().isPresent()) {
+                    String child = selected.target().text(), parent = ancestor.ref().get().target().text();
+                    Kind c = kind(child), p = kind(parent);
+                    boolean compatible = child.equals(parent) || c == p && c != Kind.OBJECT
+                            || c == Kind.INTEGER && (p == Kind.DECIMAL || p == Kind.DOUBLE || p == Kind.REAL)
+                            || (c == Kind.DECIMAL || c == Kind.DOUBLE) && p == Kind.REAL
+                            || c == Kind.OBJECT && p == Kind.OBJECT && declarations.containsKey(child)
+                                && declarations.containsKey(parent) && isA(declarations.get(child), declarations.get(parent));
+                    if (!compatible) throw new UnsupportedModel(d.span(), "incompatible reference refinement from " + parent + " to " + child);
+                }
+            }
+        }
+
+        private void collect(List<Ir.Element> elements, String parent) {
+            for (Ir.Element element : elements) {
+                if (element instanceof Ir.ClaferDecl d) {
+                    declarations.put(d.name().text(), d);
+                    parents.put(d.name().text(), parent);
+                    declOrder.put(d, declOrder.size());
+                    declaredChildren.computeIfAbsent(parent == null ? "" : parent, k -> new ArrayList<>()).add(d);
+                    collect(d.elements(), d.name().text());
+                }
+            }
+        }
+
+        boolean isA(Ir.ClaferDecl concrete, Ir.ClaferDecl type) {
+            if (concrete == type) return true;
+            for (Ir.ClaferDecl ancestor : hierarchy(concrete)) if (ancestor == type) return true;
+            return false;
+        }
+
+        List<Ir.ClaferDecl> hierarchy(Ir.ClaferDecl d) {
+            return hierarchies.computeIfAbsent(d, this::buildHierarchy);
+        }
+
+        private List<Ir.ClaferDecl> buildHierarchy(Ir.ClaferDecl d) {
+            if (d.superName().isEmpty()) return List.of(d);
+            List<Ir.ClaferDecl> out = new ArrayList<>();
+            Set<String> seen = new HashSet<>();
+            while (d != null) {
+                if (!seen.add(d.name().text())) throw new UnsupportedModel(d.span(), "cyclic inheritance");
+                out.add(d);
+                d = d.superName().map(n -> declarations.get(n.text())).orElse(null);
+            }
+            return out;
+        }
+
+        Ir.RefDecl reference(Ir.ClaferDecl d) {
+            for (Ir.ClaferDecl type : hierarchy(d)) if (type.ref().isPresent()) return type.ref().get();
+            return null;
+        }
+
+        List<Ir.ClaferDecl> concreteChildren(Ir.ClaferDecl parent) {
+            if (parent == null) {
+                List<Ir.ClaferDecl> top = declaredChildren.getOrDefault("", List.of());
+                List<Ir.ClaferDecl> out = new ArrayList<>();
+                for (Ir.ClaferDecl d : top) if (!d.isAbstract()) out.add(d);
+                return out;
+            }
+            return concreteChildrenCache.computeIfAbsent(parent, decl -> {
+                List<Ir.ClaferDecl> h = hierarchy(decl);
+                if (h.size() == 1) {
+                    List<Ir.ClaferDecl> direct = declaredChildren.get(decl.name().text());
+                    if (direct == null) return List.of();
+                    List<Ir.ClaferDecl> out = new ArrayList<>(direct.size());
+                    for (Ir.ClaferDecl d : direct) if (!d.isAbstract()) out.add(d);
+                    return out;
+                }
+                List<Ir.ClaferDecl> out = new ArrayList<>();
+                for (Ir.ClaferDecl ancestor : h) {
+                    List<Ir.ClaferDecl> direct = declaredChildren.get(ancestor.name().text());
+                    if (direct != null) for (Ir.ClaferDecl d : direct) if (!d.isAbstract()) out.add(d);
+                }
+                if (out.size() > 1) out.sort(Comparator.comparingInt(declOrder::get));
+                return out;
+            });
+        }
+
+        /** Exact preflight for acyclic effective containment, without materializing candidates. */
+        void checkAllocationSize(int maxSlots, ToLongFunction<Ir.ClaferDecl> capacity) {
+            Map<Ir.ClaferDecl, Integer> incoming = new IdentityHashMap<>();
+            Map<Ir.ClaferDecl, BigInteger> counts = new IdentityHashMap<>();
+            Deque<Ir.ClaferDecl> pending = new ArrayDeque<>();
+            for (Ir.ClaferDecl d : concreteChildren(null)) {
+                long cap = capacity.applyAsLong(d);
+                if (cap > 0) {
+                    incoming.put(d, 0);
+                    counts.put(d, BigInteger.valueOf(cap));
+                    pending.add(d);
+                }
+            }
+            while (!pending.isEmpty()) {
+                EncodingBudget.check();
+                Ir.ClaferDecl d = pending.remove();
+                for (Ir.ClaferDecl child : concreteChildren(d)) if (capacity.applyAsLong(child) > 0) {
+                    if (!incoming.containsKey(child)) { incoming.put(child, 0); pending.add(child); }
+                    incoming.merge(child, 1, Integer::sum);
+                }
+            }
+            // Preserve declaration order for deterministic diagnostics.
+            for (Ir.ClaferDecl d : declarations.values())
+                if (incoming.getOrDefault(d, -1) == 0) pending.add(d);
+            int visited = 0;
+            while (!pending.isEmpty()) {
+                EncodingBudget.check();
+                Ir.ClaferDecl d = pending.remove();
+                ++visited;
+                BigInteger count = counts.getOrDefault(d, BigInteger.ZERO);
+                for (Ir.ClaferDecl child : concreteChildren(d)) {
+                    long cap = capacity.applyAsLong(child);
+                    if (cap > 0) {
+                        counts.merge(child, count.multiply(BigInteger.valueOf(cap)), BigInteger::add);
+                        if (incoming.merge(child, -1, Integer::sum) == 0) pending.add(child);
+                    }
+                }
+            }
+            // Recursive containment is unfolded to the identity scopes by allocate().
+            // Its incremental guard remains a lower bound, not a misleading exact total.
+            if (visited != incoming.size()) return;
+            BigInteger total = counts.values().stream().reduce(BigInteger.ZERO, BigInteger::add);
+            if (total.compareTo(BigInteger.valueOf(maxSlots)) <= 0) return;
+            List<Ir.ClaferDecl> largest = new ArrayList<>();
+            for (Ir.ClaferDecl d : declarations.values()) if (counts.containsKey(d)) largest.add(d);
+            largest.sort(Comparator.comparing((Ir.ClaferDecl d) -> counts.get(d)).reversed());
+            String contributors = largest.stream().limit(3)
+                    .map(d -> d.name().text() + "=" + counts.get(d)).collect(java.util.stream.Collectors.joining(", "));
+            throw new IllegalArgumentException("Z3 allocation needs " + total + " candidate slots (maxSlots=" + maxSlots
+                    + "). Largest contributors: " + contributors + ". Raise --z3-max-slots to at least " + total
+                    + " or lower the scopes.");
+        }
+
+        void checkTemporalAllocationSize(int maxSlots) {
+            checkAllocationSize(maxSlots, d -> scopes.getOrDefault(d.name().text(), 1L));
+        }
+
+        /**
+         * Exact equivalence to {@code slots.slots.stream().anyMatch(...)} for temporal allocation:
+         * a concrete declaration receives at least one candidate slot iff it is reachable from
+         * {@code root} through concrete declarations with positive scope.
+         */
+        boolean hasUnboundedTemporalReference(boolean boundedIntegers) {
+            Set<Ir.ClaferDecl> visited = Collections.newSetFromMap(new IdentityHashMap<>());
+            Deque<Ir.ClaferDecl> queue = new ArrayDeque<>();
+            for (Ir.ClaferDecl d : concreteChildren(null)) {
+                if (scopes.getOrDefault(d.name().text(), 1L) > 0 && visited.add(d)) queue.add(d);
+            }
+            while (!queue.isEmpty()) {
+                EncodingBudget.check();
+                Ir.ClaferDecl d = queue.remove();
+                Ir.RefDecl ref = reference(d);
+                if (ref != null) {
+                    boolean unbounded = switch (kind(ref.target().text())) {
+                        case INTEGER -> !boundedIntegers;
+                        case DECIMAL, REAL, STRING, DOUBLE -> true;
+                        default -> false;
+                    };
+                    if (unbounded) return true;
+                }
+                for (Ir.ClaferDecl child : concreteChildren(d)) {
+                    if (scopes.getOrDefault(child.name().text(), 1L) > 0 && visited.add(child)) queue.add(child);
+                }
+            }
+            return false;
+        }
+    }
+
+    final Metadata metadata;
+    final Map<String, Ir.ClaferDecl> declarations;
+    final Map<String, String> parents;
     final List<Slot> slots = new ArrayList<>();
     final Map<String, Long> scopes;
     final Slot root;
     final boolean temporal;
     final boolean fixedIdentities;
     final Set<Integer> staticIds = new HashSet<>();
-    private final Map<Ir.ClaferDecl, List<Ir.ClaferDecl>> hierarchies = new IdentityHashMap<>();
     private final Map<Ir.ClaferDecl, List<Slot>> extents = new IdentityHashMap<>();
-    private final Map<Ir.ClaferDecl, Integer> declOrder = new IdentityHashMap<>();
-    private final Map<String, List<Ir.ClaferDecl>> declaredChildren = new HashMap<>();
-    private final Map<Ir.ClaferDecl, List<Ir.ClaferDecl>> concreteChildrenCache = new IdentityHashMap<>();
     private final List<List<Slot>> childrenById = new ArrayList<>();
     private final Map<Ir.ClaferDecl, Long> capacities = new IdentityHashMap<>();
     private final Map<Ir.ClaferDecl, Boolean> referenceLeaves = new IdentityHashMap<>();
@@ -34,75 +219,41 @@ final class SlotAllocator {
     private final Set<String> staticNames;
 
     SlotAllocator(Context ctx, Ir.Model model, Scopes scopes, Z3Options options) {
-        this(ctx, model, scopes, options, false, 0, null, Set.of());
+        this(ctx, model, scopes, options, false, 0, null, Set.of(), null);
     }
 
     SlotAllocator(Context ctx, Ir.Model model, Scopes scopes, Z3Options options, boolean temporal,
             int state, SlotAllocator first, Set<String> staticNames) {
+        this(ctx, model, scopes, options, temporal, state, first, staticNames, null);
+    }
+
+    SlotAllocator(Context ctx, Ir.Model model, Scopes scopes, Z3Options options, boolean temporal,
+            int state, SlotAllocator first, Set<String> staticNames, Metadata sharedMetadata) {
         this.ctx = ctx;
         this.temporal = temporal; this.state = state; this.first = first; this.staticNames = staticNames;
         this.fixedIdentities = first == null ? SymmetryBreaking.fixedIdentities(model) : first.fixedIdentities;
         this.maxSlots = options.maxSlots();
-        this.scopes = new LinkedHashMap<>(scopes.clafers());
-        this.scopes.putAll(options.scopes());
-        collect(model.elements(), null);
-        // Check inheritance cycles even when there are no candidate parents.
-        for (Ir.ClaferDecl d : declarations.values()) {
-            Ir.RefDecl selected = reference(d);
-            if (selected == null) continue;
-            for (Ir.ClaferDecl ancestor : hierarchy(d)) if (ancestor.ref().isPresent()) {
-                String child = selected.target().text(), parent = ancestor.ref().get().target().text();
-                Kind c = kind(child), p = kind(parent);
-                boolean compatible = child.equals(parent) || c == p && c != Kind.OBJECT
-                        || c == Kind.INTEGER && (p == Kind.DECIMAL || p == Kind.DOUBLE || p == Kind.REAL)
-                        || (c == Kind.DECIMAL || c == Kind.DOUBLE) && p == Kind.REAL
-                        || c == Kind.OBJECT && p == Kind.OBJECT && declarations.containsKey(child)
-                            && declarations.containsKey(parent) && isA(declarations.get(child), declarations.get(parent));
-                if (!compatible) throw new UnsupportedModel(d.span(), "incompatible reference refinement from " + parent + " to " + child);
-            }
-        }
+        this.metadata = sharedMetadata != null ? sharedMetadata
+                : first != null ? first.metadata : new Metadata(model, scopes, options);
+        this.declarations = metadata.declarations;
+        this.parents = metadata.parents;
+        this.scopes = metadata.scopes;
         root = new Slot(0, null, null, ctx.mkTrue(), null, Kind.OBJECT);
         childrenById.add(new ArrayList<>());
-        checkAllocationSize();
+        if (first == null) metadata.checkAllocationSize(maxSlots, this::capacity);
         allocate(root, new HashMap<>());
     }
 
-    private void collect(List<Ir.Element> elements, String parent) {
-        for (Ir.Element element : elements) {
-            if (element instanceof Ir.ClaferDecl d) {
-                declarations.put(d.name().text(), d);
-                parents.put(d.name().text(), parent);
-                declOrder.put(d, declOrder.size());
-                declaredChildren.computeIfAbsent(parent == null ? "" : parent, k -> new ArrayList<>()).add(d);
-                collect(d.elements(), d.name().text());
-            }
-        }
-    }
-
     boolean isA(Ir.ClaferDecl concrete, Ir.ClaferDecl type) {
-        if (concrete == type) return true;
-        for (Ir.ClaferDecl ancestor : hierarchy(concrete)) if (ancestor == type) return true;
-        return false;
+        return metadata.isA(concrete, type);
     }
 
     List<Ir.ClaferDecl> hierarchy(Ir.ClaferDecl d) {
-        return hierarchies.computeIfAbsent(d, this::buildHierarchy);
-    }
-    private List<Ir.ClaferDecl> buildHierarchy(Ir.ClaferDecl d) {
-        if (d.superName().isEmpty()) return List.of(d);
-        List<Ir.ClaferDecl> out = new ArrayList<>();
-        Set<String> seen = new HashSet<>();
-        while (d != null) {
-            if (!seen.add(d.name().text())) throw new UnsupportedModel(d.span(), "cyclic inheritance");
-            out.add(d);
-            d = d.superName().map(n -> declarations.get(n.text())).orElse(null);
-        }
-        return out;
+        return metadata.hierarchy(d);
     }
 
     Ir.RefDecl reference(Ir.ClaferDecl d) {
-        for (Ir.ClaferDecl type : hierarchy(d)) if (type.ref().isPresent()) return type.ref().get();
-        return null;
+        return metadata.reference(d);
     }
 
     /** Sibling reference heads whose only observable data are presence and target. */
@@ -142,80 +293,11 @@ final class SlotAllocator {
     }
 
     private List<Ir.ClaferDecl> concreteChildren(Slot parent) {
-        return concreteChildren(parent.declaration());
+        return metadata.concreteChildren(parent.declaration());
     }
 
     private List<Ir.ClaferDecl> concreteChildren(Ir.ClaferDecl parent) {
-        if (parent == null) {
-            List<Ir.ClaferDecl> top = declaredChildren.getOrDefault("", List.of());
-            List<Ir.ClaferDecl> out = new ArrayList<>();
-            for (Ir.ClaferDecl d : top) if (!d.isAbstract()) out.add(d);
-            return out;
-        }
-        return concreteChildrenCache.computeIfAbsent(parent, decl -> {
-            List<Ir.ClaferDecl> h = hierarchy(decl);
-            if (h.size() == 1) {
-                List<Ir.ClaferDecl> direct = declaredChildren.get(decl.name().text());
-                if (direct == null) return List.of();
-                List<Ir.ClaferDecl> out = new ArrayList<>(direct.size());
-                for (Ir.ClaferDecl d : direct) if (!d.isAbstract()) out.add(d);
-                return out;
-            }
-            List<Ir.ClaferDecl> out = new ArrayList<>();
-            for (Ir.ClaferDecl ancestor : h) {
-                List<Ir.ClaferDecl> direct = declaredChildren.get(ancestor.name().text());
-                if (direct != null) for (Ir.ClaferDecl d : direct) if (!d.isAbstract()) out.add(d);
-            }
-            if (out.size() > 1) out.sort(Comparator.comparingInt(declOrder::get));
-            return out;
-        });
-    }
-
-    /** Exact preflight for acyclic effective containment, without materializing candidates. */
-    private void checkAllocationSize() {
-        Map<Ir.ClaferDecl, Integer> incoming = new IdentityHashMap<>();
-        Map<Ir.ClaferDecl, BigInteger> counts = new IdentityHashMap<>();
-        Deque<Ir.ClaferDecl> pending = new ArrayDeque<>();
-        for (Ir.ClaferDecl d : concreteChildren(root)) if (capacity(d) > 0) {
-            incoming.put(d, 0);
-            counts.put(d, BigInteger.valueOf(capacity(d)));
-            pending.add(d);
-        }
-        while (!pending.isEmpty()) {
-            EncodingBudget.check();
-            Ir.ClaferDecl d = pending.remove();
-            for (Ir.ClaferDecl child : concreteChildren(d)) if (capacity(child) > 0) {
-                if (!incoming.containsKey(child)) { incoming.put(child, 0); pending.add(child); }
-                incoming.merge(child, 1, Integer::sum);
-            }
-        }
-        // Preserve declaration order for deterministic diagnostics.
-        for (Ir.ClaferDecl d : declarations.values())
-            if (incoming.getOrDefault(d, -1) == 0) pending.add(d);
-        int visited = 0;
-        while (!pending.isEmpty()) {
-            EncodingBudget.check();
-            Ir.ClaferDecl d = pending.remove();
-            ++visited;
-            BigInteger count = counts.getOrDefault(d, BigInteger.ZERO);
-            for (Ir.ClaferDecl child : concreteChildren(d)) if (capacity(child) > 0) {
-                counts.merge(child, count.multiply(BigInteger.valueOf(capacity(child))), BigInteger::add);
-                if (incoming.merge(child, -1, Integer::sum) == 0) pending.add(child);
-            }
-        }
-        // Recursive containment is unfolded to the identity scopes by allocate().
-        // Its incremental guard remains a lower bound, not a misleading exact total.
-        if (visited != incoming.size()) return;
-        BigInteger total = counts.values().stream().reduce(BigInteger.ZERO, BigInteger::add);
-        if (total.compareTo(BigInteger.valueOf(maxSlots)) <= 0) return;
-        List<Ir.ClaferDecl> largest = new ArrayList<>();
-        for (Ir.ClaferDecl d : declarations.values()) if (counts.containsKey(d)) largest.add(d);
-        largest.sort(Comparator.comparing((Ir.ClaferDecl d) -> counts.get(d)).reversed());
-        String contributors = largest.stream().limit(3)
-                .map(d -> d.name().text() + "=" + counts.get(d)).collect(java.util.stream.Collectors.joining(", "));
-        throw new IllegalArgumentException("Z3 allocation needs " + total + " candidate slots (maxSlots=" + maxSlots
-                + "). Largest contributors: " + contributors + ". Raise --z3-max-slots to at least " + total
-                + " or lower the scopes.");
+        return metadata.concreteChildren(parent);
     }
 
     private void allocate(Slot parent, Map<String, Integer> path) {
