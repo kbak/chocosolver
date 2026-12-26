@@ -500,7 +500,10 @@ public class AstCompiler {
         Map<Assertion, IrBoolVar> assertionVars = new HashMap<>();
         Map<Assertion, AstBoolExpr> assertions = analysis.getAssertionExprs();
         for (Entry<Assertion, AstBoolExpr> assertion : assertions.entrySet()) {
-            IrBoolExpr assertionExpr = expressionCompiler.compile(assertion.getValue());
+            ExpressionCompiler assertionCompiler = new ExpressionCompiler(analysis.getModel().getRoot(), 0, true);
+            IrBoolExpr assertionExpr = assertionCompiler.compile(assertion.getValue());
+            // Counterexamples negate the complete property, including definedness.
+            assertionExpr = and(and(assertionCompiler.arithmeticDefinedness), assertionExpr);
             IrBoolVar assertionVar = bool("Assertion" + assertion.getKey());
             module.addConstraint(xor(assertionVar, assertionExpr));
             module.addVariable(assertionVar);
@@ -1493,11 +1496,18 @@ public class AstCompiler {
         private final AstClafer thisType;
         private final int thisId;
         private final Map<AstLocal, IrIntExpr> locals = new HashMap<>();
+        private final boolean reifyDefinedness;
+        private final List<IrBoolExpr> arithmeticDefinedness = new ArrayList<>();
         private IrBoolExpr arithmeticGuard;
 
         private ExpressionCompiler(AstClafer thisType, int thisId) {
+            this(thisType, thisId, false);
+        }
+
+        private ExpressionCompiler(AstClafer thisType, int thisId, boolean reifyDefinedness) {
             this.thisType = thisType;
             this.thisId = thisId;
+            this.reifyDefinedness = reifyDefinedness;
             this.arithmeticGuard = memberships.get(thisType)[thisId];
         }
 
@@ -1508,7 +1518,15 @@ public class AstCompiler {
             // D3 definedness survives simplification of the arithmetic result,
             // Boolean connectives and both branches of a conditional. Only an
             // absent context or quantified binding makes it vacuous.
-            module.addConstraint(implies(arithmeticGuard, notEqual(divisor, Zero)));
+            IrBoolExpr nonzero = notEqual(divisor, Zero);
+            IrBoolExpr defined = implies(arithmeticGuard, nonzero);
+            if (reifyDefinedness) {
+                arithmeticDefinedness.add(defined);
+                // Keep undefined assertions evaluable so they yield counterexamples,
+                // rather than restricting this or other assertions' search space.
+                return ternary(and(arithmeticGuard, nonzero), divisor, one);
+            }
+            module.addConstraint(defined);
             return ternary(arithmeticGuard, divisor, one);
         }
 
