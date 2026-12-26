@@ -94,6 +94,9 @@ public final class Z3Backend implements Backend, AutoCloseable {
                 ? BigInteger.valueOf(sourceOptions.minInt().getAsLong()) : null;
         BigInteger high = options.maxInt() != null ? options.maxInt() : sourceOptions.maxInt().isPresent()
                 ? BigInteger.valueOf(sourceOptions.maxInt().getAsLong()) : null;
+        long digits = next.scopes().orElseThrow().decimalDigits();
+        if (digits < 0) throw new IllegalArgumentException("Negative decimal scale");
+        Math.toIntExact(digits);
         SlotAllocator.Metadata freshMetadata = new SlotAllocator.Metadata(lowered, next.scopes().orElseThrow(), options);
         Map<String, Sugarer.ClaferInfo> names = new LinkedHashMap<>();
         Map<String, JsonGenerator.Info> freshInfos = new LinkedHashMap<>(JsonGenerator.infos(next.names().clafers()));
@@ -108,10 +111,17 @@ public final class Z3Backend implements Backend, AutoCloseable {
         }
         Sugarer.Naming freshNaming = new Sugarer.Naming(names, UnaryOperator.identity(), options.useUids(), options.addTypes(), Map.of());
 
-        if (nextDynamic) {
+        if (nextDynamic && (lowered.objectives().isEmpty() || options.kInductionDepth() > 0)) {
             // Defer bounded TemporalEncoding and SolverSession until a bounded operation actually needs them,
             // so k-induction and metadata/REPL setup avoid building and pinning an unused native lasso context.
+            // Models with explicit temporal objectives outside k-induction still build eagerly so unsupported
+            // objective scalar kinds fail before search, matching static optimization.
             freshMetadata.checkTemporalAllocationSize(options.maxSlots());
+            if (options.kInductionDepth() == 0) {
+                int depth = TemporalFormula.pastDepth(lowered, nextLowering);
+                if (length + (long) depth * length > 10000)
+                    throw new IllegalArgumentException("Temporal history expansion exceeds 10000 states");
+            }
             EncodingBudget.check();
             if (session != null) session.close();
             session = null; slots = null; expressions = null; decoder = null;
@@ -125,23 +135,28 @@ public final class Z3Backend implements Backend, AutoCloseable {
 
         SolverSession fresh = new SolverSession(options);
         try {
-            NumericEncoding numeric = new NumericEncoding(fresh.context, next.scopes().orElseThrow().decimalDigits());
-            SlotAllocator allocated = new SlotAllocator(fresh.context, lowered, next.scopes().orElseThrow(), options,
-                    false, 0, null, Set.of(), freshMetadata);
+            NumericEncoding numeric = new NumericEncoding(fresh.context, digits);
+            TemporalEncoding freshTemporal = nextDynamic
+                    ? new TemporalEncoding(fresh, next, lowered, nextLowering, numeric, options, length, low, high, freshMetadata) : null;
+            SlotAllocator allocated = nextDynamic ? freshTemporal.frames.getFirst()
+                    : new SlotAllocator(fresh.context, lowered, next.scopes().orElseThrow(), options,
+                            false, 0, null, Set.of(), freshMetadata);
             ExpressionEncoder evaluator = new ExpressionEncoder(fresh.context, allocated, numeric, nextLowering);
-            new StructuralEncoder(fresh, allocated, evaluator).encode(lowered, low, high);
+            if (!nextDynamic) new StructuralEncoder(fresh, allocated, evaluator).encode(lowered, low, high);
             // Compile assertions now as well, so unsupported syntax cannot hide behind an empty search.
-            for (Ir.Assertion a : lowered.assertions()) evaluator.evaluate(a.exp(), new ExpressionEncoder.Environment(allocated.root, Map.of()));
-            SymmetryBreaking.encode(fresh, allocated, lowered);
+            if (!nextDynamic) for (Ir.Assertion a : lowered.assertions()) evaluator.evaluate(a.exp(), new ExpressionEncoder.Environment(allocated.root, Map.of()));
+            if (!nextDynamic) SymmetryBreaking.encode(fresh, allocated, lowered);
             ModelDecoder freshDecoder = new ModelDecoder(fresh.context, allocated, numeric);
             ParetoSearch freshOptimization = lowered.objectives().isEmpty() ? null
+                    : nextDynamic ? new ParetoSearch(fresh, freshDecoder, lowered.objectives(),
+                            o -> freshTemporal.objective(o, options.temporalObjectives()), freshTemporal::assignment)
                     : new ParetoSearch(fresh, freshDecoder, evaluator, allocated, lowered.objectives());
             EncodingBudget.check();
             if (session != null) session.close();
-            session = fresh; dynamic = false; traceLength = 0;
+            session = fresh; dynamic = nextDynamic; traceLength = nextDynamic ? length : 0;
             input = next; core = lowered; lowering = nextLowering; intLow = low; intHigh = high;
             metadata = freshMetadata; slots = allocated; expressions = evaluator;
-            decoder = freshDecoder; optimization = freshOptimization; temporal = null;
+            decoder = freshDecoder; optimization = freshOptimization; temporal = freshTemporal;
             infos = freshInfos; naming = freshNaming;
             instances = new InstanceIsomorphism(allocated.fixedIdentities);
             number = 0;
@@ -220,7 +235,8 @@ public final class Z3Backend implements Backend, AutoCloseable {
     public Solution.Trace forkTrace(int state) {
         open();
         if (!dynamic) throw new IllegalStateException("The model is static");
-        ensureBounded();
+        if (state < 0 || state >= traceLength) throw new IllegalArgumentException("Fork state is outside the trace");
+        if (temporal == null) throw new IllegalStateException("Generate a trace before forking");
         if (optimization != null) return reoptimize(temporal.forkRestriction(state));
         Model model = temporal.fork(state);
         return model == null ? null : temporal.decode(model, naming);
@@ -229,7 +245,7 @@ public final class Z3Backend implements Backend, AutoCloseable {
     public Solution.Trace nextConfigurationTrace() {
         open();
         if (!dynamic) throw new IllegalStateException("The model is static");
-        ensureBounded();
+        if (temporal == null) throw new IllegalStateException("Generate a trace before requesting another configuration");
         if (optimization != null) return reoptimize(temporal.configurationRestriction());
         Model model = temporal.configuration();
         return model == null ? null : temporal.decode(model, naming);

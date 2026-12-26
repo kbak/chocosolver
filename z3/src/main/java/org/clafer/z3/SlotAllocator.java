@@ -111,8 +111,12 @@ final class SlotAllocator {
             });
         }
 
-        /** Exact preflight for acyclic effective containment, without materializing candidates. */
-        void checkAllocationSize(int maxSlots, ToLongFunction<Ir.ClaferDecl> capacity) {
+        /**
+         * Exact preflight for acyclic effective containment, without materializing candidates.
+         * Returns {@code true} if the effective containment graph is acyclic and fits within
+         * {@code maxSlots}, or {@code false} if recursive containment is present.
+         */
+        boolean checkAllocationSize(int maxSlots, ToLongFunction<Ir.ClaferDecl> capacity) {
             Map<Ir.ClaferDecl, Integer> incoming = new IdentityHashMap<>();
             Map<Ir.ClaferDecl, BigInteger> counts = new IdentityHashMap<>();
             Deque<Ir.ClaferDecl> pending = new ArrayDeque<>();
@@ -149,11 +153,10 @@ final class SlotAllocator {
                     }
                 }
             }
-            // Recursive containment is unfolded to the identity scopes by allocate().
-            // Its incremental guard remains a lower bound, not a misleading exact total.
-            if (visited != incoming.size()) return;
+            // Recursive containment is unfolded to the identity scopes incrementally.
+            if (visited != incoming.size()) return false;
             BigInteger total = counts.values().stream().reduce(BigInteger.ZERO, BigInteger::add);
-            if (total.compareTo(BigInteger.valueOf(maxSlots)) <= 0) return;
+            if (total.compareTo(BigInteger.valueOf(maxSlots)) <= 0) return true;
             List<Ir.ClaferDecl> largest = new ArrayList<>();
             for (Ir.ClaferDecl d : declarations.values()) if (counts.containsKey(d)) largest.add(d);
             largest.sort(Comparator.comparing((Ir.ClaferDecl d) -> counts.get(d)).reversed());
@@ -165,7 +168,36 @@ final class SlotAllocator {
         }
 
         void checkTemporalAllocationSize(int maxSlots) {
-            checkAllocationSize(maxSlots, d -> scopes.getOrDefault(d.name().text(), 1L));
+            if (!checkAllocationSize(maxSlots, d -> scopes.getOrDefault(d.name().text(), 1L))) {
+                checkRecursiveTemporalAllocationSize(null, new HashMap<>(), new int[1], maxSlots);
+            }
+        }
+
+        private void checkRecursiveTemporalAllocationSize(Ir.ClaferDecl parent, Map<String, Integer> path,
+                int[] allocated, int maxSlots) {
+            EncodingBudget.check();
+            for (Ir.ClaferDecl d : concreteChildren(parent)) {
+                String uid = d.name().text();
+                int depthCount = path.getOrDefault(uid, 0);
+                long scope = scopes.getOrDefault(uid, 1L);
+                if (depthCount >= scope) continue;
+                if (scope > maxSlots - allocated[0]) throw slotLimit(d, scope, allocated[0], maxSlots);
+                for (long i = 0; i < scope; i++) {
+                    if (allocated[0] >= maxSlots) throw slotLimit(d, scope - i, allocated[0], maxSlots);
+                    allocated[0]++;
+                    path.put(uid, depthCount + 1);
+                    checkRecursiveTemporalAllocationSize(d, path, allocated, maxSlots);
+                    if (depthCount == 0) path.remove(uid);
+                    else path.put(uid, depthCount);
+                }
+            }
+        }
+
+        static IllegalArgumentException slotLimit(Ir.ClaferDecl declaration, long additional, int currentSlots, int maxSlots) {
+            var required = BigInteger.valueOf(additional).add(BigInteger.valueOf(currentSlots));
+            return new IllegalArgumentException(declaration.span().line() + ":" + declaration.span().column()
+                    + ": Z3 allocation for " + declaration.name().text() + " needs at least " + required
+                    + " candidate slots (maxSlots=" + maxSlots + "). Raise --z3-max-slots or lower the scopes.");
         }
 
         /**
@@ -180,7 +212,6 @@ final class SlotAllocator {
                 if (scopes.getOrDefault(d.name().text(), 1L) > 0 && visited.add(d)) queue.add(d);
             }
             while (!queue.isEmpty()) {
-                EncodingBudget.check();
                 Ir.ClaferDecl d = queue.remove();
                 Ir.RefDecl ref = reference(d);
                 if (ref != null) {
@@ -369,10 +400,7 @@ final class SlotAllocator {
     }
 
     private IllegalArgumentException slotLimit(Ir.ClaferDecl declaration, long additional) {
-        var required = java.math.BigInteger.valueOf(additional).add(java.math.BigInteger.valueOf(slots.size()));
-        return new IllegalArgumentException(declaration.span().line() + ":" + declaration.span().column()
-                + ": Z3 allocation for " + declaration.name().text() + " needs at least " + required
-                + " candidate slots (maxSlots=" + maxSlots + "). Raise --z3-max-slots or lower the scopes.");
+        return Metadata.slotLimit(declaration, additional, slots.size(), maxSlots);
     }
 
     List<Slot> childrenOf(Slot parent) {
