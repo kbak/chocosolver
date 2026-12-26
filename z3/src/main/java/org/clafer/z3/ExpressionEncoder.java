@@ -162,6 +162,7 @@ final class ExpressionEncoder {
             result = ctx.mkAnd(clauses.toArray(BoolExpr[]::new));
         }
         if (finiteSets.hasSearchRewrites()) result = finiteSets.applySearchRewrites(result);
+        finiteSets.recordSearchOrdering(guard, result);
         return result;
     }
     String definednessDescription() {
@@ -1076,6 +1077,7 @@ final class ExpressionEncoder {
                         if (referenceSets == null) referenceSets = new ReferenceSetEquality(ctx, slots);
                         var direct = referenceSets.equal(a, b);
                         if (direct != null) searchEqualities.put(test, direct);
+                        if (op == BinaryOp.EQ) finiteSets.recordSetEquality(test, a, b);
                     }
                 }
                 if (op == BinaryOp.NE || op == BinaryOp.NOT_IN) test = ctx.mkNot(test);
