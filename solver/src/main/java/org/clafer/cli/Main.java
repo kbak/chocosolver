@@ -90,7 +90,7 @@ public class Main
                     .withRequiredArg().ofType(Integer.class);
                 accepts("z3-k-induction", "Check temporal assertions via unbounded k-induction up to depth MAX_K (default 20; requires --backend z3 and -v).")
                     .withOptionalArg().ofType(Integer.class).defaultsTo(20).describedAs("MAX_K");
-                acceptsAll( java.util.List.of( "useuids", "u" ), "Name the instances by the UIDs of their clafers and their numbers (e.g., Car__name$1), as claferIG's --useuids." );
+                acceptsAll( java.util.List.of( "useuids", "u" ), "Show qualified instance names throughout the tree (e.g., Car__name); JSON includes declarationUid." );
                 accepts( "v", "Run in validation mode; checks all assertions." );
                 accepts( "version", "Display the tool version" );
             }
