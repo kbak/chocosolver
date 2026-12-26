@@ -6,6 +6,7 @@ import java.math.BigInteger;
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import org.clafer.frontend.Core;
 import org.clafer.frontend.Lexer;
 import org.clafer.frontend.SourceSpan;
@@ -99,6 +100,21 @@ final class ExpressionEncoder {
     ExpressionEncoder(Context ctx, SlotAllocator slots, NumericEncoding numbers, GuardedLowering lowering, TemporalEvaluation temporal) {
         this.ctx = ctx; this.slots = slots; this.numbers = numbers; this.lowering = lowering; this.temporal = temporal;
         this.finiteSets = new FiniteSetEncoding(ctx, slots, this);
+    }
+
+    /** Lazily re-encode with no structural domain assumptions or shared finite-set caches. */
+    Supplier<Value> coreValue(Exp exp, Environment env) {
+        return new Supplier<>() {
+            private Value value;
+            @Override public Value get() {
+                if (value == null) {
+                    ExpressionEncoder encoder = new ExpressionEncoder(ctx, slots, numbers, lowering);
+                    encoder.finiteSets.disableReferenceDomains();
+                    value = encoder.evaluate(exp, env);
+                }
+                return value;
+            }
+        };
     }
 
     Value single(Kind kind, Expr<?> value, BoolExpr defined) {
