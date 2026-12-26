@@ -50,7 +50,7 @@ final class L2SChecker {
         }
     }
 
-    private static final int PRE_SPACER_K_CAP = 6;
+    static final int PRE_SPACER_STEP_CAP = 2;
 
     private final ToIr.Result source;
     private final Ir.Model core;
@@ -61,7 +61,11 @@ final class L2SChecker {
     private final Sugarer.Naming naming;
     private Boolean cachedFiniteState;
     private FeasibilityResult cachedModelFeasibility;
-    private int cachedModelFeasibilityDepth = -1;
+    private int checkedModelBaseDepth = -1;
+    private boolean checkedModelEmptinessProof;
+    private int baseCalls;
+    private int stepCalls;
+    private int spacerCalls;
 
     L2SChecker(ToIr.Result source, Ir.Model core, GuardedLowering lowering,
             Z3Options options, BigInteger low, BigInteger high, Sugarer.Naming naming) {
@@ -354,9 +358,107 @@ final class L2SChecker {
         for (Ir.Node child : Core.children(node)) collectNumericLiterals(child, decimalDigits, intLits, decLits);
     }
 
+    int baseCalls() { return baseCalls; }
+    int stepCalls() { return stepCalls; }
+    int spacerCalls() { return spacerCalls; }
+    int checkedModelBaseDepth() { return checkedModelBaseDepth; }
+    boolean knownHasRun() {
+        return cachedModelFeasibility != null && cachedModelFeasibility.status() == ModelFeasibility.HAS_RUN;
+    }
+
+    /**
+     * Records a certified {@link ModelFeasibility#HAS_RUN} witness established outside
+     * {@link L2SChecker} (e.g., pure-safety lasso search or counterexample certification)
+     * so subsequent {@code l2s} checks can skip redundant {@code NoInitPath} queries.
+     */
+    void recordKnownHasRun(FeasibilityResult hasRun) {
+        if (hasRun != null && hasRun.status() == ModelFeasibility.HAS_RUN
+                && (cachedModelFeasibility == null || cachedModelFeasibility.status() == ModelFeasibility.UNKNOWN)) {
+            cachedModelFeasibility = hasRun;
+        }
+    }
+
+    /**
+     * Runs only the bounded {@code Base(0..maxDepth)} feasibility check ({@code NoInitPath} and
+     * fair-lasso witness search), without invoking {@code Step(k)} or Spacer CHC. Progress is
+     * cached incrementally across calls so increasing {@code maxDepth} resumes from
+     * {@code checkedModelBaseDepth + 1}.
+     */
+    FeasibilityResult checkModelFeasibilityBounded(int maxDepth) {
+        if (maxDepth < 1) throw new IllegalArgumentException("maxDepth must be at least 1");
+        if (cachedModelFeasibility != null && cachedModelFeasibility.status() != ModelFeasibility.UNKNOWN) {
+            return cachedModelFeasibility;
+        }
+        if (checkedModelBaseDepth >= maxDepth) {
+            return cachedModelFeasibility != null ? cachedModelFeasibility
+                    : FeasibilityResult.unknown(maxDepth, "no fair lasso found within depth " + maxDepth);
+        }
+
+        try {
+            if (checkedModelBaseDepth < 0) {
+                EncodingBudget.check();
+                try (Context ctx = new Context()) {
+                    L2SProduct p0 = buildProduct(ctx, null, false, 0, true);
+                    Solver s0 = TemporalTester.newSolver(ctx, options);
+                    p0.assertInto(s0);
+                    if (!TemporalTester.checkSat(s0, options)) {
+                        cachedModelFeasibility = FeasibilityResult.noRun(0,
+                                "model has no infinite trace (NoInitPath at horizon 0)");
+                        return cachedModelFeasibility;
+                    }
+                }
+                checkedModelBaseDepth = 0;
+            }
+
+            for (int k = checkedModelBaseDepth + 1; k <= maxDepth; k++) {
+                EncodingBudget.check();
+                try (Context ctx = new Context()) {
+                    L2SProduct base = buildProduct(ctx, null, false, k, true);
+                    baseCalls++;
+                    Solver solver = TemporalTester.newSolver(ctx, options);
+                    base.assertInto(solver);
+                    if (!TemporalTester.checkSat(solver, options)) {
+                        cachedModelFeasibility = FeasibilityResult.noRun(k,
+                                "model has no infinite trace (NoInitPath at horizon " + k + ")");
+                        return cachedModelFeasibility;
+                    }
+                    if (!base.badLasso[k].isFalse()) {
+                        solver.add(base.badLasso[k]);
+                        if (TemporalTester.checkSat(solver, options)) {
+                            Model model = solver.getModel();
+                            Solution.Trace certified = base.decodeFairLasso(model, k, naming);
+                            cachedModelFeasibility = FeasibilityResult.hasRun(k - 1, certified,
+                                    "certified fair infinite lasso (l2s, cycle closed at step "
+                                            + k + ", loop=" + certified.loopState() + ")");
+                            return cachedModelFeasibility;
+                        }
+                    }
+                }
+                checkedModelBaseDepth = k;
+            }
+
+            if (cachedModelFeasibility == null || cachedModelFeasibility.status() == ModelFeasibility.UNKNOWN) {
+                cachedModelFeasibility = FeasibilityResult.unknown(maxDepth,
+                        "no fair lasso found within depth " + maxDepth);
+            }
+            return cachedModelFeasibility;
+        } catch (UnsupportedModel u) {
+            return FeasibilityResult.unknown(Math.max(0, checkedModelBaseDepth),
+                    "unsupported construct for l2s verification: " + u.getMessage());
+        } catch (Z3Backend.Inconclusive inc) {
+            if (EncodingBudget.isExpired()) throw inc;
+            return FeasibilityResult.unknown(Math.max(0, checkedModelBaseDepth), inc.getMessage());
+        }
+    }
+
     /**
      * Checks whether the base model itself has a fair infinite trace (cached per model).
-     * Distinguishes three outcomes:
+     * Runs bounded {@code Base(0..maxDepth)} fair-lasso search first; only when no fair lasso
+     * or {@code NoInitPath} is found up to {@code maxDepth} does a provably finite-state model
+     * escalate to capped {@code l2s} {@code Step(1..2)} and Spacer CHC emptiness proving (at most
+     * once per model).
+     *
+     * <p>Distinguishes three outcomes:
      * <ul>
      *   <li>{@link ModelFeasibility#HAS_RUN}: a certified fair infinite lasso of the model was found
      *       (sound on both finite-state and infinite-state models),</li>
@@ -368,116 +470,237 @@ final class L2SChecker {
      * </ul>
      */
     FeasibilityResult checkModelFeasibility(int maxDepth) {
-        if (cachedModelFeasibility != null
-                && (cachedModelFeasibility.status() != ModelFeasibility.UNKNOWN
-                    || cachedModelFeasibilityDepth >= maxDepth)) {
+        if (maxDepth < 1) throw new IllegalArgumentException("maxDepth must be at least 1");
+        if (cachedModelFeasibility != null && cachedModelFeasibility.status() != ModelFeasibility.UNKNOWN) {
             return cachedModelFeasibility;
         }
-        Result res = checkInternal(null, false, maxDepth);
-        FeasibilityResult out = switch (res.outcome()) {
-            case CERTIFIED_FAIL -> FeasibilityResult.hasRun(res.depth(), res.certifiedTrace(), res.detail());
-            case VACUOUS_NO_RUN -> FeasibilityResult.noRun(res.depth(), res.detail());
-            case PROVED -> FeasibilityResult.noRun(res.depth(),
+
+        FeasibilityResult bounded = checkModelFeasibilityBounded(maxDepth);
+        if (bounded.status() != ModelFeasibility.UNKNOWN) {
+            return bounded;
+        }
+        if (checkedModelEmptinessProof) {
+            return cachedModelFeasibility != null ? cachedModelFeasibility : bounded;
+        }
+
+        if (!isProvablyFiniteState()) {
+            checkedModelEmptinessProof = true;
+            cachedModelFeasibility = FeasibilityResult.unknown(maxDepth,
+                    "no fair lasso found within depth " + maxDepth
+                            + "; l2s emptiness proof requires a provably finite-state model");
+            return cachedModelFeasibility;
+        }
+
+        Result proof = proveAfterBase(null, false, maxDepth, checkedModelBaseDepth);
+        checkedModelEmptinessProof = true;
+        cachedModelFeasibility = switch (proof.outcome()) {
+            case PROVED -> FeasibilityResult.noRun(proof.depth(),
                     "model has no fair infinite trace (proved by finite-state l2s)");
-            case INCONCLUSIVE -> FeasibilityResult.unknown(res.depth(), res.detail());
+            case VACUOUS_NO_RUN -> FeasibilityResult.noRun(proof.depth(), proof.detail());
+            case CERTIFIED_FAIL -> FeasibilityResult.hasRun(proof.depth(), proof.certifiedTrace(), proof.detail());
+            case INCONCLUSIVE -> FeasibilityResult.unknown(proof.depth(), proof.detail());
         };
-        cachedModelFeasibility = out;
-        cachedModelFeasibilityDepth = maxDepth;
-        return out;
+        return cachedModelFeasibility;
     }
 
     /**
      * Finite-state only: uses Z3 Spacer CHC on the model-only {@code l2s} product to prove
-     * that no infinite run exists even beyond bounded {@code NoInitPath} depth.
+     * that no infinite run exists even beyond bounded {@code NoInitPath} depth (cached per model).
      */
     boolean tryProveNoModelRunBySpacer() {
-        return isProvablyFiniteState() && tryProveBySpacer(null, false);
+        if (cachedModelFeasibility != null) {
+            if (cachedModelFeasibility.status() == ModelFeasibility.NO_RUN) return true;
+            if (cachedModelFeasibility.status() == ModelFeasibility.HAS_RUN) return false;
+        }
+        if (checkedModelEmptinessProof) return false;
+        if (!isProvablyFiniteState()) {
+            checkedModelEmptinessProof = true;
+            return false;
+        }
+        boolean proved = tryProveBySpacerStatus(null, false) == SpacerChcChecker.Outcome.PROVED;
+        checkedModelEmptinessProof = true;
+        if (proved) {
+            cachedModelFeasibility = FeasibilityResult.noRun(Math.max(0, checkedModelBaseDepth),
+                    "model has no infinite trace (proved by finite-state l2s)");
+        }
+        return proved;
     }
 
     /**
      * Checks {@code assertion}'s {@code defined} (if {@code checkDefined}) or {@code truth}
-     * property under exact Büchi fairness via Biere {@code l2s}.
+     * property under exact Büchi fairness via Biere {@code l2s}. Runs bounded
+     * {@code Base(0..maxDepth)} fair-lasso search before finite-state {@code Step(1..2)} and
+     * Spacer CHC escalation, and deduplicates trivially always-violated assertions (such as
+     * {@code assert [ 1 = 0 ]}) directly against cached model emptiness.
      */
     Result check(Ir.Assertion assertion, boolean checkDefined, int maxDepth) {
+        if (maxDepth < 1) throw new IllegalArgumentException("maxDepth must be at least 1");
+        if (cachedModelFeasibility != null && cachedModelFeasibility.status() == ModelFeasibility.NO_RUN) {
+            return new Result(Outcome.VACUOUS_NO_RUN, cachedModelFeasibility.depth(), null,
+                    cachedModelFeasibility.detail());
+        }
+        if (assertion == null) {
+            FeasibilityResult feas = checkModelFeasibility(maxDepth);
+            return switch (feas.status()) {
+                case HAS_RUN -> new Result(Outcome.CERTIFIED_FAIL, feas.depth(), feas.witness(), feas.detail());
+                case NO_RUN -> new Result(Outcome.VACUOUS_NO_RUN, feas.depth(), null, feas.detail());
+                case UNKNOWN -> new Result(Outcome.INCONCLUSIVE, feas.depth(), null, feas.detail());
+            };
+        }
+        try {
+            if (isTriviallyEmptinessEquivalent(assertion, checkDefined)) {
+                FeasibilityResult feas = checkModelFeasibility(maxDepth);
+                return switch (feas.status()) {
+                    case NO_RUN -> new Result(Outcome.VACUOUS_NO_RUN, feas.depth(), null, feas.detail());
+                    case HAS_RUN -> new Result(Outcome.CERTIFIED_FAIL, 0, feas.witness(),
+                            "certified fair infinite lasso counterexample (" + feas.detail() + ")");
+                    case UNKNOWN -> new Result(Outcome.INCONCLUSIVE, feas.depth(), null, feas.detail());
+                };
+            }
+        } catch (UnsupportedModel u) {
+            return new Result(Outcome.INCONCLUSIVE, 0, null,
+                    "unsupported construct for l2s verification: " + u.getMessage());
+        } catch (Z3Backend.Inconclusive inc) {
+            if (EncodingBudget.isExpired()) throw inc;
+            return new Result(Outcome.INCONCLUSIVE, 0, null, inc.getMessage());
+        }
         return checkInternal(assertion, checkDefined, maxDepth);
+    }
+
+    /**
+     * Sound syntactic check for assertions whose {@code L2SProduct} is reachability-equivalent to
+     * model emptiness ({@code assertion == null}, {@code viol := True}): compiling the assertion
+     * adds no temporal latches, fairness signals, or model clauses, and {@code viol[0]} simplifies
+     * unconditionally to {@code true} (e.g., {@code assert [ 1 = 0 ]}, {@code assert [ !true ]},
+     * or {@code assert [ 1 / 0 = 1 ]} in definedness mode).
+     */
+    private boolean isTriviallyEmptinessEquivalent(Ir.Assertion assertion, boolean checkDefined) {
+        EncodingBudget.check();
+        try (Context ctx = new Context()) {
+            NumericEncoding numeric = new NumericEncoding(ctx, source.scopes().orElseThrow().decimalDigits());
+            TemporalTester tester = new TemporalTester(ctx, source, core, lowering, numeric, options, 0, true, low, high);
+            int modelLatches = tester.allLatches().size();
+            int modelFair = tester.fairnessSignals().size();
+            int modelInit = tester.initClauses().size();
+            int modelState = tester.stateClauses().size();
+            int modelStep = tester.stepClauses().size();
+            boolean hadPrev = tester.usesCapturedPrevious();
+
+            SlotAllocator first = tester.frames.getFirst();
+            TemporalEncoding.Attached attached = TemporalEncoding.attached(assertion);
+            List<Slot> contexts = attached.type() == null
+                    ? List.of(first.root)
+                    : first.extent(first.declarations.get(attached.type()));
+            List<BoolExpr> viol0Parts = new ArrayList<>(contexts.size());
+            for (Slot self : contexts) {
+                FramePair fp = tester.compileFormula(attached.body(), self.id(), Map.of(), true, false);
+                BoolExpr prop0 = checkDefined ? fp.defined()[0] : fp.truth()[0];
+                BoolExpr present0 = tester.slotAlive(self.id(), 0);
+                viol0Parts.add(tester.and2(present0, tester.not1(prop0)));
+            }
+            if (tester.allLatches().size() != modelLatches
+                    || tester.fairnessSignals().size() != modelFair
+                    || tester.initClauses().size() != modelInit
+                    || tester.stateClauses().size() != modelState
+                    || tester.stepClauses().size() != modelStep
+                    || tester.usesCapturedPrevious() != hadPrev) {
+                return false;
+            }
+            BoolExpr viol0 = tester.any(viol0Parts);
+            return viol0.isTrue() || viol0.simplify().isTrue();
+        }
     }
 
     private Result checkInternal(Ir.Assertion assertion, boolean checkDefined, int maxDepth) {
         if (maxDepth < 1) throw new IllegalArgumentException("maxDepth must be at least 1");
-        boolean finite = isProvablyFiniteState();
-        int spacerTriggerK = Math.min(maxDepth, PRE_SPACER_K_CAP);
 
         try {
-            // 1. Check NoInitPath(0) before entering l2s loop.
-            try (Context ctx = new Context()) {
-                L2SProduct p0 = buildProduct(ctx, assertion, checkDefined, 0, true);
-                Solver s0 = TemporalTester.newSolver(ctx, options);
-                p0.assertInto(s0);
-                if (!TemporalTester.checkSat(s0, options)) {
-                    return new Result(Outcome.VACUOUS_NO_RUN, 0, null,
-                            "model has no infinite trace (NoInitPath at horizon 0)");
+            // 1. Bounded Base(0..maxDepth): check NoInitPath (unless HAS_RUN is already certified)
+            //    and search for a fair violating lasso across the full depth BEFORE Step / Spacer.
+            boolean hasRun = knownHasRun();
+            if (!hasRun) {
+                EncodingBudget.check();
+                try (Context ctx = new Context()) {
+                    L2SProduct p0 = buildProduct(ctx, assertion, checkDefined, 0, true);
+                    Solver s0 = TemporalTester.newSolver(ctx, options);
+                    p0.assertInto(s0);
+                    if (!TemporalTester.checkSat(s0, options)) {
+                        cachedModelFeasibility = FeasibilityResult.noRun(0,
+                                "model has no infinite trace (NoInitPath at horizon 0)");
+                        return new Result(Outcome.VACUOUS_NO_RUN, 0, null,
+                                "model has no infinite trace (NoInitPath at horizon 0)");
+                    }
                 }
             }
 
-            // 2. Iteratively run l2s Base(k) (always sound for certifying fair lassos) and,
-            //    only on provably finite-state models, l2s SimplePath Step(k) + Spacer CHC.
+            int passedBaseDepth = 0;
             for (int k = 1; k <= maxDepth; k++) {
                 EncodingBudget.check();
-
-                // 2a. Base(k): check NoInitPath(k) and search for a fair violating lasso of length <= k.
                 try (Context ctx = new Context()) {
                     L2SProduct base = buildProduct(ctx, assertion, checkDefined, k, true);
+                    baseCalls++;
                     Solver solver = TemporalTester.newSolver(ctx, options);
                     base.assertInto(solver);
-                    if (!TemporalTester.checkSat(solver, options)) {
+                    if (!hasRun && !TemporalTester.checkSat(solver, options)) {
+                        cachedModelFeasibility = FeasibilityResult.noRun(k,
+                                "model has no infinite trace (NoInitPath at horizon " + k + ")");
                         return new Result(Outcome.VACUOUS_NO_RUN, k, null,
                                 "model has no infinite trace (NoInitPath at horizon " + k + ")");
                     }
-                    List<BoolExpr> hits = new ArrayList<>(k);
-                    for (int m = 1; m <= k; m++) hits.add(base.badLasso[m]);
-                    solver.add(base.tester.any(hits));
-                    if (TemporalTester.checkSat(solver, options)) {
-                        Model model = solver.getModel();
-                        int hitStep = earliestTrue(model, base.badLasso, 1, k);
-                        Solution.Trace certified = base.decodeFairLasso(model, hitStep, naming);
-                        String label = assertion == null
-                                ? "certified fair infinite lasso"
-                                : "certified fair infinite lasso counterexample";
-                        return new Result(Outcome.CERTIFIED_FAIL, hitStep - 1, certified,
-                                label + " (l2s, cycle closed at step "
-                                        + hitStep + ", loop=" + certified.loopState() + ")");
-                    }
-                }
-
-                // 2b. Finite-state only: l2s Step(k) with SimplePath.
-                if (finite) {
-                    try (Context ctx = new Context()) {
-                        L2SProduct step = buildProduct(ctx, assertion, checkDefined, k, false);
-                        Solver solver = TemporalTester.newSolver(ctx, options);
-                        step.assertInto(solver);
-                        solver.add(step.simplePath(k));
-                        for (int t = 0; t < k; t++) solver.add(step.tester.not1(step.badLasso[t]));
-                        solver.add(step.badLasso[k]);
-                        if (!TemporalTester.checkSat(solver, options)) {
-                            return new Result(Outcome.PROVED, k, null,
-                                    "proved by finite-state l2s k-induction (k=" + k + ")");
+                    if (!base.badLasso[k].isFalse()) {
+                        solver.add(base.badLasso[k]);
+                        if (TemporalTester.checkSat(solver, options)) {
+                            Model model = solver.getModel();
+                            Solution.Trace certified = base.decodeFairLasso(model, k, naming);
+                            String detail = "certified fair infinite lasso counterexample (l2s, cycle closed at step "
+                                    + k + ", loop=" + certified.loopState() + ")";
+                            recordKnownHasRun(FeasibilityResult.hasRun(k - 1, certified, detail));
+                            return new Result(Outcome.CERTIFIED_FAIL, k - 1, certified, detail);
                         }
                     }
-
-                    // 2c. Finite-state only: escalate to Spacer CHC on l2s product at spacerTriggerK.
-                    if (k == spacerTriggerK && tryProveBySpacer(assertion, checkDefined)) {
-                        return new Result(Outcome.PROVED, k, null,
-                                "proved by finite-state l2s Z3 Spacer CHC (IC3/PDR)");
-                    }
                 }
+                passedBaseDepth = k;
             }
 
-            if (!finite) {
-                String what = assertion == null ? "fair lasso" : "fair lasso counterexample";
-                String req = assertion == null ? "l2s emptiness proof" : "l2s liveness proof";
+            // 2. Finite-state only: capped l2s Step(1..PRE_SPACER_STEP_CAP) followed by Spacer CHC.
+            if (!isProvablyFiniteState()) {
                 return new Result(Outcome.INCONCLUSIVE, maxDepth, null,
-                        "no " + what + " found within depth " + maxDepth
-                                + "; " + req + " requires a provably finite-state model");
+                        "no fair lasso counterexample found within depth " + maxDepth
+                                + "; l2s liveness proof requires a provably finite-state model");
+            }
+            return proveAfterBase(assertion, checkDefined, maxDepth, passedBaseDepth);
+        } catch (UnsupportedModel u) {
+            return new Result(Outcome.INCONCLUSIVE, 0, null,
+                    "unsupported construct for l2s verification: " + u.getMessage());
+        } catch (Z3Backend.Inconclusive inc) {
+            if (EncodingBudget.isExpired()) throw inc;
+            return new Result(Outcome.INCONCLUSIVE, 0, null, inc.getMessage());
+        }
+    }
+
+    /**
+     * Finite-state proof phase invoked only after bounded {@code Base} found no fair lasso:
+     * runs capped {@code l2s} {@code Step(k)} for {@code k = 1 .. min(maxDepth, passedBaseDepth, PRE_SPACER_STEP_CAP)}
+     * (preserving {@code BaseHolds k} soundness) and then escalates directly to Z3 Spacer CHC.
+     * Only when Spacer reports {@link SpacerChcChecker.Outcome#UNSUPPORTED} (e.g., symbolic
+     * nonlinear division outside Spacer's fragment, never on timeout or refutation) does it fall
+     * back to deeper {@code Step(k)} up to {@code min(maxDepth, passedBaseDepth)}.
+     */
+    private Result proveAfterBase(Ir.Assertion assertion, boolean checkDefined, int maxDepth, int passedBaseDepth) {
+        try {
+            int maxValidStep = Math.min(maxDepth, passedBaseDepth);
+            int stepLimit = Math.min(maxValidStep, PRE_SPACER_STEP_CAP);
+            Result provedStep = tryStepRange(assertion, checkDefined, 1, stepLimit);
+            if (provedStep != null) return provedStep;
+
+            SpacerChcChecker.Outcome spacerOutcome = tryProveBySpacerStatus(assertion, checkDefined);
+            if (spacerOutcome == SpacerChcChecker.Outcome.PROVED) {
+                return new Result(Outcome.PROVED, maxDepth, null,
+                        "proved by finite-state l2s Z3 Spacer CHC (IC3/PDR)");
+            }
+            if (spacerOutcome == SpacerChcChecker.Outcome.UNSUPPORTED && stepLimit < maxValidStep) {
+                Result fallbackStep = tryStepRange(assertion, checkDefined, stepLimit + 1, maxValidStep);
+                if (fallbackStep != null) return fallbackStep;
             }
             return new Result(Outcome.INCONCLUSIVE, maxDepth, null,
                     "finite-state l2s reached depth " + maxDepth + " without proof or fair lasso");
@@ -485,16 +708,38 @@ final class L2SChecker {
             return new Result(Outcome.INCONCLUSIVE, 0, null,
                     "unsupported construct for l2s verification: " + u.getMessage());
         } catch (Z3Backend.Inconclusive inc) {
+            if (EncodingBudget.isExpired()) throw inc;
             return new Result(Outcome.INCONCLUSIVE, 0, null, inc.getMessage());
         }
     }
 
+    private Result tryStepRange(Ir.Assertion assertion, boolean checkDefined, int fromK, int toK) {
+        for (int k = fromK; k <= toK; k++) {
+            EncodingBudget.check();
+            try (Context ctx = new Context()) {
+                L2SProduct step = buildProduct(ctx, assertion, checkDefined, k, false);
+                stepCalls++;
+                Solver solver = TemporalTester.newSolver(ctx, options);
+                step.assertInto(solver);
+                solver.add(step.simplePath(k));
+                for (int t = 0; t < k; t++) solver.add(step.tester.not1(step.badLasso[t]));
+                solver.add(step.badLasso[k]);
+                if (!TemporalTester.checkSat(solver, options)) {
+                    return new Result(Outcome.PROVED, k, null,
+                            "proved by finite-state l2s k-induction (k=" + k + ")");
+                }
+            }
+        }
+        return null;
+    }
+
     /**
      * Finite-state only: encodes {@link L2SProduct} at {@code horizon = 1, anchoredAtInit = false}
-     * via the shared {@link SpacerChcChecker#solveReachability} engine.
+     * via the shared {@link SpacerChcChecker#solveReachabilityStatus} engine.
      */
-    private boolean tryProveBySpacer(Ir.Assertion assertion, boolean checkDefined) {
+    private SpacerChcChecker.Outcome tryProveBySpacerStatus(Ir.Assertion assertion, boolean checkDefined) {
         EncodingBudget.check();
+        spacerCalls++;
         try (Context ctx = new Context()) {
             L2SProduct prod = buildProduct(ctx, assertion, checkDefined, 1, false);
             List<Expr<?>> l2sVars0 = new ArrayList<>();
@@ -503,11 +748,12 @@ final class L2SChecker {
             List<BoolExpr> l2sTrans = new ArrayList<>(prod.l2sStateClauses.size() + prod.l2sStepClauses.size());
             l2sTrans.addAll(prod.l2sStateClauses);
             l2sTrans.addAll(prod.l2sStepClauses);
-            return SpacerChcChecker.solveReachability(
+            return SpacerChcChecker.solveReachabilityStatus(
                     prod.tester, l2sVars0, l2sVars1, prod.l2sInitClauses, l2sTrans,
                     prod.badLasso[0], null, "l2s_", options);
         } catch (Z3Exception | UnsupportedModel e) {
-            return false;
+            EncodingBudget.check();
+            return SpacerChcChecker.Outcome.UNSUPPORTED;
         }
     }
 
@@ -516,13 +762,6 @@ final class L2SChecker {
         NumericEncoding numeric = new NumericEncoding(ctx, source.scopes().orElseThrow().decimalDigits());
         TemporalTester tester = new TemporalTester(ctx, source, core, lowering, numeric, options, horizon, anchoredAtInit, low, high);
         return new L2SProduct(tester, assertion, checkDefined);
-    }
-
-    private static int earliestTrue(Model model, BoolExpr[] arr, int from, int to) {
-        for (int t = from; t <= to; t++) {
-            if (model.eval(arr[t], true).isTrue()) return t;
-        }
-        return to;
     }
 
     // ------------------------------------------------------------------
