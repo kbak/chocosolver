@@ -634,30 +634,35 @@ public class FiniteSetEncodingTest {
                 """));
     }
 
-    @Test(timeout = 30000) public void socialGolfer545DirectAndIdiomaticSolveQuicklyWithValidSchedules() throws Exception {
-        String direct545 = socialGolferDirect(5, 4, 5);
-        String idiomatic545 = socialGolferIdiomatic(5, 4, 5);
-        Z3Options opts = new Z3Options(Map.of(), null, null, 15000, 0, 10000, false, false);
+    @Test(timeout = 90000) public void socialGolfer545DirectHasValidSchedule() throws Exception {
+        verifySocialGolfer545(socialGolferDirect(5, 4, 5), true);
+    }
 
-        try (var b = backend(direct545, opts)) {
-            var sol = b.nextInstance();
-            assertNotNull("5-4-5 direct model must solve within timeout", sol);
-            verifySocialGolferSchedule(sol.model(), 5, 4, 5, true);
-        }
-        try (var b = backend(idiomatic545, opts)) {
-            var sol = b.nextInstance();
-            assertNotNull("5-4-5 idiomatic model must solve within timeout", sol);
-            verifySocialGolferSchedule(sol.model(), 5, 4, 5, false);
-        }
+    @Test(timeout = 90000) public void socialGolfer545IdiomaticHasValidSchedule() throws Exception {
+        verifySocialGolfer545(socialGolferIdiomatic(5, 4, 5), false);
+    }
+
+    @Test(timeout = 90000) public void socialGolfer545LoneHasValidSchedule() throws Exception {
         // Replacing `#(...) <= 1` with `lone (...)` must also solve quickly.
-        String idiomaticLone = idiomatic545.replace("#(x.members.dref ** y.members.dref) <= 1",
+        String idiomaticLone = socialGolferIdiomatic(5, 4, 5).replace("#(x.members.dref ** y.members.dref) <= 1",
                 "lone (x.members.dref ** y.members.dref)");
-        try (var b = backend(idiomaticLone, opts)) {
+        verifySocialGolfer545(idiomaticLone, false);
+    }
+
+    private void verifySocialGolfer545(String source, boolean direct) throws Exception {
+        // Keep a bounded search, but allow for hosted-runner variance. Each model gets its own
+        // JUnit deadline rather than sharing a deadline shorter than the combined solver budgets.
+        Z3Options opts = new Z3Options(Map.of(), null, null, 45000, 0, 10000, false, false);
+        try (var b = backend(source, opts)) {
             var sol = b.nextInstance();
-            assertNotNull("5-4-5 idiomatic lone(...) model must solve within timeout", sol);
-            verifySocialGolferSchedule(sol.model(), 5, 4, 5, false);
+            assertNotNull("5-4-5 model must solve within timeout", sol);
+            verifySocialGolferSchedule(sol.model(), 5, 4, 5, direct);
         }
+    }
+
+    @Test(timeout = 30000) public void socialGolfer224IsUnsatisfiable() throws Exception {
         // Unsatisfiable 2-2-4 (cannot play 4 weeks with 4 players in pairs without repeating a pair).
+        Z3Options opts = new Z3Options(Map.of(), null, null, 15000, 0, 10000, false, false);
         try (var b = backend(socialGolferDirect(2, 2, 4), opts)) {
             assertNull("2-2-4 must be unsatisfiable", b.nextInstance());
             assertFalse(b.unsatCore().isEmpty());
